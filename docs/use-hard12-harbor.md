@@ -1,95 +1,93 @@
-# Guía para ejecutar Hard12 con Harbor
+# Guide to running Hard12 with Harbor
 
-Este documento explica el procedimiento para preparar, ejecutar y revisar una evaluación de harness + LLM con el benchmark Hard12 mediante Harbor.
+This document explains how to prepare, run, and review a harness + LLM evaluation using the Hard12 benchmark through Harbor.
 
-**Harbor** es un framework para evaluar agentes: prepara entornos aislados, ejecuta el agente elegido, lanza los verificadores y recoge resultados y logs. En este setup utiliza Docker, con un entorno independiente por intento. Véase la [documentación oficial de Harbor](https://docs.harborframework.com/core-concepts).
+**Harbor** is an agent evaluation framework: it prepares isolated environments, runs the selected agent, launches verifiers, and collects results and logs. This setup uses Docker, with a separate environment for each trial. See the [official Harbor documentation](https://docs.harborframework.com/core-concepts).
 
-**Hard12** reúne 12 tareas de programación de distintos proyectos y lenguajes, seleccionadas y revisadas por Ibragim Badertdinov. Cada tarea contiene una instrucción, un entorno y pruebas automáticas ocultas. Un intento cuenta como resuelto cuando obtiene reward 1. El protocolo de su leaderboard utiliza tres intentos independientes por tarea, 36 ejecuciones en total. Referencias: [dataset Hard12](https://hub.harborframework.com/orgs/ibragim-badertdinov/datasets/hard12/latest/readme) y [resultados publicados](https://ibragim.dev/leaderboard-v2/).
+**Hard12** contains 12 programming tasks from different projects and languages, selected and reviewed by Ibragim Badertdinov. Each task includes instructions, an environment, and hidden automated tests. A trial counts as solved when it receives reward 1. The leaderboard protocol uses three independent trials per task, 36 runs in total. References: [Hard12 dataset](https://hub.harborframework.com/orgs/ibragim-badertdinov/datasets/hard12/latest/readme) and [published results](https://ibragim.dev/leaderboard-v2/).
 
-## Harbor Setup
+## Harbor setup
 
-El setup puede ejecutarse en la máquina local o en un servidor remoto al que se acceda por SSH. Docker, Harbor y los archivos del harness deben estar en la máquina que ejecutará la evaluación. El modelo puede servirse desde una API externa; en ese caso no se necesita GPU local.
+The setup can run locally or on a remote server accessed through SSH. Docker and Harbor must be installed on the machine running the evaluation. The model can be served through an external API; in that case, no local GPU is needed.
 
-La preparación consiste en:
-1. Comprobar Docker, la versión de Python requerida por Harbor y los recursos disponibles, especialmente disco para las imágenes.
-2. Crear un entorno virtual e instalar una versión fijada de Harbor. Usar Harbor 0.27.0 para seguir esta guía.
-3. Colocar el adaptador en `adapter/` y el flujo y sus archivos de configuración en `harness/`, junto con el wheel de Skiller que se instalará dentro de cada sandbox. No se copia el entorno virtual entre máquinas.
-4. Preparar proveedor, modelo y autenticación. La variable de la clave debe estar disponible en el proceso que lanza Harbor y pasarse explícitamente al agente dentro del contenedor, sin incorporarla a imágenes o archivos compartidos.
-5. Seleccionar una versión fija de Hard12 y conservar los metadatos de las tareas descargadas. Seleccionar `ibragim-badertdinov/hard12@v1.0.3` y evitar `latest` para mantener estable el conjunto de tareas.
+Preparation:
+1. Check Docker, the Python version required by Harbor, and available resources, especially disk space for images.
+2. Create a virtual environment and install a pinned Harbor version. Use Harbor 0.27.0 to follow this guide.
+3. Prepare the provider, model, and authentication. The key variable must be available to the process launching Harbor and passed explicitly to the agent inside the container, without embedding it in images or shared files.
+4. Select a fixed Hard12 version and preserve the downloaded task metadata. Select `ibragim-badertdinov/hard12@v1.0.3` rather than `latest` to keep the task set stable.
 
-Jerga básica:
-- **Task:** una tarea con instrucción, entorno y verificador.
-- **Trial:** un intento independiente del agente sobre una tarea.
-- **Job:** una ejecución de Harbor que agrupa uno o más trials y sus resultados.
+Basic terminology:
+- **Task:** instructions, an environment, and a verifier.
+- **Trial:** an independent agent attempt at a task.
+- **Job:** a Harbor execution grouping one or more trials and their results.
 
-Para instalación, opciones y otros proveedores de entornos, consultar el [quick start](https://docs.harborframework.com/getting-started/quick-start) y la documentación de [agentes instalados](https://docs.harborframework.com/agents/custom-agents#installed-agent).
+For installation, options, and other environment providers, see the [quick start](https://docs.harborframework.com/getting-started/quick-start) and [installed agents documentation](https://docs.harborframework.com/agents/custom-agents#installed-agent).
 
-## Hard12 task
+## Hard12 tasks
 
-Las tareas abarcan reparación de software y cambios funcionales en Python, TypeScript, JavaScript, Go, OCaml y Elixir. Las instrucciones y revisiones exactas se consultan en la [lista de tareas de Hard12](https://hub.harborframework.com/orgs/ibragim-badertdinov/datasets/hard12/latest/tasks).
+The tasks cover software repairs and feature changes in Python, TypeScript, JavaScript, Go, OCaml, and Elixir. Exact instructions and revisions are available in the [Hard12 task list](https://hub.harborframework.com/orgs/ibragim-badertdinov/datasets/hard12/latest/tasks).
 
-| Tarea | Trabajo principal | Límite de la tarea | Límite Hard12 | Límite del evaluador |
+| Task | Main work | Task limit | Hard12 limit | Verifier limit |
 |---|---|---:|---:|---:|
-| `batched-eval-parity` | Evaluación por lotes de LLM, Python | 8 h | 2 h | 15 min |
-| `react-lead-form` | Formulario web, TypeScript | 8 h | 2 h | 15 min |
-| `claude-code-by-agents-recursive-delegation` | Delegación de agentes, TypeScript | 90 min | 22:30 | 30 min |
-| `csstree-shorthand-expansion-compression` | Procesamiento de CSS, JavaScript | 90 min | 22:30 | 30 min |
-| `happy-dom-deterministic-intersectionobserver` | Comportamiento del DOM, TypeScript | 90 min | 22:30 | 30 min |
-| `helm-array-merge-strategies` | Estrategias de mezcla, Go | 90 min | 22:30 | 30 min |
-| `sqlfmt-create-table-ddl-formatting` | Formato SQL, Python | 90 min | 22:30 | 30 min |
-| `termenv-preserve-ansi-resets` | Salida de terminal, Go | 90 min | 22:30 | 30 min |
-| `marimo-team__marimo-9754-noleak` | Notebooks y SQL, Python | 50 min | 12:30 | 50 min |
-| `jeong-sik__masc-13209` | Runtime de agentes, OCaml | 90 min | 22:30 | 60 min |
-| `agentjido__req_llm-908` | Cliente LLM, Elixir | 90 min | 22:30 | 60 min |
-| Navidrome | Servidor de música, Go | 50 min | 12:30 | 50 min |
+| `batched-eval-parity` | Batched LLM evaluation, Python | 8 h | 2 h | 15 min |
+| `react-lead-form` | Web form, TypeScript | 8 h | 2 h | 15 min |
+| `claude-code-by-agents-recursive-delegation` | Agent delegation, TypeScript | 90 min | 22:30 | 30 min |
+| `csstree-shorthand-expansion-compression` | CSS processing, JavaScript | 90 min | 22:30 | 30 min |
+| `happy-dom-deterministic-intersectionobserver` | DOM behavior, TypeScript | 90 min | 22:30 | 30 min |
+| `helm-array-merge-strategies` | Merge strategies, Go | 90 min | 22:30 | 30 min |
+| `sqlfmt-create-table-ddl-formatting` | SQL formatting, Python | 90 min | 22:30 | 30 min |
+| `termenv-preserve-ansi-resets` | Terminal output, Go | 90 min | 22:30 | 30 min |
+| `marimo-team__marimo-9754-noleak` | Notebooks and SQL, Python | 50 min | 12:30 | 50 min |
+| `jeong-sik__masc-13209` | Agent runtime, OCaml | 90 min | 22:30 | 60 min |
+| `agentjido__req_llm-908` | LLM client, Elixir | 90 min | 22:30 | 60 min |
+| Navidrome | Music server, Go | 50 min | 12:30 | 50 min |
 
-Todos los límites son por intento.
-- **Límite de la tarea:** duración máxima para resolverla, definida por quien prepara o mantiene la tarea en `task.toml`, mediante `[agent].timeout_sec`.
-- **Límite del evaluador:** duración máxima de la evaluación y/o ejecución de tests, estipulada por cada tarea en su archivo `task.toml`, en `[verifier].timeout_sec`.
-- **Límite Hard12:** el [README oficial del dataset Hard12 en Harbor Hub](https://hub.harborframework.com/orgs/ibragim-badertdinov/datasets/hard12/latest/readme) indica que el autor utilizó ×0,25 para reducir de 8 a 2 horas el plazo de Batched y React. Aquí también aplicaremos ×0,25 a las demás tareas, al no disponer del límite exacto usado en la referencia: 90 minutos quedan en 22 min 30 s y 50 minutos en 12 min 30 s. Estos últimos son límites adoptados para esta guía, no confirmados por el autor.
+All limits are per trial. Colon-separated values use min:sec.
+- **Task limit:** maximum time to solve the task, defined by its author or maintainer in `task.toml`, under `[agent].timeout_sec`.
+- **Verifier limit:** maximum duration of evaluation and/or test execution, specified by each task in `task.toml`, under `[verifier].timeout_sec`.
+- **Hard12 limit:** the [official Hard12 dataset README on Harbor Hub](https://hub.harborframework.com/orgs/ibragim-badertdinov/datasets/hard12/latest/readme) states that the author used ×0.25 to reduce Batched and React from 8 to 2 hours. Here we also apply ×0.25 to the other tasks because the exact limits used in the reference are unavailable: 90 minutes becomes 22 min 30 s, and 50 minutes becomes 12 min 30 s. These latter limits are adopted for this guide, not confirmed by the author.
 
+### Observed timings with the Skiller harness
 
-### Tiempos observados con el harness de Skiller
+The following measurements use DeepSeek V4.1 Flash 1017, selected through the `deepseek-flash` identifier. Setup includes environment preparation and Skiller installation/configuration. The three timing columns before the batch column are **averages per trial**, not sums of three trials. The last column approximates a batch of three parallel trials using the slowest observed trial. Times use min:sec.
 
-Las mediciones siguientes utilizan DeepSeek V4.1 Flash 1017, seleccionado mediante el identificador `deepseek-flash`. Setup comprende preparación del entorno e instalación/configuración de Skiller. Las tres primeras columnas son **promedios por un intento**, no sumas de tres. La última aproxima la duración de una tanda de tres intentos paralelos a partir del intento observado más lento.
-
-| Tarea | Setup observado | Skiller observado | Evaluador observado | Tanda de tres en paralelo |
+| Task | Observed setup | Observed Skiller | Observed verifier | Three-trial parallel batch |
 |---|---:|---:|---:|---:|
 | Batched eval parity | 0:51 | 16:17 | 1:16 | 24:06 |
 | React lead form | 1:00 | 10:51 | 1:05 | 14:29 |
-| Delegación recursiva | 0:40 | 5:41 | 0:24 | 7:31 |
+| Recursive delegation | 0:40 | 5:41 | 0:24 | 7:31 |
 | CSS tree | 0:43 | 9:16 | 0:23 | 11:28 |
 | Happy DOM | 0:42 | 17:20 | 0:32 | 21:31 |
 | Helm | 1:04 | 15:18 | 2:52 | 20:51 |
 | SQLfmt | 0:42 | 19:49 | 1:37 | 24:52 |
 | Termenv | 0:47 | 6:30 | 0:35 | 8:41 |
-| Marimo | 0:58 | 12:30 | No especificado | 14:07 |
+| Marimo | 0:58 | 12:30 | Not specified | 14:07 |
 | MASC | 0:44 | 19:05 | 0:44 | 23:25 |
-| req_llm | 0:48 | 22:30 | No especificado | 23:50 |
+| req_llm | 0:48 | 22:30 | Not specified | 23:50 |
 | Navidrome | 4:51 | 8:11 | 0:37 | 17:17 |
 
-Con una tarea cada vez y sus tres intentos paralelos, la base observada para las 12 tandas es de **3 h 32 min**. Conviene reservar **4–4,5 horas**, con imágenes disponibles y los mismos límites. No incluye descargas previas de imágenes ni todo el gasto de coordinación y limpieza. Los tiempos incluyen intentos que agotaron su límite; ampliarlo puede aumentar la duración.
+With one task at a time and three parallel trials, the observed baseline for all 12 batches is **3 h 32 min**. Allow **4–4.5 hours**, with images available and the same limits. This excludes prior image downloads and some coordination and cleanup overhead. Timings include trials that reached their time limit; increasing it may extend execution.
 
-## Ejemplo básico: una tarea, un intento
+## Basic example: one task, one trial
 
-### Setup inicial
+### Initial setup
 
-- Docker instalado y activo.
-- Harbor 0.27.0 instalado.
-- Espacio disponible para la imagen de la tarea.
-- Agente: OpenCode, instalado automáticamente por Harbor.
-- Modelo: DeepSeek V4.1 Flash 1017 (`deepseek/deepseek-flash`).
-- API key en `DEEPSEEK_API_KEY`, disponible para Harbor y el contenedor del agente.
+- Docker installed and running.
+- Harbor 0.27.0 installed.
+- Disk space available for the task image.
+- Agent: OpenCode, installed automatically by Harbor.
+- Model: DeepSeek V4.1 Flash 1017 (`deepseek/deepseek-flash`).
+- API key in `DEEPSEEK_API_KEY`, available to Harbor and the agent container.
 
-### Descargar tareas
+### Download tasks
 
 ```bash
 harbor download ibragim-badertdinov/hard12@v1.0.3
 ```
 
-### Configuración del intento
+### Run with a Harbor built-in agent
 
-Ejecutar Helm una vez con OpenCode y DeepSeek V4.1 Flash 1017. La variable `DEEPSEEK_API_KEY` debe estar definida.
+Run Helm once:
 
 ```bash
 harbor run \
@@ -105,26 +103,40 @@ harbor run \
   --job-name helm-opencode-deepseek-01
 ```
 
-Referencia: [ejecución de evaluaciones con Harbor](https://docs.harborframework.com/getting-started/quick-start). Opciones disponibles: `harbor run --help`.
+Reference: [running evaluations with Harbor](https://docs.harborframework.com/getting-started/quick-start). Available options: `harbor run --help`.
 
-### Ver en el visor web (opcional)
+### View in the web viewer (optional)
 
-El comando anterior inicia el test. En otra terminal, abrir el visor:
+Open the viewer in another terminal:
 
 ```bash
 harbor view jobs --host 127.0.0.1 --port 8090
 ```
 
-Acceder a http://localhost:8090 y seleccionar `helm-opencode-deepseek-01`.
+Open http://localhost:8090 and select `helm-opencode-deepseek-01`.
 
-Para acceso directo desde una red autorizada, iniciar el visor con `--host 0.0.0.0` y abrir `http://<IP-del-servidor>:8090`.
+For direct access from an authorized network, start the viewer with `--host 0.0.0.0` and open `http://<server-IP>:8090`.
 
-Referencia de opciones: `harbor view --help`.
+Options reference: `harbor view --help`.
 
-### Resultado
+### Results
 
-- **Consola:** Harbor muestra el resumen al terminar.
-- **Visor web:** seleccionar el job para ver cada intento, recompensa y errores.
-- **Archivos:** en `jobs/helm-opencode-deepseek-01/`, el `result.json` contiene el resumen; cada intento tiene su propio `result.json` y logs del verificador.
+Results from a real run with OpenCode and DeepSeek V4.1 Flash 1017; results may vary when repeated:
 
-**Reward 1 = aprobado; reward 0 = no aprobado.** Las excepciones se muestran aparte.
+| Metric | Value |
+|---|---:|
+| Task | `helm-array-merge-strategies` |
+| Trials | 1 |
+| Reward | **1 — passed** |
+| Functional tests | **47/47** |
+| Regression tests | **12/12** |
+| Exceptions | None |
+| Solution time | 13 min 27 s |
+| Total time | 20 min 13 s |
+| Cost recorded by Harbor | ≈0.080 USD |
+
+- **Console:** Harbor displays the summary upon completion.
+- **Web viewer:** select the job to view each trial, reward, and errors.
+- **Files:** `jobs/helm-opencode-deepseek-01/result.json` contains the summary; each trial has its own `result.json` and verifier logs.
+
+**Reward 1 = passed; reward 0 = not passed.** Exceptions are reported separately.

@@ -8,7 +8,7 @@ exec .venv/bin/harbor run \
   -i batched-eval-parity \
   -a adapter.skiller_agent:SkillerAgent \
   -m deepseek-flash \
-  --ak wheel=dist/skiller-0.1.0b55-py3-none-any.whl \
+  --ak wheel=dist/skiller-0.1.0b56-py3-none-any.whl \
   --ak profile=harness/profile.json \
   --ak providers=harness/providers.json \
   --ae 'SKILLER_DEEPSEEK_API_KEY=${SKILLER_DEEPSEEK_API_KEY}' \
