@@ -30,7 +30,7 @@ def read_request() -> AlarmRequest:
 
 def deliver_alarm(request: AlarmRequest) -> None:
     notification = json.dumps({"message": request.message}, ensure_ascii=False)
-    text = f"[Notification][Alarma] {notification}"
+    text = f"[Notification][Alarm] {notification}"
     command = [
         sys.executable, "-m", "skiller", "input", "receive",
         request.run_id, "--text", text,

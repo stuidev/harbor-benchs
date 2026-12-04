@@ -28,6 +28,10 @@ def test_accepted_notification(monkeypatch):
         sys.executable, "-m", "skiller", "input", "receive", RUN_ID,
     ]
 
+    assert run.call_args.args[0][6:] == [
+        "--text", '[Notification][Alarm] {"message": "Review"}',
+    ]
+
 
 def test_rejected_delivery_is_bounded(monkeypatch):
     run = Mock(return_value=SimpleNamespace(

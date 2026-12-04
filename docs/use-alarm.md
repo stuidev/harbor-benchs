@@ -1,12 +1,11 @@
 # Schedule an alarm
 
-The `agents/alarm/alarm.yaml` flow waits for the specified delay and sends input to the agent's run to resume it. It does not use a model.
+As an agent, you can delegate notification delivery to the `agents/alarm/alarm.yaml` flow. It waits for the specified delay, then sends input to your run to resume it. It does not use a model.
 
 ## Requirements
 
-- Skiller installed and this repository available.
 - Run the alarm with the same Runtime and database as the receiving agent.
-- Know the receiving agent's `run_id`.
+- As the receiving agent, you must provide your own `run_id` as the notification recipient.
 
 ## Scheduling
 
@@ -19,21 +18,16 @@ skiller run ./agents/alarm/alarm.yaml --detach \
   --arg message="Check the Harbor batch progress"
 ```
 
-The response returns the alarm run ID. The receiving agent must finish its turn and wait for input before the alarm fires.
+The response returns the alarm run ID. Finish your turn and wait for input before the alarm fires.
+
+To verify delivery, inspect the alarm run with `skiller status ALARM_UUID` and `skiller logs ALARM_UUID`. Replace `ALARM_UUID` with the returned alarm run ID. Successful delivery requires a zero return code and `accepted: true` in the logged delivery response; scheduling alone does not confirm delivery.
 
 ## Notification
 
-The alarm uses `skiller input receive` to deliver this text:
+When the delay expires, the Runtime sends you a task in the following format:
 
 ```text
-[Notification][Alarma] {"message": "Check the Harbor batch progress"}
-```
-
-Skiller resumes the receiver to process it. Delivery requires `accepted: true`; if rejected, up to three attempts are made, five seconds apart. To check the alarm result:
-
-```bash
-skiller status ALARM_UUID
-skiller logs ALARM_UUID
+[Notification][Alarm] {"message": "Check the Harbor batch progress"}
 ```
 
 **Limitations:** delivery is not guaranteed if the receiver remains busy, and the alarm does not survive a process or server restart. The alarm requests a check: it does not stop or relaunch Harbor tasks.

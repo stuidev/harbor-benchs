@@ -78,7 +78,7 @@ harbor run \
 
 The adapter resolves the provider for the model selected with `-m` and prepares the trial's profile without modifying the original.
 
-The 0.25 multiplier sets Termenv's solution time limit to 22 min 30 s; evaluation retains its 30-minute limit. See the limit definitions in the [Hard12 guide](use-hard12-harbor.md).
+The 0.25 multiplier sets Termenv's solution time limit to 22 min 30 s; evaluation retains its 30-minute limit. See the limit definitions in the [Guide to running Hard12 with Harbor].
 
 ### View in the web viewer (optional)
 
