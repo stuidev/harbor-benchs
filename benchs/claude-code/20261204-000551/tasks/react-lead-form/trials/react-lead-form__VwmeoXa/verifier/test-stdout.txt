@@ -1,0 +1,59 @@
+===== npm test log =====
+
+> react-lead-form@1.0.0 test
+> vitest run
+
+
+ RUN  v1.3.0 /app
+
+ ✓ tests/lead-form.test.tsx  (3 tests) 78ms
+ ✓ tests/lead-form-verifier.test.tsx  (8 tests) 129ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  00:44:38
+   Duration  15.21s (transform 4.16s, setup 0ms, collect 1.43s, tests 207ms, environment 682ms, prepare 18.06s)
+
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+===== verifier-pinned vitest log =====
+
+ RUN  v1.3.0 /app
+
+ ✓ tests/lead-form.test.tsx  (3 tests) 8ms
+ ✓ tests/lead-form-verifier.test.tsx  (8 tests) 160ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  00:44:54
+   Duration  14.68s (transform 4.78s, setup 0ms, collect 1.42s, tests 168ms, environment 890ms, prepare 17.44s)
+
+===== npm build log =====
+
+> react-lead-form@1.0.0 build
+> vite build
+
+vite v5.0.0 building for production...
+transforming...
+✓ 37 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.39 kB │ gzip:  0.29 kB
+dist/assets/index-DG4Hmmld.js  159.28 kB │ gzip: 51.69 kB
+✓ built in 1.29s
+===== npm submit first run log =====
+
+> react-lead-form@1.0.0 submit
+> tsx src/scripts/submit.ts
+
+Lead accepted and written to output ledgers
+===== npm submit second run log =====
+
+> react-lead-form@1.0.0 submit
+> tsx src/scripts/submit.ts
+
+Lead accepted and written to output ledgers
+PASS - all checks passed

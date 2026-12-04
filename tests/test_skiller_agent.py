@@ -1,0 +1,106 @@
+from pathlib import Path
+import asyncio
+import json
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
+
+from adapter.skiller_agent import SkillerAgent, SkillerOptions
+
+
+WAIT = {"status": "WAITING", "prompt": "Task instruction", "wait_type": "input"}
+
+
+def test_expected_input_wait():
+    SkillerAgent._require_input_wait(WAIT)
+    for response in (
+        {"status": "SUCCEEDED"},
+        {"status": "FAILED"},
+        {**WAIT, "prompt": "Another question"},
+        {**WAIT, "wait_type": "webhook"},
+    ):
+        try:
+            SkillerAgent._require_input_wait(response)
+        except RuntimeError:
+            continue
+        raise AssertionError(f"Unexpected state accepted: {response}")
+
+
+def test_turn_delivers_instruction_then_checks_status(tmp_path):
+    agent = object.__new__(SkillerAgent)
+    agent._run_id = "run-test"
+    agent._prompt_template_path = None
+    agent._execute_cli = AsyncMock(side_effect=[
+        {"accepted": True}, {**WAIT, "prompt": "Task instruction"},
+    ])
+    asyncio.run(agent.run("Create a file; 'quoted'\nsecond line", object(), None))
+    calls = agent._execute_cli.await_args_list
+    assert calls[0].args[1] == [
+        "input", "receive", "run-test", "--text",
+        "Create a file; 'quoted'\nsecond line", "--wait",
+    ]
+    assert calls[1].args[1] == ["status", "run-test"]
+
+
+def test_configure_starts_waiting_run(tmp_path):
+    profile = tmp_path / "profile.json"
+    providers = tmp_path / "providers.json"
+    profile.write_text('{"llm": {"provider": "old", "model": "old"}}')
+    providers.write_text('{"providers": {}}')
+    from zipfile import ZipFile
+    wheel = tmp_path / "skiller.whl"
+    with ZipFile(wheel, "w") as archive:
+        archive.writestr("skiller/application/config/providers.json", json.dumps({
+            "providers": {"codex": {"enabled": True, "models": [{"model": "gpt-6-luna"}]}}
+        }))
+    agent = object.__new__(SkillerAgent)
+    agent.model_name = "gpt-6-luna"
+    agent.options = SkillerOptions(wheel=wheel, profile=profile, providers=providers)
+    agent.exec_as_agent = AsyncMock(side_effect=[
+        SimpleNamespace(return_code=0),
+        SimpleNamespace(return_code=0, stdout="/root"),
+    ])
+    agent._execute_cli = AsyncMock(return_value={**WAIT, "run_id": "new-run"})
+    uploaded_profiles = []
+
+    async def capture_upload(source, target):
+        if target.endswith("/profile.json"):
+            uploaded_profiles.append(json.loads(source.read_text()))
+
+    environment = SimpleNamespace(upload_file=AsyncMock(side_effect=capture_upload))
+    asyncio.run(agent.configure(environment))
+    assert uploaded_profiles[0]["llm"] == {"provider": "codex", "model": "gpt-6-luna"}
+    assert json.loads(profile.read_text())["llm"]["model"] == "old"
+    assert agent._run_id == "new-run"
+    assert agent._execute_cli.await_args.args[1] == [
+        "run", "/installed-agent/skiller/sk-harbor.yaml",
+    ]
+
+
+def test_cli_rejects_nonzero_exit(tmp_path):
+    agent = object.__new__(SkillerAgent)
+    agent.logs_dir = tmp_path
+    agent.exec_as_agent = AsyncMock(return_value=SimpleNamespace(
+        return_code=1, stdout=json.dumps({"status": "FAILED"}), stderr="failure",
+    ))
+    try:
+        asyncio.run(agent._execute_cli(object(), ["status", "id"], "status"))
+    except RuntimeError:
+        assert (tmp_path / "status.stderr.txt").read_text() == "failure"
+        return
+    raise AssertionError("CLI failure was not rejected")
+
+
+def test_harness_layout_and_references():
+    from adapter.skiller_agent import FLOW
+
+    root = Path(__file__).parents[1]
+    assert FLOW == root / "harness/sk-harbor/sk-harbor.yaml"
+    flow = FLOW.read_text()
+    assert "name: sk-harbor" in flow
+    for name in ("profile.json", "system.md"):
+        assert f'file: "./{name}"' in flow
+        assert (FLOW.parent / name).is_file()
+    assert (FLOW.parent / "providers.json").is_file()
+    launcher = (root / "scripts/run-deepseek.sh").read_text()
+    for name in ("profile.json", "providers.json"):
+        assert f"harness/sk-harbor/{name}" in launcher

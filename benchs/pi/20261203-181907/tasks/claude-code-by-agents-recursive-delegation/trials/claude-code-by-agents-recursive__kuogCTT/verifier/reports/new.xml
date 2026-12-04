@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="7" failures="0" errors="0" time="0.387">
+    <testsuite name="tests/handlers/recursiveDelegation.test.ts" timestamp="2026-12-03T18:24:43.518Z" hostname="9f023cfc0b16" tests="7" failures="0" errors="0" skipped="0" time="0.027360836">
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should execute specified agent when orchestrator emits delegate_task tool call" time="0.013290839">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Create login form&quot;,
+  &quot;requestId&quot;: &quot;req-1&quot;,
+  &quot;sessionId&quot;: &quot;session-1&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend Agent&quot;,
+      &quot;description&quot;: &quot;Handles frontend development&quot;,
+      &quot;workingDirectory&quot;: &quot;/tmp/frontend&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://localhost:8080&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Create login form...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 1,
+  prompt: &apos;Create login form&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;Create login form&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 2,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;Login form created&quot;,&quot;tool_use_id&quot;:&quot;toolu_test_dele...&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should communicate sub-agent execution errors back to orchestrator" time="0.001924143">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Create dashboard&quot;,
+  &quot;requestId&quot;: &quot;req-4&quot;,
+  &quot;sessionId&quot;: &quot;session-4&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend Agent&quot;,
+      &quot;description&quot;: &quot;Handles frontend development&quot;,
+      &quot;workingDirectory&quot;: &quot;/tmp/frontend&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://localhost:8080&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Create dashboard...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 1,
+  prompt: &apos;Create dashboard&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;Create dashboard&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 2,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:true,&quot;content&quot;:&quot;Dashboard creation failed: Missing dependencies&quot;,&quot;t...&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should handle unknown agent in delegation gracefully" time="0.001524744">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Delegate to unknown&quot;,
+  &quot;requestId&quot;: &quot;req-8&quot;,
+  &quot;sessionId&quot;: &quot;session-8&quot;,
+  &quot;availableAgents&quot;: []
+}
+[Multi-Agent] Processing request: { message: &apos;Delegate to unknown...&apos;, availableAgents: [] }
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 1,
+  prompt: &apos;Delegate to unknown&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 2,
+  prompt: `{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:true,&quot;content&quot;:&quot;Agent &apos;unknown-agent&apos; not found or provider not ava...`,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should block circular delegation" time="0.001330324">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Orchestrate&quot;,
+  &quot;requestId&quot;: &quot;req-10&quot;,
+  &quot;sessionId&quot;: &quot;session-10&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend Agent&quot;,
+      &quot;description&quot;: &quot;Handles frontend&quot;,
+      &quot;workingDirectory&quot;: &quot;/tmp/frontend&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://localhost:8080&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Orchestrate...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 1,
+  prompt: &apos;Orchestrate&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;Task&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should support multi-level delegation (A-&gt;B-&gt;C)" time="0.001739503">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Build API&quot;,
+  &quot;requestId&quot;: &quot;req-ml&quot;,
+  &quot;sessionId&quot;: &quot;session-ml&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/f&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://f&quot;
+    },
+    {
+      &quot;id&quot;: &quot;backend&quot;,
+      &quot;name&quot;: &quot;Backend&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/b&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://b&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Build API...&apos;, availableAgents: [ &apos;frontend&apos;, &apos;backend&apos; ] }
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 1,
+  prompt: &apos;Build API&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;Call backend&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;backend&apos; {
+  invocation: 1,
+  prompt: &apos;Return OK&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos;, &apos;backend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 2,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;Backend OK&quot;,&quot;tool_use_id&quot;:&quot;t2&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 2,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;Frontend done&quot;,&quot;tool_use_id&quot;:&quot;t1&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should reject or handle empty instructions" time="0.005346657">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Delegate with empty&quot;,
+  &quot;requestId&quot;: &quot;req-ei&quot;,
+  &quot;sessionId&quot;: &quot;session-ei&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;F&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/f&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://f&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Delegate with empty...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 1,
+  prompt: &apos;Delegate with empty&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 2,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 3,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 4,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 5,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 6,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 7,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 8,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 9,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 10,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 11,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 12,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 13,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 14,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 15,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 16,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 17,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 18,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 19,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 20,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 21,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 22,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 23,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 24,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 25,
+  prompt: &apos;{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;te&quot;}&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should handle sub-agent that returns no text" time="0.001081323">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Silent delegate&quot;,
+  &quot;requestId&quot;: &quot;req-silent&quot;,
+  &quot;sessionId&quot;: &quot;session-silent&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;F&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/f&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://f&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Silent delegate...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 1,
+  prompt: &apos;Silent delegate&apos;,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;frontend&apos; {
+  invocation: 1,
+  prompt: &apos;Say nothing&apos;,
+  delegationChain: [ &apos;orchestrator&apos;, &apos;frontend&apos; ],
+  hasHistory: false
+}
+[Multi-Agent] Running agent &apos;orchestrator&apos; {
+  invocation: 2,
+  prompt: `{&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No output was returned by agent &apos;frontend&apos;.&quot;,&quot;tool...`,
+  delegationChain: [ &apos;orchestrator&apos; ],
+  hasHistory: true
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>

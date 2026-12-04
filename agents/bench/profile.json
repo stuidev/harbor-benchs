@@ -1,0 +1,54 @@
+{
+  "llm": {
+    "model": "gpt-6.1-sol",
+    "provider": "codex"
+  },
+  "loop": {
+    "max_turns": 50,
+    "max_tool_calls": 20
+  },
+  "tools": {
+    "shell": {
+      "allowed_paths": [
+        "{{flow.dir}}/../..",
+        "{{runtime.venv}}"
+      ],
+      "allowlist_enabled": true,
+      "allowed_commands": [
+        "harbor",
+        "skiller",
+        "python",
+        "python3",
+        "docker",
+        "df",
+        "free",
+        "uptime",
+        "date",
+        "ls",
+        "cat",
+        "tail",
+        "mkdir",
+        "git",
+        "gh",
+        "ssh"
+      ]
+    },
+    "files": {
+      "read": [
+        "{{flow.dir}}/../.."
+      ],
+      "write": [
+        "{{flow.dir}}/../../jobs",
+        "{{flow.dir}}/../../logs"
+      ]
+    }
+  },
+  "context": {
+    "window_width_tokens": 200000,
+    "compaction": {
+      "compaction_trigger_ratio": 0.8,
+      "compaction_target_ratio": 0.3,
+      "keep_last_blocks": 10
+    }
+  }
+}

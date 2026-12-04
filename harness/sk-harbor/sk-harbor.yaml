@@ -1,0 +1,19 @@
+name: sk-harbor
+version: "0.1"
+start: ask_user
+inputs: {}
+steps:
+  - wait_input: ask_user
+    prompt: "Task instruction"
+    next: worker
+  - agent: worker
+    config:
+      file: "./profile.json"
+    system:
+      file: "./system.md"
+    task: '{{output_value("ask_user").payload.text}}'
+    tools:
+      - shell
+      - files
+    max_turns: 500
+    next: ask_user

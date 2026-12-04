@@ -1,0 +1,16 @@
+name: alarm
+version: "0.1"
+start: schedule
+inputs:
+  run_id: string
+  delay_seconds: string
+  message: string
+steps:
+  - shell: schedule
+    command: '"{{runtime.python}}" "{{flow.dir}}/alarm.py"'
+    env:
+      ALARM_RUN_ID: '{{inputs.run_id}}'
+      ALARM_SELF_RUN_ID: '{{flow.run_id}}'
+      ALARM_DELAY_SECONDS: '{{inputs.delay_seconds}}'
+      ALARM_MESSAGE: '{{inputs.message}}'
+    check: true
