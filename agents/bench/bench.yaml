@@ -1,0 +1,28 @@
+name: bench
+version: "0.1"
+start: ask_user
+inputs: {}
+steps:
+  - wait_input: ask_user
+    prompt: "Benchmark request or alarm"
+    next: supervisor
+  - agent: supervisor
+    config:
+      file: "./profile.json"
+    system:
+      file: "./system.md"
+    instructions:
+      - "../../docs/use-repo.md"
+      - "../../docs/use-hard12-harbor.md"
+      - "../../docs/use-harbor-adapter.md"
+      - "../../docs/use-run-hard12.md"
+      - "../../docs/use-alarm.md"
+    task: |
+      Repository root: {{flow.dir}}/../..
+      Runtime Python: {{runtime.python}}
+      Request: {{output_value("ask_user").payload.text}}
+    tools:
+      - shell
+      - files
+    max_turns: 500
+    next: ask_user
