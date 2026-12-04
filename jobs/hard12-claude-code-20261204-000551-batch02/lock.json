@@ -1,0 +1,368 @@
+{
+    "schema_version": 3,
+    "created_at": "2026-12-04T00:16:45.424636Z",
+    "harbor": {
+        "version": "0.27.0",
+        "is_editable": false
+    },
+    "n_concurrent_trials": 6,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "APIResponseValidationError",
+            "AgentAuthenticationError",
+            "AgentSafetyRefusalError",
+            "AgentTimeoutError",
+            "AgentVersionTooOldError",
+            "ApiProviderResourceNotFoundError",
+            "AuthenticationError",
+            "BadRequestError",
+            "BudgetExceededError",
+            "CancelledError",
+            "ContentPolicyViolationError",
+            "ContextLengthExceededError",
+            "ContextWindowExceededError",
+            "DspyImportError",
+            "MissingExtraError",
+            "ModelNotFoundError",
+            "NonZeroAgentExitCodeError",
+            "NotFoundError",
+            "OutputLengthExceededError",
+            "OutputTokenExceededError",
+            "PermissionDeniedError",
+            "RegradeError",
+            "RewardFileEmptyError",
+            "RewardFileNotFoundError",
+            "ServiceOperationsUnsupportedError",
+            "UnprocessableEntityError",
+            "UnsupportedModelParametersError",
+            "UnsupportedParamsError",
+            "VercelScopeError",
+            "VerifierOutputParseError",
+            "VerifierTimeoutError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "csstree-shorthand-expansion-compression",
+                "type": "local",
+                "digest": "sha256:627fa33cfcfaf60129db60642f2db796987b260089e02900c106dbf815576b38",
+                "source": "hard12",
+                "path": "datasets/hard12/csstree-shorthand-expansion-compression"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_timeout_multiplier": 0.25,
+            "agent": {
+                "name": "claude-code",
+                "model_name": "deepseek/deepseek-flash",
+                "base_url": "https://api.deepseek.com/anthropic",
+                "model_api_key_name": "SKILLER_DEEPSEEK_API_KEY",
+                "model_api_format": "anthropic_messages",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [
+                    "api.deepseek.com"
+                ],
+                "kwargs": {
+                    "version": "2.1.336",
+                    "reasoning_effort": "high"
+                },
+                "env": {
+                    "SKILLER_DEEPSEEK_API_KEY": "${SKILLER_DEEPSEEK_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "limit",
+                "memory_enforcement_policy": "limit",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "marimo-team__marimo-9754-noleak",
+                "type": "local",
+                "digest": "sha256:2c2db793c8f167abda1cedb70a3f6a99d2355aa3a1a9c482496ca19f1250c367",
+                "source": "hard12",
+                "path": "datasets/hard12/marimo-team__marimo-9754-noleak"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_timeout_multiplier": 0.25,
+            "agent": {
+                "name": "claude-code",
+                "model_name": "deepseek/deepseek-flash",
+                "base_url": "https://api.deepseek.com/anthropic",
+                "model_api_key_name": "SKILLER_DEEPSEEK_API_KEY",
+                "model_api_format": "anthropic_messages",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [
+                    "api.deepseek.com"
+                ],
+                "kwargs": {
+                    "version": "2.1.336",
+                    "reasoning_effort": "high"
+                },
+                "env": {
+                    "SKILLER_DEEPSEEK_API_KEY": "${SKILLER_DEEPSEEK_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "limit",
+                "memory_enforcement_policy": "limit",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "csstree-shorthand-expansion-compression",
+                "type": "local",
+                "digest": "sha256:627fa33cfcfaf60129db60642f2db796987b260089e02900c106dbf815576b38",
+                "source": "hard12",
+                "path": "datasets/hard12/csstree-shorthand-expansion-compression"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_timeout_multiplier": 0.25,
+            "agent": {
+                "name": "claude-code",
+                "model_name": "deepseek/deepseek-flash",
+                "base_url": "https://api.deepseek.com/anthropic",
+                "model_api_key_name": "SKILLER_DEEPSEEK_API_KEY",
+                "model_api_format": "anthropic_messages",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [
+                    "api.deepseek.com"
+                ],
+                "kwargs": {
+                    "version": "2.1.336",
+                    "reasoning_effort": "high"
+                },
+                "env": {
+                    "SKILLER_DEEPSEEK_API_KEY": "${SKILLER_DEEPSEEK_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "limit",
+                "memory_enforcement_policy": "limit",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "marimo-team__marimo-9754-noleak",
+                "type": "local",
+                "digest": "sha256:2c2db793c8f167abda1cedb70a3f6a99d2355aa3a1a9c482496ca19f1250c367",
+                "source": "hard12",
+                "path": "datasets/hard12/marimo-team__marimo-9754-noleak"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_timeout_multiplier": 0.25,
+            "agent": {
+                "name": "claude-code",
+                "model_name": "deepseek/deepseek-flash",
+                "base_url": "https://api.deepseek.com/anthropic",
+                "model_api_key_name": "SKILLER_DEEPSEEK_API_KEY",
+                "model_api_format": "anthropic_messages",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [
+                    "api.deepseek.com"
+                ],
+                "kwargs": {
+                    "version": "2.1.336",
+                    "reasoning_effort": "high"
+                },
+                "env": {
+                    "SKILLER_DEEPSEEK_API_KEY": "${SKILLER_DEEPSEEK_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "limit",
+                "memory_enforcement_policy": "limit",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "csstree-shorthand-expansion-compression",
+                "type": "local",
+                "digest": "sha256:627fa33cfcfaf60129db60642f2db796987b260089e02900c106dbf815576b38",
+                "source": "hard12",
+                "path": "datasets/hard12/csstree-shorthand-expansion-compression"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_timeout_multiplier": 0.25,
+            "agent": {
+                "name": "claude-code",
+                "model_name": "deepseek/deepseek-flash",
+                "base_url": "https://api.deepseek.com/anthropic",
+                "model_api_key_name": "SKILLER_DEEPSEEK_API_KEY",
+                "model_api_format": "anthropic_messages",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [
+                    "api.deepseek.com"
+                ],
+                "kwargs": {
+                    "version": "2.1.336",
+                    "reasoning_effort": "high"
+                },
+                "env": {
+                    "SKILLER_DEEPSEEK_API_KEY": "${SKILLER_DEEPSEEK_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "limit",
+                "memory_enforcement_policy": "limit",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "separate"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        },
+        {
+            "schema_version": 2,
+            "task": {
+                "name": "marimo-team__marimo-9754-noleak",
+                "type": "local",
+                "digest": "sha256:2c2db793c8f167abda1cedb70a3f6a99d2355aa3a1a9c482496ca19f1250c367",
+                "source": "hard12",
+                "path": "datasets/hard12/marimo-team__marimo-9754-noleak"
+            },
+            "install_only": false,
+            "timeout_multiplier": 1.0,
+            "agent_timeout_multiplier": 0.25,
+            "agent": {
+                "name": "claude-code",
+                "model_name": "deepseek/deepseek-flash",
+                "base_url": "https://api.deepseek.com/anthropic",
+                "model_api_key_name": "SKILLER_DEEPSEEK_API_KEY",
+                "model_api_format": "anthropic_messages",
+                "skip_model_parsing": false,
+                "skills": [],
+                "resume_trajectory": false,
+                "extra_allowed_hosts": [
+                    "api.deepseek.com"
+                ],
+                "kwargs": {
+                    "version": "2.1.336",
+                    "reasoning_effort": "high"
+                },
+                "env": {
+                    "SKILLER_DEEPSEEK_API_KEY": "${SKILLER_DEEPSEEK_API_KEY}"
+                },
+                "mcp_servers": []
+            },
+            "bridge_inputs": {},
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "stream": false,
+                "cpu_enforcement_policy": "limit",
+                "memory_enforcement_policy": "limit",
+                "extra_docker_compose": [],
+                "kwargs": {},
+                "extra_allowed_hosts": []
+            },
+            "verifier": {
+                "disable": false,
+                "environment_mode": "shared"
+            },
+            "artifacts": [],
+            "override_error_policy": {}
+        }
+    ]
+}

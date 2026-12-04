@@ -1,0 +1,50 @@
+[
+  {
+    "trial": "instance_navidrome__navidrome-69__vGXikrq",
+    "result_path": "jobs/hard12-claude-code-20261204-000551-batch03/instance_navidrome__navidrome-69__vGXikrq/result.json",
+    "exception": {
+      "exception_type": "NetworkConnectionError",
+      "exception_message": "Command failed (exit 7): set -euo pipefail; curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- 2.1.336 && echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.bashrc && export PATH=\"$HOME/.local/bin:$PATH\" && claude --version\nstdout: curl: (7) Failed to connect to downloads.claude.ai port 443 after 4001 ms: Couldn't connect to server\n\nstderr: None",
+      "exception_traceback": "Traceback (most recent call last):\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/trial/trial.py\", line 613, in run\n    await self._prepare()\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/trial/trial.py\", line 663, in _prepare\n    await self._setup_agent()\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/trial/trial.py\", line 1915, in _setup_agent\n    await asyncio.wait_for(\n    ...<2 lines>...\n    )\n  File \"/usr/lib/python3.14/asyncio/tasks.py\", line 488, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/agents/installed/base.py\", line 1196, in setup\n    await self.install(environment)\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/agents/installed/claude_code.py\", line 637, in install\n    await self.exec_as_agent(\n    ...<9 lines>...\n    )\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/agents/installed/base.py\", line 1126, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/agents/installed/base.py\", line 1093, in _exec\n    raise self._classify_exec_error(command, result)\nharbor.agents.installed.base.NetworkConnectionError: Command failed (exit 7): set -euo pipefail; curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- 2.1.336 && echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.bashrc && export PATH=\"$HOME/.local/bin:$PATH\" && claude --version\nstdout: curl: (7) Failed to connect to downloads.claude.ai port 443 after 4001 ms: Couldn't connect to server\n\nstderr: None\n",
+      "occurred_at": "2026-12-04T00:33:15.280413Z",
+      "policy": {
+        "should_retry": true,
+        "should_grade": true,
+        "has_valid_reward": false
+      }
+    },
+    "verifier_result": null
+  },
+  {
+    "trial": "instance_navidrome__navidrome-69__K8GRvBV",
+    "result_path": "jobs/hard12-claude-code-20261204-000551-batch03/instance_navidrome__navidrome-69__K8GRvBV/result.json",
+    "exception": {
+      "exception_type": "NetworkConnectionError",
+      "exception_message": "Command failed (exit 7): set -euo pipefail; curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- 2.1.336 && echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.bashrc && export PATH=\"$HOME/.local/bin:$PATH\" && claude --version\nstdout: curl: (7) Failed to connect to downloads.claude.ai port 443 after 4001 ms: Couldn't connect to server\n\nstderr: None",
+      "exception_traceback": "Traceback (most recent call last):\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/trial/trial.py\", line 613, in run\n    await self._prepare()\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/trial/trial.py\", line 663, in _prepare\n    await self._setup_agent()\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/trial/trial.py\", line 1915, in _setup_agent\n    await asyncio.wait_for(\n    ...<2 lines>...\n    )\n  File \"/usr/lib/python3.14/asyncio/tasks.py\", line 488, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/agents/installed/base.py\", line 1196, in setup\n    await self.install(environment)\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/agents/installed/claude_code.py\", line 637, in install\n    await self.exec_as_agent(\n    ...<9 lines>...\n    )\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/agents/installed/base.py\", line 1126, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/agents/installed/base.py\", line 1093, in _exec\n    raise self._classify_exec_error(command, result)\nharbor.agents.installed.base.NetworkConnectionError: Command failed (exit 7): set -euo pipefail; curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- 2.1.336 && echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.bashrc && export PATH=\"$HOME/.local/bin:$PATH\" && claude --version\nstdout: curl: (7) Failed to connect to downloads.claude.ai port 443 after 4001 ms: Couldn't connect to server\n\nstderr: None\n",
+      "occurred_at": "2026-12-04T00:33:15.277248Z",
+      "policy": {
+        "should_retry": true,
+        "should_grade": true,
+        "has_valid_reward": false
+      }
+    },
+    "verifier_result": null
+  },
+  {
+    "trial": "instance_navidrome__navidrome-69__y9dYKtB",
+    "result_path": "jobs/hard12-claude-code-20261204-000551-batch03/instance_navidrome__navidrome-69__y9dYKtB/result.json",
+    "exception": {
+      "exception_type": "NetworkConnectionError",
+      "exception_message": "Command failed (exit 7): set -euo pipefail; curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- 2.1.336 && echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.bashrc && export PATH=\"$HOME/.local/bin:$PATH\" && claude --version\nstdout: curl: (7) Failed to connect to downloads.claude.ai port 443 after 4001 ms: Couldn't connect to server\n\nstderr: None",
+      "exception_traceback": "Traceback (most recent call last):\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/trial/trial.py\", line 613, in run\n    await self._prepare()\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/trial/trial.py\", line 663, in _prepare\n    await self._setup_agent()\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/trial/trial.py\", line 1915, in _setup_agent\n    await asyncio.wait_for(\n    ...<2 lines>...\n    )\n  File \"/usr/lib/python3.14/asyncio/tasks.py\", line 488, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/agents/installed/base.py\", line 1196, in setup\n    await self.install(environment)\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/agents/installed/claude_code.py\", line 637, in install\n    await self.exec_as_agent(\n    ...<9 lines>...\n    )\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/agents/installed/base.py\", line 1126, in exec_as_agent\n    return await self._exec(\n           ^^^^^^^^^^^^^^^^^\n        environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/home/max/develop/harbor-hard12/.venv/lib/python3.14/site-packages/harbor/agents/installed/base.py\", line 1093, in _exec\n    raise self._classify_exec_error(command, result)\nharbor.agents.installed.base.NetworkConnectionError: Command failed (exit 7): set -euo pipefail; curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash -s -- 2.1.336 && echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> ~/.bashrc && export PATH=\"$HOME/.local/bin:$PATH\" && claude --version\nstdout: curl: (7) Failed to connect to downloads.claude.ai port 443 after 4001 ms: Couldn't connect to server\n\nstderr: None\n",
+      "occurred_at": "2026-12-04T00:33:15.145446Z",
+      "policy": {
+        "should_retry": true,
+        "should_grade": true,
+        "has_valid_reward": false
+      }
+    },
+    "verifier_result": null
+  }
+]

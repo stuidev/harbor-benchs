@@ -1,0 +1,38 @@
+{
+  "collected_at": "2026-12-03T14:08:10.637298+00:00",
+  "note": "Alarma notificó pero conserva CREATED/STEP_STARTED al cerrar lote4. Se preserva evidencia antes de eliminar su registro obsoleto; causa no confirmada.",
+  "status": {
+    "run_id": "dc68bed8-9e5e-4070-8106-716121c4a279",
+    "status": "CREATED",
+    "wait_type": "none",
+    "prompt": "",
+    "last_event_sequence": 2,
+    "last_event_type": "STEP_STARTED"
+  },
+  "logs": [
+    {
+      "sequence": 1,
+      "id": "a572378e-f929-43de-88bc-78f09b2390c2",
+      "run_id": "dc68bed8-9e5e-4070-8106-716121c4a279",
+      "type": "RUN_CREATE",
+      "created_at": "2026-12-03 13:36:21",
+      "step_id": null,
+      "step_type": null,
+      "agent_sequence": null,
+      "payload": {
+        "flow_path": "/home/max/develop/harbor-hard12/agents/alarm/alarm.yaml"
+      }
+    },
+    {
+      "sequence": 2,
+      "id": "2483cfba-abaa-4263-9254-a31678b7d35a",
+      "run_id": "dc68bed8-9e5e-4070-8106-716121c4a279",
+      "type": "STEP_STARTED",
+      "created_at": "2026-12-03 13:36:22",
+      "step_id": "schedule",
+      "step_type": "shell",
+      "agent_sequence": null,
+      "payload": {}
+    }
+  ]
+}

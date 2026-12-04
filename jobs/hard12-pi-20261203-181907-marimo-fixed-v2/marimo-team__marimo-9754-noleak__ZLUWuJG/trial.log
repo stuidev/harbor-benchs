@@ -1,0 +1,15 @@
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Skipping image OS validation for hb__478c569a0d7241c0bc4bc62bf6921c96: docker inspect returned 1
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && mkdir -p /tmp/harbor-pi-agent && chmod 700 /tmp/harbor-pi-agent
+Command outputs captured
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && chmod 600 /tmp/harbor-pi-agent/models.json
+Command outputs captured
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && pi_instruction_d1f31ed90e4b4c76a0f39242e713575e="$PI_INSTRUCTION_D1F31ED90E4B4C76A0F39242E713575E"; unset PI_INSTRUCTION_D1F31ED90E4B4C76A0F39242E713575E; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && printf "%s" "$pi_instruction_d1f31ed90e4b4c76a0f39242e713575e" | PI_CODING_AGENT_DIR=/tmp/harbor-pi-agent pi --print --mode json --session-dir /logs/agent/pi/sessions --provider harbor-endpoint --model deepseek-flash --thinking high 2>&1 | grep -v '"type":"message_update"' | stdbuf -oL tee /logs/agent/pi.txt
+Command outputs captured
+Wrote Pi trajectory to jobs/hard12-pi-20261203-181907-marimo-fixed-v2/marimo-team__marimo-9754-noleak__ZLUWuJG/agent/trajectory.json
+Collecting main service artifacts
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.

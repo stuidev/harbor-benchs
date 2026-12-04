@@ -1,0 +1,191 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.0.0",
+  "reportId": "e3869111-fb65-436a-bf37-1abfbd29a9c6",
+  "timestamp": "2026-12-03T14:04:17.792101288Z",
+  "generatedBy": "go-ctrf-json-reporter",
+  "results": {
+    "tool": {
+      "name": "gotest"
+    },
+    "summary": {
+      "tests": 17,
+      "passed": 6,
+      "failed": 11,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "start": 1796306657792,
+      "stop": 1796306661893
+    },
+    "tests": [
+      {
+        "name": "TestHarness_CoalesceValues_InvalidStrategyIgnored",
+        "status": "passed",
+        "duration": 0,
+        "start": 1796306659943,
+        "stop": 1796306659944,
+        "suite": "helm.sh/helm/v4/pkg/chart/common/util",
+        "filePath": "pkg/chart/common/util/merge_strategy_test.go"
+      },
+      {
+        "name": "TestHarness_CoalesceValues_EmptyAnnotationPathIgnored",
+        "status": "passed",
+        "duration": 0,
+        "start": 1796306659944,
+        "stop": 1796306659944,
+        "suite": "helm.sh/helm/v4/pkg/chart/common/util",
+        "filePath": "pkg/chart/common/util/merge_strategy_test.go"
+      },
+      {
+        "name": "TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend",
+        "status": "failed",
+        "duration": 0,
+        "start": 1796306659944,
+        "stop": 1796306659948,
+        "suite": "helm.sh/helm/v4/pkg/chart/common/util",
+        "message": "=== RUN   TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend\n    merge_strategy_test.go:81: \n        \tError Trace:\t/app/pkg/chart/common/util/merge_strategy_test.go:81\n        \tError:      \t\"[c]\" should have 3 item(s), but has 1\n        \tTest:       \tTestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend\n        \tMessages:   \tmerge without key should fall back to append\n    merge_strategy_test.go:82: \n        \tError Trace:\t/app/pkg/chart/common/util/merge_strategy_test.go:82\n        \tError:      \tNot equal: \n        \t            \texpected: \"a\"\n        \t            \tactual  : \"c\"\n        \t            \t\n        \t            \tDiff:\n        \t            \t--- Expected\n        \t            \t+++ Actual\n        \t            \t@@ -1 +1 @@\n        \t            \t-a\n        \t            \t+c\n        \tTest:       \tTestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend\n--- FAIL: TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend (0.00s)\npanic: runtime error: index out of range [1] with length 1 [recovered, repanicked]\n\ngoroutine 11 [running]:\ntesting.tRunner.func1.2({0x1751e00, 0xc00048e3c0})\n\t/usr/local/go/src/testing/testing.go:1872 +0x237\ntesting.tRunner.func1()\n\t/usr/local/go/src/testing/testing.go:1875 +0x35b\npanic({0x1751e00?, 0xc00048e3c0?})\n\t/usr/local/go/src/runtime/panic.go:783 +0x132\nhelm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend(0xc000485500)\n\t/app/pkg/chart/common/util/merge_strategy_test.go:83 +0x452\ntesting.tRunner(0xc000485500, 0x1952748)\n\t/usr/local/go/src/testing/testing.go:1934 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/usr/local/go/src/testing/testing.go:1997 +0x465\n",
+        "filePath": "pkg/chart/common/util/merge_strategy_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_MergeStrategy_ValidAnnotations",
+        "status": "passed",
+        "duration": 0,
+        "start": 1796306661508,
+        "stop": 1796306661509,
+        "suite": "helm.sh/helm/v4/pkg/chart/v2/lint/rules",
+        "filePath": "pkg/chart/v2/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_MergeStrategy_MergeWithoutKey",
+        "status": "failed",
+        "duration": 0,
+        "start": 1796306661509,
+        "stop": 1796306661510,
+        "suite": "helm.sh/helm/v4/pkg/chart/v2/lint/rules",
+        "message": "=== RUN   TestHarness_Lint_MergeStrategy_MergeWithoutKey\n    merge_strategy_lint_test.go:75: \n        \tError Trace:\t/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:75\n        \tError:      \tShould be true\n        \tTest:       \tTestHarness_Lint_MergeStrategy_MergeWithoutKey\n        \tMessages:   \tmerge without merge-key should produce a warning about containers\n--- FAIL: TestHarness_Lint_MergeStrategy_MergeWithoutKey (0.00s)\n",
+        "filePath": "pkg/chart/v2/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_MergeStrategy_OrphanMergeKey",
+        "status": "failed",
+        "duration": 0,
+        "start": 1796306661510,
+        "stop": 1796306661511,
+        "suite": "helm.sh/helm/v4/pkg/chart/v2/lint/rules",
+        "message": "=== RUN   TestHarness_Lint_MergeStrategy_OrphanMergeKey\n    merge_strategy_lint_test.go:95: \n        \tError Trace:\t/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:95\n        \tError:      \tShould be true\n        \tTest:       \tTestHarness_Lint_MergeStrategy_OrphanMergeKey\n        \tMessages:   \torphan merge-key should produce a warning about containers\n--- FAIL: TestHarness_Lint_MergeStrategy_OrphanMergeKey (0.00s)\n",
+        "filePath": "pkg/chart/v2/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_MergeStrategy_InvalidStrategy",
+        "status": "failed",
+        "duration": 0,
+        "start": 1796306661511,
+        "stop": 1796306661511,
+        "suite": "helm.sh/helm/v4/pkg/chart/v2/lint/rules",
+        "message": "=== RUN   TestHarness_Lint_MergeStrategy_InvalidStrategy\n    merge_strategy_lint_test.go:115: \n        \tError Trace:\t/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:115\n        \tError:      \tShould be true\n        \tTest:       \tTestHarness_Lint_MergeStrategy_InvalidStrategy\n        \tMessages:   \tinvalid strategy should produce a warning\n--- FAIL: TestHarness_Lint_MergeStrategy_InvalidStrategy (0.00s)\n",
+        "filePath": "pkg/chart/v2/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_MergeStrategy_NoAnnotations",
+        "status": "passed",
+        "duration": 0,
+        "start": 1796306661511,
+        "stop": 1796306661512,
+        "suite": "helm.sh/helm/v4/pkg/chart/v2/lint/rules",
+        "filePath": "pkg/chart/v2/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_MergeStrategy_PathNotInValues",
+        "status": "failed",
+        "duration": 0,
+        "start": 1796306661512,
+        "stop": 1796306661513,
+        "suite": "helm.sh/helm/v4/pkg/chart/v2/lint/rules",
+        "message": "=== RUN   TestHarness_Lint_MergeStrategy_PathNotInValues\n    merge_strategy_lint_test.go:151: \n        \tError Trace:\t/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:151\n        \tError:      \tShould be true\n        \tTest:       \tTestHarness_Lint_MergeStrategy_PathNotInValues\n        \tMessages:   \tshould warn when strategy path is not in default values\n--- FAIL: TestHarness_Lint_MergeStrategy_PathNotInValues (0.00s)\n",
+        "filePath": "pkg/chart/v2/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_MergeStrategy_PathNotArray",
+        "status": "failed",
+        "duration": 0,
+        "start": 1796306661513,
+        "stop": 1796306661514,
+        "suite": "helm.sh/helm/v4/pkg/chart/v2/lint/rules",
+        "message": "=== RUN   TestHarness_Lint_MergeStrategy_PathNotArray\n    merge_strategy_lint_test.go:172: \n        \tError Trace:\t/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:172\n        \tError:      \tShould be true\n        \tTest:       \tTestHarness_Lint_MergeStrategy_PathNotArray\n        \tMessages:   \tshould warn when strategy path resolves to non-array\n--- FAIL: TestHarness_Lint_MergeStrategy_PathNotArray (0.00s)\n",
+        "filePath": "pkg/chart/v2/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_V3_MergeStrategy_ValidAnnotations",
+        "status": "passed",
+        "duration": 0,
+        "start": 1796306661888,
+        "stop": 1796306661889,
+        "suite": "helm.sh/helm/v4/internal/chart/v3/lint/rules",
+        "filePath": "internal/chart/v3/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey",
+        "status": "failed",
+        "duration": 0,
+        "start": 1796306661889,
+        "stop": 1796306661890,
+        "suite": "helm.sh/helm/v4/internal/chart/v3/lint/rules",
+        "message": "=== RUN   TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey\n    merge_strategy_lint_test.go:75: \n        \tError Trace:\t/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:75\n        \tError:      \tShould be true\n        \tTest:       \tTestHarness_Lint_V3_MergeStrategy_MergeWithoutKey\n        \tMessages:   \tmerge without merge-key should produce a warning about containers\n--- FAIL: TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey (0.00s)\n",
+        "filePath": "internal/chart/v3/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey",
+        "status": "failed",
+        "duration": 0,
+        "start": 1796306661890,
+        "stop": 1796306661890,
+        "suite": "helm.sh/helm/v4/internal/chart/v3/lint/rules",
+        "message": "=== RUN   TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey\n    merge_strategy_lint_test.go:95: \n        \tError Trace:\t/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:95\n        \tError:      \tShould be true\n        \tTest:       \tTestHarness_Lint_V3_MergeStrategy_OrphanMergeKey\n        \tMessages:   \torphan merge-key should produce a warning about containers\n--- FAIL: TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey (0.00s)\n",
+        "filePath": "internal/chart/v3/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_V3_MergeStrategy_InvalidStrategy",
+        "status": "failed",
+        "duration": 0,
+        "start": 1796306661890,
+        "stop": 1796306661891,
+        "suite": "helm.sh/helm/v4/internal/chart/v3/lint/rules",
+        "message": "=== RUN   TestHarness_Lint_V3_MergeStrategy_InvalidStrategy\n    merge_strategy_lint_test.go:115: \n        \tError Trace:\t/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:115\n        \tError:      \tShould be true\n        \tTest:       \tTestHarness_Lint_V3_MergeStrategy_InvalidStrategy\n        \tMessages:   \tinvalid strategy should produce a warning\n--- FAIL: TestHarness_Lint_V3_MergeStrategy_InvalidStrategy (0.00s)\n",
+        "filePath": "internal/chart/v3/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_V3_MergeStrategy_NoAnnotations",
+        "status": "passed",
+        "duration": 0,
+        "start": 1796306661891,
+        "stop": 1796306661891,
+        "suite": "helm.sh/helm/v4/internal/chart/v3/lint/rules",
+        "filePath": "internal/chart/v3/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_V3_MergeStrategy_PathNotInValues",
+        "status": "failed",
+        "duration": 0,
+        "start": 1796306661891,
+        "stop": 1796306661892,
+        "suite": "helm.sh/helm/v4/internal/chart/v3/lint/rules",
+        "message": "=== RUN   TestHarness_Lint_V3_MergeStrategy_PathNotInValues\n    merge_strategy_lint_test.go:151: \n        \tError Trace:\t/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:151\n        \tError:      \tShould be true\n        \tTest:       \tTestHarness_Lint_V3_MergeStrategy_PathNotInValues\n        \tMessages:   \tshould warn when strategy path is not in default values\n--- FAIL: TestHarness_Lint_V3_MergeStrategy_PathNotInValues (0.00s)\n",
+        "filePath": "internal/chart/v3/lint/rules/merge_strategy_lint_test.go"
+      },
+      {
+        "name": "TestHarness_Lint_V3_MergeStrategy_PathNotArray",
+        "status": "failed",
+        "duration": 0,
+        "start": 1796306661892,
+        "stop": 1796306661893,
+        "suite": "helm.sh/helm/v4/internal/chart/v3/lint/rules",
+        "message": "=== RUN   TestHarness_Lint_V3_MergeStrategy_PathNotArray\n    merge_strategy_lint_test.go:172: \n        \tError Trace:\t/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:172\n        \tError:      \tShould be true\n        \tTest:       \tTestHarness_Lint_V3_MergeStrategy_PathNotArray\n        \tMessages:   \tshould warn when strategy path resolves to non-array\n--- FAIL: TestHarness_Lint_V3_MergeStrategy_PathNotArray (0.00s)\n",
+        "filePath": "internal/chart/v3/lint/rules/merge_strategy_lint_test.go"
+      }
+    ],
+    "extra": {
+      "FailedBuild": true
+    }
+  }
+}

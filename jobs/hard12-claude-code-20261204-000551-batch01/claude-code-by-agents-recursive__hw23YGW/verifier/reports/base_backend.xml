@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="14" failures="0" errors="0" time="0.787">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-04T00:13:43.397Z" hostname="6d7128106995" tests="2" failures="0" errors="0" skipped="0" time="0.011861123">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.002029475">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.008807181">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/handlers/delegation.test.ts" timestamp="2026-12-04T00:13:43.399Z" hostname="6d7128106995" tests="6" failures="0" errors="0" skipped="0" time="0.014434144">
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegate_task delegation &gt; runs the sub-agent and feeds a matching tool_result back to the delegator" time="0.007942462">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegate_task delegation &gt; reports an unknown agent with a stream error and a failed tool_result" time="0.001376444">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegate_task delegation &gt; reports a sub-agent failure only through the tool_result" time="0.001111052">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegate_task delegation &gt; uses a placeholder when the sub-agent produces no text" time="0.001061329">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegate_task delegation &gt; detects circular delegation and emits a stream-level error" time="0.000814858">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegate_task delegation &gt; supports recursive delegation through multiple sub-agents" time="0.001045769">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-04T00:13:43.401Z" hostname="6d7128106995" tests="6" failures="0" errors="0" skipped="0" time="0.010888259">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.001451758">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000298764">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.000170579">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.000577457">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000927273">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.006457771">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,54 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "happy-dom-deterministic-intersectionobserver",
+        "type": "local",
+        "digest": "sha256:6d6abbcb6f116450ad634550e1a29d874181461016a4c69c42c7948c12e674eb",
+        "source": "hard12",
+        "path": "datasets/hard12/happy-dom-deterministic-intersectionobserver"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": 0.25,
+    "agent": {
+        "name": "adapter.pi_agent:PiAgent",
+        "model_name": "deepseek/deepseek-flash",
+        "base_url": "https://api.deepseek.com",
+        "model_api_key_name": "SKILLER_DEEPSEEK_API_KEY",
+        "model_api_format": "openai_chat_completions",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [
+            "api.deepseek.com"
+        ],
+        "kwargs": {
+            "version": "1.8.0",
+            "reasoning_effort": "high",
+            "context_window": 1000000
+        },
+        "env": {
+            "SKILLER_DEEPSEEK_API_KEY": "${SKILLER_DEEPSEEK_API_KEY}"
+        },
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "limit",
+        "memory_enforcement_policy": "limit",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "separate"
+    },
+    "artifacts": [],
+    "override_error_policy": {}
+}

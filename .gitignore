@@ -4,7 +4,6 @@
 
 # Downloaded tasks and experiment data
 /datasets/
-/jobs/
 /logs/
 /diagnostics/
 *.log
@@ -29,3 +28,8 @@ htmlcov/
 !.env.example
 *.pem
 *.key
+
+# Preserve original Harbor job evidence, including execution logs
+!/jobs/
+!/jobs/**/
+!/jobs/**/*.log

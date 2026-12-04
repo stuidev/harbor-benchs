@@ -1,0 +1,64 @@
+{
+  "collected_at": "2026-12-03T20:14:59.358471+00:00",
+  "status": {
+    "run_id": "5f42986b-b854-4eab-8321-c1e12751dc9a",
+    "status": "FAILED",
+    "wait_type": "none",
+    "prompt": "",
+    "last_event_sequence": 4,
+    "last_event_type": "RUN_FINISHED"
+  },
+  "logs": [
+    {
+      "sequence": 1,
+      "id": "ec37ccbc-3585-491e-9b47-163ea1c30c5e",
+      "run_id": "5f42986b-b854-4eab-8321-c1e12751dc9a",
+      "type": "RUN_CREATE",
+      "created_at": "2026-12-03 20:08:18",
+      "step_id": null,
+      "step_type": null,
+      "agent_sequence": null,
+      "payload": {
+        "flow_path": "/home/max/develop/harbor-hard12/agents/alarm/alarm.yaml"
+      }
+    },
+    {
+      "sequence": 2,
+      "id": "be40df79-749a-4ce6-918a-f3940e40677d",
+      "run_id": "5f42986b-b854-4eab-8321-c1e12751dc9a",
+      "type": "STEP_STARTED",
+      "created_at": "2026-12-03 20:08:19",
+      "step_id": "schedule",
+      "step_type": "shell",
+      "agent_sequence": null,
+      "payload": {}
+    },
+    {
+      "sequence": 3,
+      "id": "5c95f8bc-b443-48a6-84ec-d3060e855561",
+      "run_id": "5f42986b-b854-4eab-8321-c1e12751dc9a",
+      "type": "STEP_ERROR",
+      "created_at": "2026-12-03 20:08:41",
+      "step_id": "schedule",
+      "step_type": "shell",
+      "agent_sequence": null,
+      "payload": {
+        "error": "database is locked"
+      }
+    },
+    {
+      "sequence": 4,
+      "id": "f385b962-710c-4e40-870b-3aab1ce2ccf4",
+      "run_id": "5f42986b-b854-4eab-8321-c1e12751dc9a",
+      "type": "RUN_FINISHED",
+      "created_at": "2026-12-03 20:08:41",
+      "step_id": null,
+      "step_type": null,
+      "agent_sequence": null,
+      "payload": {
+        "status": "FAILED",
+        "error": "database is locked"
+      }
+    }
+  ]
+}

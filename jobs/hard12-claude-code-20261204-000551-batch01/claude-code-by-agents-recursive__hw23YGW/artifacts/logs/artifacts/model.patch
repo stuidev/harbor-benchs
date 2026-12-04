@@ -1,0 +1,1017 @@
+diff --git a/backend/handlers/multiAgentChat.ts b/backend/handlers/multiAgentChat.ts
+index 51bb1e3..30530a2 100644
+--- a/backend/handlers/multiAgentChat.ts
++++ b/backend/handlers/multiAgentChat.ts
+@@ -2,13 +2,171 @@ import { Context } from "hono";
+ import type { ChatRequest, StreamResponse } from "../../shared/types.ts";
+ import { globalRegistry } from "../providers/registry.ts";
+ import { globalImageHandler } from "../utils/imageHandling.ts";
+-import type { 
+-  ProviderChatRequest, 
+-  ProviderResponse, 
++import type {
++  ProviderChatRequest,
++  ProviderResponse,
++  ProviderContext,
+   ChatRoomMessage,
+-  AgentCommand 
++  AgentCommand
+ } from "../providers/types.ts";
+ 
++const DELEGATE_TASK_TOOL = "delegate_task";
++const MAX_DELEGATION_DEPTH = 8;
++const MAX_DELEGATION_TURNS = 16;
++const EMPTY_SUBAGENT_OUTPUT = "The delegated agent produced no textual output.";
++
++interface DelegationOutcome {
++  /** Accumulated textual output produced by the agent. */
++  text: string;
++  /** Set when the agent run failed (as opposed to delegating successfully). */
++  error?: string;
++  /** Set when a circular delegation was detected and a stream error was emitted. */
++  circular?: boolean;
++}
++
++let delegationToolUseCounter = 0;
++
++/**
++ * Generate an identifier for a tool_use block when the provider did not
++ * supply one itself. The same id is used for the streamed tool_use and its
++ * matching tool_result.
++ */
++function generateToolUseId(): string {
++  delegationToolUseCounter += 1;
++  return `toolu_delegate_${Date.now()}_${delegationToolUseCounter}`;
++}
++
++function getResponseToolName(response: ProviderResponse): string | undefined {
++  const record = response as {
++    name?: string;
++    tool_use?: { name?: string };
++    toolUse?: { name?: string };
++  };
++  return (
++    response.toolName ??
++    record.name ??
++    record.tool_use?.name ??
++    record.toolUse?.name
++  );
++}
++
++function getResponseToolUseId(response: ProviderResponse): string {
++  const record = response as {
++    tool_use_id?: string;
++    tool_use?: { id?: string };
++    toolUse?: { id?: string };
++  };
++  return (
++    response.toolUseId ??
++    response.id ??
++    record.tool_use_id ??
++    record.tool_use?.id ??
++    record.toolUse?.id ??
++    generateToolUseId()
++  );
++}
++
++function getResponseToolInput(response: ProviderResponse): Record<string, unknown> {
++  const record = response as {
++    input?: unknown;
++    tool_use?: { input?: unknown };
++    toolUse?: { input?: unknown };
++  };
++  const input =
++    response.toolInput ??
++    record.input ??
++    record.tool_use?.input ??
++    record.toolUse?.input;
++
++  if (typeof input === "string") {
++    try {
++      const parsed = JSON.parse(input);
++      return parsed && typeof parsed === "object"
++        ? (parsed as Record<string, unknown>)
++        : {};
++    } catch {
++      return {};
++    }
++  }
++
++  return input && typeof input === "object"
++    ? (input as Record<string, unknown>)
++    : {};
++}
++
++/**
++ * Extract the target agent and instructions from a `delegate_task` tool call.
++ */
++function extractDelegationTarget(
++  input: Record<string, unknown>
++): { agentId: string; instructions: string } | null {
++  const agentIdValue = input.agent_id ?? input.agentId ?? input.agent;
++  if (typeof agentIdValue !== "string" || !agentIdValue.trim()) {
++    return null;
++  }
++
++  const instructionsValue = input.instructions ?? input.instruction ?? input.task;
++  return {
++    agentId: agentIdValue,
++    instructions: typeof instructionsValue === "string" ? instructionsValue : "",
++  };
++}
++
++/**
++ * Build the JSON string that is fed back to the delegating agent as a
++ * tool_result content block.
++ */
++function buildToolResultPayload(
++  toolUseId: string,
++  content: string,
++  isError: boolean
++): string {
++  return JSON.stringify({
++    type: "tool_result",
++    is_error: isError,
++    content,
++    tool_use_id: toolUseId,
++  });
++}
++
++/**
++ * Stream a delegate_task tool_use to the client. The event deliberately
++ * exposes the id in several common shapes so both the flat tool_use protocol
++ * and the SDK-style assistant message can be consumed.
++ */
++function createToolUseStreamEvent(
++  toolUseId: string,
++  toolInput: Record<string, unknown>,
++  sessionId?: string
++): StreamResponse {
++  return {
++    type: "claude_json",
++    data: {
++      type: "tool_use",
++      id: toolUseId,
++      tool_use_id: toolUseId,
++      name: DELEGATE_TASK_TOOL,
++      toolName: DELEGATE_TASK_TOOL,
++      input: toolInput,
++      toolInput,
++      role: "assistant",
++      session_id: sessionId,
++      message: {
++        role: "assistant",
++        content: [
++          {
++            type: "tool_use",
++            id: toolUseId,
++            name: DELEGATE_TASK_TOOL,
++            input: toolInput,
++          },
++        ],
++      },
++    },
++  };
++}
++
++
+ /**
+  * Parse structured commands from chat messages
+  */
+@@ -139,6 +297,292 @@ async function* executeMultiAgentChat(
+   }
+ }
+ 
++/**
++ * Run an agent, transparently handling `delegate_task` tool calls.
++ *
++ * When the agent requests a delegation we run the sub-agent (recursively, so
++ * sub-agents may delegate too), then feed a tool_result back into the
++ * delegating agent's conversation history and re-invoke it so the
++ * conversation can continue.
++ *
++ * The generator yields stream responses. Its return value describes the
++ * accumulated output of this agent run. A `circular` outcome means a fatal
++ * stream error has already been emitted and the whole chain should stop.
++ */
++async function* runAgentWithDelegation(params: {
++  agentId: string;
++  message: string;
++  request: ChatRequest;
++  abortController: AbortController;
++  debugMode: boolean;
++  /** Agent ids already active in this delegation chain, starting with the root. */
++  delegationChain: string[];
++  /** Whether assistant text should be forwarded to the top-level stream. */
++  streamToClient: boolean;
++  /** Overrides the working directory reported by the agent configuration. */
++  workingDirectory?: string;
++}): AsyncGenerator<StreamResponse, DelegationOutcome> {
++  const provider = globalRegistry.getProviderForAgent(params.agentId);
++  const agentConfig = globalRegistry.getAgent(params.agentId);
++
++  if (!provider || !agentConfig) {
++    return {
++      text: "",
++      error: `Agent '${params.agentId}' not found or provider not available`,
++    };
++  }
++
++  if (params.delegationChain.length > MAX_DELEGATION_DEPTH) {
++    yield {
++      type: "error",
++      error: `Maximum delegation depth (${MAX_DELEGATION_DEPTH}) exceeded; possible circular delegation`,
++    };
++    return { text: "", circular: true };
++  }
++
++  const workingDirectory =
++    params.workingDirectory ||
++    agentConfig.workingDirectory ||
++    params.request.workingDirectory;
++
++  // Conversation history for this agent run. The first entry is the prompt we
++  // were invoked with; delegated tool_use/tool_result turns are appended as
++  // the conversation progresses.
++  const conversation: ProviderContext[] = [
++    { role: "user", content: params.message },
++  ];
++
++  let accumulatedText = "";
++  let firstTurn = true;
++  let turns = 0;
++
++  while (true) {
++    turns += 1;
++    if (turns > MAX_DELEGATION_TURNS) {
++      return {
++        text: accumulatedText,
++        error: `Maximum delegation iterations (${MAX_DELEGATION_TURNS}) exceeded`,
++      };
++    }
++
++    let handledDelegation = false;
++
++    // On the first turn the prompt is passed as `message`, so the identical
++    // history entry is omitted from `context`. On subsequent turns the full
++    // conversation (including the tool_result) is replayed to the agent.
++    const contextForTurn = firstTurn ? conversation.slice(0, -1) : conversation;
++
++    const providerRequest: ProviderChatRequest = {
++      message: params.message,
++      sessionId: params.request.sessionId,
++      requestId: params.request.requestId,
++      workingDirectory,
++    };
++
++    // Only include history once there is something to replay, keeping the
++    // first invocation identical to the original single-agent flow.
++    if (contextForTurn.length > 0) {
++      providerRequest.context = contextForTurn;
++    }
++
++    try {
++      const responseStream = provider.executeChat(providerRequest, {
++        debugMode: params.debugMode,
++        abortController: params.abortController,
++        temperature: agentConfig.config?.temperature,
++        maxTokens: agentConfig.config?.maxTokens,
++      });
++
++      // Guard against providers that do not return an async iterable. Treat
++      // that as an empty completion rather than producing a spurious error.
++      if (
++        !responseStream ||
++        typeof (responseStream as AsyncIterable<ProviderResponse>)[
++          Symbol.asyncIterator
++        ] !== "function"
++      ) {
++        return { text: accumulatedText };
++      }
++
++      for await (const response of responseStream) {
++        if (response.type === "error") {
++          return {
++            text: accumulatedText,
++            error: response.error || "Unknown provider error",
++          };
++        }
++
++        if (response.type === "done") {
++          break;
++        }
++
++        if (response.type === "tool_use" && getResponseToolName(response) === DELEGATE_TASK_TOOL) {
++          const toolInput = getResponseToolInput(response);
++          const toolUseId = getResponseToolUseId(response);
++          const target = extractDelegationTarget(toolInput);
++
++          // Surface the tool_use before running the sub-agent. The id used
++          // here is exactly the id written into the matching tool_result.
++          yield createToolUseStreamEvent(toolUseId, toolInput, params.request.sessionId);
++
++          if (!target) {
++            // Malformed delegation request. Feed the error back so the agent
++            // can recover, but do not abort the whole stream.
++            conversation.push({
++              role: "assistant",
++              content: JSON.stringify({
++                type: "tool_use",
++                id: toolUseId,
++                name: DELEGATE_TASK_TOOL,
++                input: toolInput,
++              }),
++            });
++            conversation.push({
++              role: "user",
++              content: buildToolResultPayload(
++                toolUseId,
++                "delegate_task requires an 'agent_id' input",
++                true
++              ),
++            });
++            handledDelegation = true;
++            continue;
++          }
++
++          // Circular delegation: stop immediately. The stream-level error is
++          // the only feedback required in this case.
++          if (params.delegationChain.includes(target.agentId)) {
++            yield {
++              type: "error",
++              error: `Detected circular delegation: ${[
++                ...params.delegationChain,
++                target.agentId,
++              ].join(" -> ")}`,
++            };
++            return { text: accumulatedText, circular: true };
++          }
++
++          const targetProvider = globalRegistry.getProviderForAgent(target.agentId);
++          const targetAgentConfig = globalRegistry.getAgent(target.agentId);
++
++          let toolResultContent: string;
++          let isError = false;
++
++          if (!targetProvider || !targetAgentConfig) {
++            // Unknown agent: emit a stream error *and* a matching failed
++            // tool_result (whose content names the requested agent).
++            const errorMessage = `Agent '${target.agentId}' not found or provider not available`;
++            yield { type: "error", error: errorMessage };
++            toolResultContent = errorMessage;
++            isError = true;
++          } else {
++            let subOutcome: DelegationOutcome;
++            try {
++              subOutcome = yield* runAgentWithDelegation({
++                agentId: target.agentId,
++                message: target.instructions,
++                request: params.request,
++                abortController: params.abortController,
++                debugMode: params.debugMode,
++                delegationChain: [...params.delegationChain, target.agentId],
++                streamToClient: false,
++                workingDirectory: targetAgentConfig.workingDirectory,
++              });
++            } catch (error) {
++              // A sub-agent failure is reported only through the
++              // tool_result, never as a stream-level error.
++              subOutcome = {
++                text: "",
++                error: error instanceof Error ? error.message : String(error),
++              };
++            }
++
++            if (subOutcome.circular) {
++              // The sub-agent already emitted the circular stream error.
++              return { text: accumulatedText, circular: true };
++            }
++
++            if (subOutcome.error) {
++              isError = true;
++              toolResultContent = subOutcome.error;
++            } else {
++              toolResultContent =
++                subOutcome.text.trim() || EMPTY_SUBAGENT_OUTPUT;
++            }
++          }
++
++          // Record the assistant's tool_use followed by the tool_result. The
++          // tool_result JSON is the content of a message in the history that
++          // will be replayed when the delegating agent is re-invoked.
++          conversation.push({
++            role: "assistant",
++            content: JSON.stringify({
++              type: "tool_use",
++              id: toolUseId,
++              name: DELEGATE_TASK_TOOL,
++              input: toolInput,
++            }),
++          });
++          conversation.push({
++            role: "user",
++            content: buildToolResultPayload(
++              toolUseId,
++              toolResultContent,
++              isError
++            ),
++          });
++
++          handledDelegation = true;
++          continue;
++        }
++
++        // Convert non-delegation provider responses to stream responses.
++        if (params.streamToClient) {
++          const chatRoomMessage = createChatRoomMessage(response, params.agentId);
++
++          if (chatRoomMessage) {
++            yield {
++              type: "claude_json",
++              data: {
++                type: "chat_room_message",
++                message: chatRoomMessage,
++                session_id: params.request.sessionId,
++              },
++            };
++          }
++
++          // Also send original response format for compatibility
++          if (response.type === "text") {
++            yield {
++              type: "claude_json",
++              data: {
++                type: "assistant",
++                content: response.content,
++                model: response.metadata?.model,
++              },
++            };
++          }
++        }
++
++        if (response.type === "text") {
++          accumulatedText += response.content || "";
++        }
++      }
++    } catch (error) {
++      return {
++        text: accumulatedText,
++        error: error instanceof Error ? error.message : String(error),
++      };
++    }
++
++    if (!handledDelegation) {
++      return { text: accumulatedText };
++    }
++
++    firstTurn = false;
++  }
++}
++
+ /**
+  * Execute chat with a single agent
+  */
+@@ -151,7 +595,7 @@ async function* executeSingleAgent(
+ ): AsyncGenerator<StreamResponse> {
+   const provider = globalRegistry.getProviderForAgent(agentId);
+   const agentConfig = globalRegistry.getAgent(agentId);
+-  
++
+   if (!provider || !agentConfig) {
+     yield {
+       type: "error",
+@@ -159,61 +603,34 @@ async function* executeSingleAgent(
+     };
+     return;
+   }
+-  
++
+   // Handle special commands
+   if (command?.command === "capture_screen") {
+     yield* handleScreenCapture(agentId, request, command, abortController, debugMode);
+     return;
+   }
+-  
+-  // Build provider request
+-  const providerRequest: ProviderChatRequest = {
++
++  const outcome = yield* runAgentWithDelegation({
++    agentId,
+     message: request.message,
+-    sessionId: request.sessionId,
+-    requestId: request.requestId,
+-    workingDirectory: request.workingDirectory || agentConfig.workingDirectory,
+-  };
+-  
+-  // Execute with provider
+-  for await (const response of provider.executeChat(providerRequest, {
+-    debugMode,
++    request,
+     abortController,
+-    temperature: agentConfig.config?.temperature,
+-    maxTokens: agentConfig.config?.maxTokens,
+-  })) {
+-    // Convert provider response to stream response
+-    const chatRoomMessage = createChatRoomMessage(response, agentId);
+-    
+-    if (chatRoomMessage) {
+-      // Send as chat room protocol message
+-      yield {
+-        type: "claude_json",
+-        data: {
+-          type: "chat_room_message",
+-          message: chatRoomMessage,
+-          session_id: request.sessionId,
+-        },
+-      };
+-    }
+-    
+-    // Also send original response format for compatibility
+-    if (response.type === "text") {
+-      yield {
+-        type: "claude_json",
+-        data: {
+-          type: "assistant",
+-          content: response.content,
+-          model: response.metadata?.model,
+-        },
+-      };
+-    } else if (response.type === "done") {
+-      yield { type: "done" };
+-      return;
+-    } else if (response.type === "error") {
+-      yield { type: "error", error: response.error };
+-      return;
+-    }
++    debugMode,
++    delegationChain: [agentId],
++    streamToClient: true,
++    workingDirectory: request.workingDirectory || agentConfig.workingDirectory,
++  });
++
++  if (outcome.circular) {
++    return;
+   }
++
++  if (outcome.error) {
++    yield { type: "error", error: outcome.error };
++    return;
++  }
++
++  yield { type: "done" };
+ }
+ 
+ /**
+diff --git a/backend/providers/claude-code.ts b/backend/providers/claude-code.ts
+index fa5b5f6..9966548 100644
+--- a/backend/providers/claude-code.ts
++++ b/backend/providers/claude-code.ts
+@@ -42,7 +42,17 @@ export class ClaudeCodeProvider implements AgentProvider {
+       if (request.message.startsWith("/")) {
+         processedMessage = request.message.substring(1);
+       }
+-      
++
++      // Replay prior conversation context. This is how a delegating agent
++      // sees the tool_result fed back after a delegated task completes before
++      // it is re-invoked to continue the conversation.
++      if (request.context && request.context.length > 0) {
++        const transcript = request.context
++          .map((contextMessage) => `${contextMessage.role}: ${contextMessage.content}`)
++          .join("\n\n");
++        processedMessage = `${transcript}\n\n${processedMessage}`;
++      }
++
+       // If images are provided, we need to save them temporarily and reference them
+       if (request.images && request.images.length > 0) {
+         const imageReferences: string[] = [];
+@@ -151,6 +161,7 @@ export class ClaudeCodeProvider implements AgentProvider {
+                     type: "tool_use",
+                     toolName: contentItem.name,
+                     toolInput: contentItem.input,
++                    toolUseId: contentItem.id,
+                   };
+                 }
+               }
+diff --git a/backend/providers/types.ts b/backend/providers/types.ts
+index 3dff582..ec7a602 100644
+--- a/backend/providers/types.ts
++++ b/backend/providers/types.ts
+@@ -54,6 +54,8 @@ export interface ProviderResponse {
+   imageData?: string; // base64 for images
+   toolName?: string;
+   toolInput?: unknown;
++  toolUseId?: string; // Identifier for tool_use blocks (needed to match tool_result)
++  id?: string; // Alias used by some providers for the tool_use identifier
+   error?: string;
+   metadata?: {
+     model?: string;
+diff --git a/backend/tests/handlers/delegation.test.ts b/backend/tests/handlers/delegation.test.ts
+new file mode 100644
+index 0000000..c644172
+--- /dev/null
++++ b/backend/tests/handlers/delegation.test.ts
+@@ -0,0 +1,403 @@
++import { describe, it, expect, vi, beforeEach } from "vitest";
++import type { Context } from "hono";
++import { handleMultiAgentChatRequest } from "../../handlers/multiAgentChat.ts";
++import { globalRegistry } from "../../providers/registry.ts";
++import type { ChatRequest, StreamResponse } from "../../../shared/types.ts";
++
++vi.mock("../../providers/registry.ts", () => ({
++  globalRegistry: {
++    getProviderForAgent: vi.fn(),
++    getAgent: vi.fn(),
++  },
++}));
++
++vi.mock("../../utils/imageHandling.ts", () => ({
++  globalImageHandler: {
++    captureScreenshot: vi.fn(),
++  },
++}));
++
++interface AgentRun {
++  request: {
++    message?: string;
++    context?: Array<{ role: string; content: string }>;
++  };
++}
++
++function makeProvider() {
++  return {
++    id: "test-provider",
++    name: "Test Provider",
++    type: "openai" as const,
++    supportsImages: () => true,
++    executeChat: vi.fn(),
++  };
++}
++
++function makeAgent(id: string, workingDirectory = `/tmp/${id}`) {
++  return {
++    id,
++    name: id,
++    description: `${id} agent`,
++    provider: "test-provider",
++    workingDirectory,
++  };
++}
++
++async function readStream(response: Response): Promise<StreamResponse[]> {
++  const reader = response.body!.getReader();
++  const decoder = new TextDecoder();
++  let buffer = "";
++  while (true) {
++    const { done, value } = await reader.read();
++    if (done) break;
++    buffer += decoder.decode(value, { stream: true });
++  }
++  return buffer
++    .split("\n")
++    .filter((line) => line.trim())
++    .map((line) => JSON.parse(line) as StreamResponse);
++}
++
++function toolResultMessages(runs: AgentRun[]) {
++  return runs.flatMap((run) => run.request.context ?? [])
++    .filter((message) => {
++      try {
++        return JSON.parse(message.content).type === "tool_result";
++      } catch {
++        return false;
++      }
++    })
++    .map((message) => JSON.parse(message.content));
++}
++
++function toolUseEvents(events: StreamResponse[]) {
++  return events.filter((event) => {
++    const data = event.data as Record<string, unknown> | undefined;
++    return data?.type === "tool_use";
++  });
++}
++
++describe("delegate_task delegation", () => {
++  let requestAbortControllers: Map<string, AbortController>;
++  let mockContext: Partial<Context>;
++  let providerA: ReturnType<typeof makeProvider>;
++  let providerB: ReturnType<typeof makeProvider>;
++  let providerC: ReturnType<typeof makeProvider>;
++
++  beforeEach(() => {
++    vi.clearAllMocks();
++    requestAbortControllers = new Map();
++
++    providerA = makeProvider();
++    providerB = makeProvider();
++    providerC = makeProvider();
++
++    const agents: Record<string, ReturnType<typeof makeAgent>> = {
++      "agent-a": makeAgent("agent-a"),
++      "agent-b": makeAgent("agent-b"),
++      "agent-c": makeAgent("agent-c"),
++    };
++    const providers: Record<string, ReturnType<typeof makeProvider>> = {
++      "agent-a": providerA,
++      "agent-b": providerB,
++      "agent-c": providerC,
++    };
++
++    vi.mocked(globalRegistry.getAgent).mockImplementation(
++      (agentId: string) => agents[agentId] as any
++    );
++    vi.mocked(globalRegistry.getProviderForAgent).mockImplementation(
++      (agentId: string) => providers[agentId] as any
++    );
++
++    mockContext = {
++      req: {
++        json: vi.fn(),
++      } as any,
++      var: {
++        config: { debugMode: false },
++      } as any,
++    };
++  });
++
++  function setRequest(message: string): ChatRequest {
++    const request: ChatRequest = {
++      message,
++      requestId: "req-delegation",
++      sessionId: "session-delegation",
++    };
++    vi.mocked(mockContext.req!.json).mockResolvedValue(request);
++    return request;
++  }
++
++  it("runs the sub-agent and feeds a matching tool_result back to the delegator", async () => {
++    setRequest("@agent-a delegate the work");
++
++    vi.mocked(providerA.executeChat)
++      .mockImplementationOnce(async function* () {
++        yield {
++          type: "tool_use",
++          toolName: "delegate_task",
++          toolInput: { agent_id: "agent-b", instructions: "do the sub work" },
++          toolUseId: "toolu_123",
++        };
++        yield { type: "done" };
++      })
++      .mockImplementationOnce(async function* () {
++        yield { type: "text", content: "final answer" };
++        yield { type: "done" };
++      });
++
++    vi.mocked(providerB.executeChat).mockImplementation(async function* () {
++      yield { type: "text", content: "sub result" };
++      yield { type: "done" };
++    });
++
++    const response = await handleMultiAgentChatRequest(
++      mockContext as Context,
++      requestAbortControllers
++    );
++    const events = await readStream(response);
++
++    // Sub-agent ran on the delegated instructions.
++    expect(providerB.executeChat).toHaveBeenCalledTimes(1);
++    expect(providerB.executeChat.mock.calls[0][0]).toMatchObject({
++      message: "do the sub work",
++    });
++
++    // Delegator was re-invoked with the tool_result in its history.
++    expect(providerA.executeChat).toHaveBeenCalledTimes(2);
++    const secondRun = providerA.executeChat.mock.calls[1][0] as AgentRun["request"];
++    const parsedResults = toolResultMessages([
++      { request: secondRun },
++    ]);
++    expect(parsedResults).toHaveLength(1);
++    expect(parsedResults[0]).toMatchObject({
++      type: "tool_result",
++      is_error: false,
++      content: "sub result",
++      tool_use_id: "toolu_123",
++    });
++
++    // The streamed tool_use id matches the tool_result id.
++    const toolUses = toolUseEvents(events);
++    expect(toolUses).toHaveLength(1);
++    expect((toolUses[0].data as any).id).toBe("toolu_123");
++    expect((toolUses[0].data as any).tool_use_id).toBe("toolu_123");
++
++    // Final delegator output is streamed.
++    const assistantText = events
++      .filter((event) => (event.data as any)?.type === "assistant")
++      .map((event) => (event.data as any).content)
++      .join("");
++    expect(assistantText).toContain("final answer");
++  });
++
++  it("reports an unknown agent with a stream error and a failed tool_result", async () => {
++    setRequest("@agent-a delegate the work");
++
++    vi.mocked(providerA.executeChat)
++      .mockImplementationOnce(async function* () {
++        yield {
++          type: "tool_use",
++          toolName: "delegate_task",
++          toolInput: { agent_id: "ghost-agent", instructions: "do work" },
++          toolUseId: "toolu_unknown",
++        };
++        yield { type: "done" };
++      })
++      .mockImplementationOnce(async function* () {
++        yield { type: "text", content: "recovered" };
++        yield { type: "done" };
++      });
++
++    const response = await handleMultiAgentChatRequest(
++      mockContext as Context,
++      requestAbortControllers
++    );
++    const events = await readStream(response);
++
++    const streamError = events.find((event) => event.type === "error");
++    expect(streamError).toBeDefined();
++    expect(streamError!.error).toContain("ghost-agent");
++
++    const [result] = toolResultMessages([
++      { request: providerA.executeChat.mock.calls[1][0] as AgentRun["request"] },
++    ]);
++    expect(result).toMatchObject({
++      type: "tool_result",
++      is_error: true,
++      tool_use_id: "toolu_unknown",
++    });
++    expect(result.content).toContain("ghost-agent");
++    expect(providerA.executeChat).toHaveBeenCalledTimes(2);
++  });
++
++  it("reports a sub-agent failure only through the tool_result", async () => {
++    setRequest("@agent-a delegate the work");
++
++    vi.mocked(providerA.executeChat)
++      .mockImplementationOnce(async function* () {
++        yield {
++          type: "tool_use",
++          toolName: "delegate_task",
++          toolInput: { agent_id: "agent-b", instructions: "do work" },
++          toolUseId: "toolu_fail",
++        };
++        yield { type: "done" };
++      })
++      .mockImplementationOnce(async function* () {
++        yield { type: "text", content: "recovered" };
++        yield { type: "done" };
++      });
++
++    vi.mocked(providerB.executeChat).mockImplementation(async function* () {
++      yield { type: "error", error: "sub-agent exploded" };
++    });
++
++    const response = await handleMultiAgentChatRequest(
++      mockContext as Context,
++      requestAbortControllers
++    );
++    const events = await readStream(response);
++
++    // No stream-level error for a sub-agent run failure.
++    expect(events.some((event) => event.type === "error")).toBe(false);
++
++    const [result] = toolResultMessages([
++      { request: providerA.executeChat.mock.calls[1][0] as AgentRun["request"] },
++    ]);
++    expect(result).toMatchObject({
++      type: "tool_result",
++      is_error: true,
++      content: "sub-agent exploded",
++      tool_use_id: "toolu_fail",
++    });
++    expect(providerA.executeChat).toHaveBeenCalledTimes(2);
++  });
++
++  it("uses a placeholder when the sub-agent produces no text", async () => {
++    setRequest("@agent-a delegate the work");
++
++    vi.mocked(providerA.executeChat)
++      .mockImplementationOnce(async function* () {
++        yield {
++          type: "tool_use",
++          toolName: "delegate_task",
++          toolInput: { agent_id: "agent-b", instructions: "do work" },
++          toolUseId: "toolu_empty",
++        };
++        yield { type: "done" };
++      })
++      .mockImplementationOnce(async function* () {
++        yield { type: "text", content: "recovered" };
++        yield { type: "done" };
++      });
++
++    vi.mocked(providerB.executeChat).mockImplementation(async function* () {
++      yield { type: "done" };
++    });
++
++    const response = await handleMultiAgentChatRequest(
++      mockContext as Context,
++      requestAbortControllers
++    );
++    await readStream(response);
++
++    const [result] = toolResultMessages([
++      { request: providerA.executeChat.mock.calls[1][0] as AgentRun["request"] },
++    ]);
++    expect(result.is_error).toBe(false);
++    expect(typeof result.content).toBe("string");
++    expect(result.content.length).toBeGreaterThan(0);
++  });
++
++  it("detects circular delegation and emits a stream-level error", async () => {
++    setRequest("@agent-a delegate the work");
++
++    vi.mocked(providerA.executeChat).mockImplementation(async function* () {
++      yield {
++        type: "tool_use",
++        toolName: "delegate_task",
++        toolInput: { agent_id: "agent-a", instructions: "do work" },
++        toolUseId: "toolu_circular",
++      };
++      yield { type: "done" };
++    });
++
++    const response = await handleMultiAgentChatRequest(
++      mockContext as Context,
++      requestAbortControllers
++    );
++    const events = await readStream(response);
++
++    const streamError = events.find((event) => event.type === "error");
++    expect(streamError).toBeDefined();
++    expect(streamError!.error!.toLowerCase()).toContain("circular");
++    expect(providerA.executeChat).toHaveBeenCalledTimes(1);
++  });
++
++  it("supports recursive delegation through multiple sub-agents", async () => {
++    setRequest("@agent-a delegate the work");
++
++    // A delegates to B.
++    vi.mocked(providerA.executeChat)
++      .mockImplementationOnce(async function* () {
++        yield {
++          type: "tool_use",
++          toolName: "delegate_task",
++          toolInput: { agent_id: "agent-b", instructions: "ask c" },
++          toolUseId: "toolu_a",
++        };
++        yield { type: "done" };
++      })
++      .mockImplementationOnce(async function* () {
++        yield { type: "text", content: "A done" };
++        yield { type: "done" };
++      });
++
++    // B delegates to C, then finishes after receiving C's result.
++    vi.mocked(providerB.executeChat)
++      .mockImplementationOnce(async function* () {
++        yield {
++          type: "tool_use",
++          toolName: "delegate_task",
++          toolInput: { agent_id: "agent-c", instructions: "work c" },
++          toolUseId: "toolu_b",
++        };
++        yield { type: "done" };
++      })
++      .mockImplementationOnce(async function* () {
++        yield { type: "text", content: "B saw C" };
++        yield { type: "done" };
++      });
++
++    vi.mocked(providerC.executeChat).mockImplementation(async function* () {
++      yield { type: "text", content: "C result" };
++      yield { type: "done" };
++    });
++
++    const response = await handleMultiAgentChatRequest(
++      mockContext as Context,
++      requestAbortControllers
++    );
++    await readStream(response);
++
++    expect(providerC.executeChat.mock.calls[0][0]).toMatchObject({
++      message: "work c",
++    });
++
++    const [bResult] = toolResultMessages([
++      { request: providerA.executeChat.mock.calls[1][0] as AgentRun["request"] },
++    ]);
++    expect(bResult).toMatchObject({
++      type: "tool_result",
++      is_error: false,
++      content: "B saw C",
++      tool_use_id: "toolu_a",
++    });
++
++    expect(providerB.executeChat).toHaveBeenCalledTimes(2);
++  });
++});

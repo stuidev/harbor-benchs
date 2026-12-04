@@ -1,0 +1,1710 @@
+diff --git a/lib/__tests/lexer-shorthand.js b/lib/__tests/lexer-shorthand.js
+new file mode 100644
+index 0000000..56dc3a1
+--- /dev/null
++++ b/lib/__tests/lexer-shorthand.js
+@@ -0,0 +1,475 @@
++import assert from 'assert';
++import { lexer, fork } from 'css-tree';
++
++function expand(property, value) {
++    return lexer.expandShorthand(property, value);
++}
++
++function compress(property, longhands) {
++    return lexer.compressShorthand(property, longhands);
++}
++
++describe('Lexer#expandShorthand()', () => {
++    it('should not expand non-shorthands', () => {
++        assert.strictEqual(expand('color', 'red'), null);
++        assert.strictEqual(expand('margin-top', '1px'), null);
++        assert.strictEqual(expand('unknown-property', '1px'), null);
++    });
++
++    it('should not expand invalid values', () => {
++        assert.strictEqual(expand('margin', '1px 2px 3px 4px 5px'), null);
++        assert.strictEqual(expand('border-top', '1px 2px'), null);
++        assert.strictEqual(expand('overflow', 'visible hidden auto'), null);
++    });
++
++    describe('box-model shorthands', () => {
++        it('margin', () => {
++            assert.deepStrictEqual(expand('margin', '1px'), {
++                'margin-top': '1px',
++                'margin-right': '1px',
++                'margin-bottom': '1px',
++                'margin-left': '1px'
++            });
++
++            assert.deepStrictEqual(expand('margin', '1px 2px'), {
++                'margin-top': '1px',
++                'margin-right': '2px',
++                'margin-bottom': '1px',
++                'margin-left': '2px'
++            });
++
++            assert.deepStrictEqual(expand('margin', '1px 2px 3px'), {
++                'margin-top': '1px',
++                'margin-right': '2px',
++                'margin-bottom': '3px',
++                'margin-left': '2px'
++            });
++
++            assert.deepStrictEqual(expand('margin', '1px 2px 3px 4px'), {
++                'margin-top': '1px',
++                'margin-right': '2px',
++                'margin-bottom': '3px',
++                'margin-left': '4px'
++            });
++        });
++
++        it('padding', () => {
++            assert.deepStrictEqual(expand('padding', '1px 2px 3px 4px'), {
++                'padding-top': '1px',
++                'padding-right': '2px',
++                'padding-bottom': '3px',
++                'padding-left': '4px'
++            });
++        });
++
++        it('inset', () => {
++            assert.deepStrictEqual(expand('inset', '1px 2px 3px 4px'), {
++                top: '1px',
++                right: '2px',
++                bottom: '3px',
++                left: '4px'
++            });
++        });
++
++        it('border-radius', () => {
++            assert.deepStrictEqual(expand('border-radius', '1px 2px 3px 4px'), {
++                'border-top-left-radius': '1px',
++                'border-top-right-radius': '2px',
++                'border-bottom-right-radius': '3px',
++                'border-bottom-left-radius': '4px'
++            });
++
++            assert.deepStrictEqual(expand('border-radius', '1px 2px / 3px 4px'), {
++                'border-top-left-radius': '1px 3px',
++                'border-top-right-radius': '2px 4px',
++                'border-bottom-right-radius': '1px 3px',
++                'border-bottom-left-radius': '2px 4px'
++            });
++        });
++    });
++
++    describe('component shorthands', () => {
++        it('border', () => {
++            assert.deepStrictEqual(expand('border', 'solid 1px red'), {
++                'border-width': '1px',
++                'border-style': 'solid',
++                'border-color': 'red'
++            });
++        });
++
++        it('border sides', () => {
++            for (const side of ['top', 'right', 'bottom', 'left']) {
++                assert.deepStrictEqual(expand('border-' + side, 'red solid'), {
++                    ['border-' + side + '-width']: 'medium',
++                    ['border-' + side + '-style']: 'solid',
++                    ['border-' + side + '-color']: 'red'
++                });
++            }
++        });
++
++        it('outline', () => {
++            assert.deepStrictEqual(expand('outline', 'red dashed'), {
++                'outline-width': 'medium',
++                'outline-style': 'dashed',
++                'outline-color': 'red'
++            });
++        });
++
++        it('list-style', () => {
++            assert.deepStrictEqual(expand('list-style', 'square inside'), {
++                'list-style-type': 'square',
++                'list-style-position': 'inside',
++                'list-style-image': 'none'
++            });
++        });
++
++        it('text-decoration', () => {
++            assert.deepStrictEqual(expand('text-decoration', 'underline red'), {
++                'text-decoration-line': 'underline',
++                'text-decoration-style': 'solid',
++                'text-decoration-color': 'red',
++                'text-decoration-thickness': 'auto'
++            });
++        });
++
++        it('flex-flow', () => {
++            assert.deepStrictEqual(expand('flex-flow', 'wrap row'), {
++                'flex-direction': 'row',
++                'flex-wrap': 'wrap'
++            });
++        });
++    });
++
++    describe('two-value shorthands', () => {
++        it('overflow', () => {
++            assert.deepStrictEqual(expand('overflow', 'hidden'), {
++                'overflow-x': 'hidden',
++                'overflow-y': 'hidden'
++            });
++
++            assert.deepStrictEqual(expand('overflow', 'hidden auto'), {
++                'overflow-x': 'hidden',
++                'overflow-y': 'auto'
++            });
++        });
++
++        it('gap', () => {
++            assert.deepStrictEqual(expand('gap', '10px'), {
++                'row-gap': '10px',
++                'column-gap': '10px'
++            });
++
++            assert.deepStrictEqual(expand('gap', '10px 20px'), {
++                'row-gap': '10px',
++                'column-gap': '20px'
++            });
++        });
++    });
++
++    describe('flex', () => {
++        it('should expand ordinary values', () => {
++            assert.deepStrictEqual(expand('flex', '1 0 auto'), {
++                'flex-grow': '1',
++                'flex-shrink': '0',
++                'flex-basis': 'auto'
++            });
++
++            assert.deepStrictEqual(expand('flex', '1'), {
++                'flex-grow': '1',
++                'flex-shrink': '1',
++                'flex-basis': 'auto'
++            });
++        });
++
++        it('should expand keywords', () => {
++            assert.deepStrictEqual(expand('flex', 'none'), {
++                'flex-grow': '0',
++                'flex-shrink': '0',
++                'flex-basis': 'auto'
++            });
++
++            assert.deepStrictEqual(expand('flex', 'auto'), {
++                'flex-grow': '1',
++                'flex-shrink': '1',
++                'flex-basis': 'auto'
++            });
++        });
++    });
++
++    describe('background', () => {
++        it('should expand a single layer', () => {
++            assert.deepStrictEqual(expand('background', 'red'), {
++                'background-image': 'none',
++                'background-position': '0% 0%',
++                'background-size': 'auto auto',
++                'background-repeat': 'repeat',
++                'background-origin': 'padding-box',
++                'background-clip': 'border-box',
++                'background-attachment': 'scroll',
++                'background-color': 'red'
++            });
++        });
++
++        it('should expand multiple layers', () => {
++            assert.deepStrictEqual(
++                expand('background', 'url(a.png) no-repeat center / cover, blue'),
++                {
++                    'background-image': 'url(a.png), none',
++                    'background-position': 'center, 0% 0%',
++                    'background-size': 'cover, auto auto',
++                    'background-repeat': 'no-repeat, repeat',
++                    'background-origin': 'padding-box, padding-box',
++                    'background-clip': 'border-box, border-box',
++                    'background-attachment': 'scroll, scroll',
++                    'background-color': 'blue'
++                }
++            );
++        });
++
++        it('should apply one box value to both origin and clip', () => {
++            const result = expand('background', 'content-box');
++
++            assert.strictEqual(result['background-origin'], 'content-box');
++            assert.strictEqual(result['background-clip'], 'content-box');
++        });
++    });
++
++    describe('font', () => {
++        it('should expand all components', () => {
++            assert.deepStrictEqual(expand('font', 'italic bold 16px/1.5 Arial'), {
++                'font-style': 'italic',
++                'font-variant': 'normal',
++                'font-weight': 'bold',
++                'font-stretch': 'normal',
++                'font-size': '16px',
++                'line-height': '1.5',
++                'font-family': 'Arial'
++            });
++        });
++
++        it('should keep a comma separated family list', () => {
++            const result = expand('font', '16px/1.5 "Open Sans", Arial');
++
++            assert.strictEqual(result['font-size'], '16px');
++            assert.strictEqual(result['line-height'], '1.5');
++            assert.strictEqual(result['font-family'], '"Open Sans", Arial');
++        });
++    });
++
++    describe('CSS-wide keywords', () => {
++        for (const keyword of ['inherit', 'initial', 'unset', 'revert', 'revert-layer']) {
++            it(keyword, () => {
++                const result = expand('border', keyword);
++
++                assert.deepStrictEqual(result, {
++                    'border-width': keyword,
++                    'border-style': keyword,
++                    'border-color': keyword
++                });
++            });
++        }
++    });
++});
++
++describe('Lexer#compressShorthand()', () => {
++    it('should not compress non-shorthands', () => {
++        assert.strictEqual(compress('color', { color: 'red' }), null);
++        assert.strictEqual(compress('unknown-property', {}), null);
++    });
++
++    it('should return null for an incomplete longhand set', () => {
++        assert.strictEqual(compress('margin', {
++            'margin-top': '1px',
++            'margin-right': '1px'
++        }), null);
++
++        assert.strictEqual(compress('background', {
++            'background-color': 'red'
++        }), null);
++    });
++
++    it('should compress CSS-wide keywords', () => {
++        const keyword = 'inherit';
++        const longhands = {};
++
++        for (const name of ['margin-top', 'margin-right', 'margin-bottom', 'margin-left']) {
++            longhands[name] = keyword;
++        }
++
++        assert.strictEqual(compress('margin', longhands), keyword);
++
++        longhands['margin-left'] = 'unset';
++        assert.strictEqual(compress('margin', longhands), null);
++    });
++
++    describe('box-model shorthands', () => {
++        it('should use the fewest values', () => {
++            const longhands = {
++                'margin-top': '1px',
++                'margin-right': '2px',
++                'margin-bottom': '3px',
++                'margin-left': '4px'
++            };
++
++            assert.strictEqual(compress('margin', longhands), '1px 2px 3px 4px');
++
++            longhands['margin-left'] = '2px';
++            assert.strictEqual(compress('margin', longhands), '1px 2px 3px');
++
++            longhands['margin-bottom'] = '1px';
++            assert.strictEqual(compress('margin', longhands), '1px 2px');
++
++            longhands['margin-right'] = '1px';
++            longhands['margin-left'] = '1px';
++            assert.strictEqual(compress('margin', longhands), '1px');
++        });
++
++        it('border-radius', () => {
++            assert.strictEqual(compress('border-radius', {
++                'border-top-left-radius': '10px 30px',
++                'border-top-right-radius': '20px 40px',
++                'border-bottom-right-radius': '10px 30px',
++                'border-bottom-left-radius': '20px 40px'
++            }), '10px 20px / 30px 40px');
++        });
++    });
++
++    describe('two-value shorthands', () => {
++        it('should collapse matching values', () => {
++            assert.strictEqual(compress('overflow', {
++                'overflow-x': 'hidden',
++                'overflow-y': 'hidden'
++            }), 'hidden');
++
++            assert.strictEqual(compress('gap', {
++                'row-gap': '10px',
++                'column-gap': '20px'
++            }), '10px 20px');
++        });
++    });
++
++    it('should join background position/size and font size/line-height with a slash', () => {
++        assert.strictEqual(compress('background', {
++            'background-image': 'url(a.png)',
++            'background-position': 'center',
++            'background-size': 'cover',
++            'background-repeat': 'no-repeat',
++            'background-origin': 'padding-box',
++            'background-clip': 'border-box',
++            'background-attachment': 'scroll',
++            'background-color': 'red'
++        }), 'url(a.png) center/cover no-repeat padding-box border-box scroll red');
++
++        assert.strictEqual(compress('font', {
++            'font-style': 'italic',
++            'font-variant': 'normal',
++            'font-weight': 'bold',
++            'font-stretch': 'normal',
++            'font-size': '16px',
++            'line-height': '1.5',
++            'font-family': 'Arial'
++        }), 'italic normal bold normal 16px/1.5 Arial');
++    });
++
++    it('should concatenate component values in canonical order', () => {
++        assert.strictEqual(compress('border-top', {
++            'border-top-width': '1px',
++            'border-top-style': 'solid',
++            'border-top-color': 'red'
++        }), '1px solid red');
++
++        assert.strictEqual(compress('text-decoration', {
++            'text-decoration-line': 'underline',
++            'text-decoration-style': 'solid',
++            'text-decoration-color': 'red',
++            'text-decoration-thickness': 'auto'
++        }), 'underline solid red auto');
++    });
++
++    it('should compress multiple background layers', () => {
++        assert.strictEqual(compress('background', {
++            'background-image': 'url(a.png), none',
++            'background-position': 'center, 0% 0%',
++            'background-size': 'cover, auto auto',
++            'background-repeat': 'no-repeat, repeat',
++            'background-origin': 'padding-box, padding-box',
++            'background-clip': 'border-box, border-box',
++            'background-attachment': 'scroll, scroll',
++            'background-color': 'blue'
++        }), 'url(a.png) center/cover no-repeat padding-box border-box scroll, ' +
++            'none 0% 0%/auto auto repeat padding-box border-box scroll blue');
++    });
++
++    it('should roundtrip an expansion', () => {
++        const tests = [
++            ['margin', '1px 2px 3px 4px'],
++            ['padding', '1px 2px'],
++            ['inset', '1px 2px 3px'],
++            ['border-radius', '10px 20px / 30px 40px'],
++            ['border', '1px solid red'],
++            ['border-top', 'red dashed'],
++            ['outline', '1px dotted blue'],
++            ['overflow', 'hidden auto'],
++            ['gap', '10px 20px'],
++            ['flex', '1 0 auto'],
++            ['flex-flow', 'row wrap'],
++            ['text-decoration', 'underline wavy red 2px'],
++            ['list-style', 'square inside'],
++            ['background', 'url(a.png) no-repeat center / cover, blue'],
++            ['font', 'italic bold 16px/1.5 Arial']
++        ];
++
++        for (const [property, value] of tests) {
++            const expanded = expand(property, value);
++
++            assert.notStrictEqual(expanded, null, property + ': ' + value);
++
++            const compressed = compress(property, expanded);
++
++            assert.notStrictEqual(compressed, null, property + ': ' + value);
++            assert.deepStrictEqual(expand(property, compressed), expanded, property + ': ' + value);
++        }
++    });
++});
++
++describe('Lexer shorthand methods with custom syntax', () => {
++    it('should use syntax provided via fork()', () => {
++        const customSyntax = fork({
++            properties: {
++                'my-shorthand': "<'margin-top'> <'margin-right'> <'margin-bottom'> <'margin-left'>"
++            }
++        });
++
++        assert.deepStrictEqual(customSyntax.lexer.expandShorthand(
++            'my-shorthand',
++            '1px 2px 3px 4px'
++        ), {
++            'margin-top': '1px',
++            'margin-right': '2px',
++            'margin-bottom': '3px',
++            'margin-left': '4px'
++        });
++
++        assert.strictEqual(customSyntax.lexer.compressShorthand('my-shorthand', {
++            'margin-top': '1px',
++            'margin-right': '2px',
++            'margin-bottom': '3px',
++            'margin-left': '4px'
++        }), '1px 2px 3px 4px');
++    });
++
++    it('should honor custom syntax for a built-in shorthand', () => {
++        const customSyntax = fork({
++            properties: {
++                overflow: 'visible | hidden'
++            }
++        });
++
++        assert.deepStrictEqual(customSyntax.lexer.expandShorthand('overflow', 'hidden'), {
++            'overflow-x': 'hidden',
++            'overflow-y': 'hidden'
++        });
++
++        assert.strictEqual(customSyntax.lexer.expandShorthand('overflow', 'auto'), null);
++    });
++});
+diff --git a/lib/data.js b/lib/data.js
+index 162fa20..be308b0 100755
+--- a/lib/data.js
++++ b/lib/data.js
+@@ -62,6 +62,18 @@ function patchDictionary(dict, patchDict) {
+     return result;
+ }
+ 
++function preprocessPropertiesInitial(dict) {
++    const result = Object.create(null);
++
++    for (const [name, property] of Object.entries(dict)) {
++        if (property && property.initial !== undefined) {
++            result[name] = property.initial;
++        }
++    }
++
++    return result;
++}
++
+ function preprocessPatchAtrulesDescritors(declarations) {
+     const result = {};
+ 
+@@ -111,8 +123,16 @@ function patchAtrules(dict, patchDict) {
+     return result;
+ }
+ 
+-export default {
++const definitions = {
+     types: patchDictionary(mdnSyntaxes, patch.types),
+     atrules: patchAtrules(preprocessAtrules(mdnAtrules), patch.atrules),
+     properties: patchDictionary(mdnProperties, patch.properties)
+ };
++
++// Keep the public shape of the data module unchanged while making initial
++// values available to the lexer (the bundle includes this property).
++Object.defineProperty(definitions, 'propertiesInitial', {
++    value: preprocessPropertiesInitial(mdnProperties)
++});
++
++export default definitions;
+diff --git a/lib/lexer/Lexer.js b/lib/lexer/Lexer.js
+index d09f574..0a06578 100644
+--- a/lib/lexer/Lexer.js
++++ b/lib/lexer/Lexer.js
+@@ -10,6 +10,8 @@ import { matchAsTree } from './match.js';
+ import * as trace from './trace.js';
+ import { matchFragments } from './search.js';
+ import { getStructureFromConfig } from './structure.js';
++import { expandShorthand, compressShorthand } from './shorthand.js';
++import definitions from '../data.js';
+ 
+ function dumpMapSyntax(map, compact, syntaxAsAst) {
+     const result = {};
+@@ -106,6 +108,9 @@ export class Lexer {
+         this.units = { ...units };
+         this.atrules = Object.create(null);
+         this.properties = Object.create(null);
++        this.propertiesInitial = config && config.propertiesInitial
++            ? config.propertiesInitial
++            : definitions.propertiesInitial;
+         this.types = Object.create(null);
+         this.structure = structure || getStructureFromConfig(config);
+ 
+@@ -389,6 +394,12 @@ export class Lexer {
+ 
+         return matchSyntax(this, syntax, value, false);
+     }
++    expandShorthand(propertyName, value) {
++        return expandShorthand(this, propertyName, value);
++    }
++    compressShorthand(propertyName, longhands) {
++        return compressShorthand(this, propertyName, longhands);
++    }
+ 
+     findValueFragments(propertyName, value, type, name) {
+         return matchFragments(this, value, this.matchProperty(propertyName, value), type, name);
+@@ -502,6 +513,7 @@ export class Lexer {
+             units: this.units,
+             types: dumpMapSyntax(this.types, !pretty, syntaxAsAst),
+             properties: dumpMapSyntax(this.properties, !pretty, syntaxAsAst),
++            propertiesInitial: this.propertiesInitial,
+             atrules: dumpAtruleMapSyntax(this.atrules, !pretty, syntaxAsAst)
+         };
+     }
+diff --git a/lib/lexer/shorthand.js b/lib/lexer/shorthand.js
+new file mode 100644
+index 0000000..b8a8674
+--- /dev/null
++++ b/lib/lexer/shorthand.js
+@@ -0,0 +1,1097 @@
++import { tokenize } from '../tokenizer/index.js';
++import * as TYPE from '../tokenizer/types.js';
++import * as names from '../utils/names.js';
++
++const hasOwnProperty = Object.prototype.hasOwnProperty;
++
++const BOX = 'box';
++const BORDER_RADIUS = 'border-radius';
++const TWO = 'two';
++const COMPONENTS = 'components';
++const BACKGROUND = 'background';
++const FONT = 'font';
++const FLEX = 'flex';
++
++const SHORTHANDS = Object.create(null);
++
++function addShorthand(name, kind, longhands, termMap) {
++    SHORTHANDS[name] = {
++        name,
++        kind,
++        longhands,
++        termMap: termMap || null
++    };
++}
++
++function addBox(name, prefix, suffix) {
++    addShorthand(name, BOX, [
++        prefix + '-top' + suffix,
++        prefix + '-right' + suffix,
++        prefix + '-bottom' + suffix,
++        prefix + '-left' + suffix
++    ]);
++}
++
++function addTwo(name, longhands) {
++    addShorthand(name, TWO, longhands);
++}
++
++function addComponents(name, longhands, termMap) {
++    addShorthand(name, COMPONENTS, longhands, termMap);
++}
++
++// box-model shorthands (clockwise from top or top-left)
++addBox('margin', 'margin', '');
++addBox('padding', 'padding', '');
++addShorthand('inset', BOX, ['top', 'right', 'bottom', 'left']);
++addShorthand('border-radius', BORDER_RADIUS, [
++    'border-top-left-radius',
++    'border-top-right-radius',
++    'border-bottom-right-radius',
++    'border-bottom-left-radius'
++]);
++addBox('border-width', 'border', '-width');
++addBox('border-style', 'border', '-style');
++addBox('border-color', 'border', '-color');
++addBox('scroll-margin', 'scroll-margin', '');
++addBox('scroll-padding', 'scroll-padding', '');
++addShorthand('-moz-outline-radius', BOX, [
++    '-moz-outline-radius-topleft',
++    '-moz-outline-radius-topright',
++    '-moz-outline-radius-bottomright',
++    '-moz-outline-radius-bottomleft'
++]);
++
++// two-value shorthands
++addTwo('overflow', ['overflow-x', 'overflow-y']);
++addTwo('gap', ['row-gap', 'column-gap']);
++addTwo('grid-gap', ['grid-row-gap', 'grid-column-gap']);
++addTwo('margin-block', ['margin-block-start', 'margin-block-end']);
++addTwo('margin-inline', ['margin-inline-start', 'margin-inline-end']);
++addTwo('padding-block', ['padding-block-start', 'padding-block-end']);
++addTwo('padding-inline', ['padding-inline-start', 'padding-inline-end']);
++addTwo('inset-block', ['inset-block-start', 'inset-block-end']);
++addTwo('inset-inline', ['inset-inline-start', 'inset-inline-end']);
++addTwo('place-content', ['align-content', 'justify-content']);
++addTwo('place-items', ['align-items', 'justify-items']);
++addTwo('place-self', ['align-self', 'justify-self']);
++addTwo('animation-range', ['animation-range-start', 'animation-range-end']);
++addTwo('container', ['container-name', 'container-type']);
++addTwo('text-emphasis', ['text-emphasis-style', 'text-emphasis-color']);
++addTwo('scroll-timeline', ['scroll-timeline-name', 'scroll-timeline-axis']);
++addTwo('view-timeline', ['view-timeline-name', 'view-timeline-axis']);
++addTwo('interest-delay', ['interest-delay-start', 'interest-delay-end']);
++
++// shorthands whose components can occur in any order
++addComponents('border', ['border-width', 'border-style', 'border-color'], {
++    'line-width': 'border-width',
++    'line-style': 'border-style',
++    'color': 'border-color'
++});
++addComponents('border-top', ['border-top-width', 'border-top-style', 'border-top-color'], {
++    'line-width': 'border-top-width',
++    'line-style': 'border-top-style',
++    'color': 'border-top-color'
++});
++addComponents('border-right', ['border-right-width', 'border-right-style', 'border-right-color'], {
++    'line-width': 'border-right-width',
++    'line-style': 'border-right-style',
++    'color': 'border-right-color'
++});
++addComponents('border-bottom', ['border-bottom-width', 'border-bottom-style', 'border-bottom-color'], {
++    'line-width': 'border-bottom-width',
++    'line-style': 'border-bottom-style',
++    'color': 'border-bottom-color'
++});
++addComponents('border-left', ['border-left-width', 'border-left-style', 'border-left-color'], {
++    'line-width': 'border-left-width',
++    'line-style': 'border-left-style',
++    'color': 'border-left-color'
++});
++addComponents('outline', ['outline-width', 'outline-style', 'outline-color']);
++addComponents('column-rule', ['column-rule-width', 'column-rule-style', 'column-rule-color'], {
++    'line-width': 'column-rule-width',
++    'line-style': 'column-rule-style',
++    'color': 'column-rule-color'
++});
++addComponents('list-style', ['list-style-type', 'list-style-position', 'list-style-image']);
++addComponents('text-decoration', [
++    'text-decoration-line',
++    'text-decoration-style',
++    'text-decoration-color',
++    'text-decoration-thickness'
++]);
++addComponents('flex-flow', ['flex-direction', 'flex-wrap']);
++addComponents('-webkit-text-stroke', ['-webkit-text-stroke-width', '-webkit-text-stroke-color']);
++
++addShorthand('flex', FLEX, ['flex-grow', 'flex-shrink', 'flex-basis']);
++addShorthand('background', BACKGROUND, [
++    'background-image',
++    'background-position',
++    'background-size',
++    'background-repeat',
++    'background-origin',
++    'background-clip',
++    'background-attachment',
++    'background-color'
++]);
++addShorthand('font', FONT, [
++    'font-style',
++    'font-variant',
++    'font-weight',
++    'font-stretch',
++    'font-size',
++    'line-height',
++    'font-family'
++], {
++    'font-variant-css2': 'font-variant',
++    'font-width-css3': 'font-stretch'
++});
++
++function isOpeningToken(type) {
++    return type === TYPE.Function ||
++        type === TYPE.LeftParenthesis ||
++        type === TYPE.LeftSquareBracket ||
++        type === TYPE.LeftCurlyBracket;
++}
++
++function isClosingToken(type) {
++    return type === TYPE.RightParenthesis ||
++        type === TYPE.RightSquareBracket ||
++        type === TYPE.RightCurlyBracket;
++}
++
++function tokenizeValue(value) {
++    const tokens = [];
++
++    tokenize(value, (type, start, end) => {
++        if (type !== TYPE.WhiteSpace && type !== TYPE.Comment) {
++            tokens.push({
++                type,
++                value: value.slice(start, end),
++                start,
++                end
++            });
++        }
++    });
++
++    return tokens;
++}
++
++function splitAtoms(value) {
++    const result = [];
++    let depth = 0;
++    let start = -1;
++    let end = -1;
++
++    tokenize(value, (type, tokenStart, tokenEnd) => {
++        if (depth === 0 && (type === TYPE.WhiteSpace || type === TYPE.Comment)) {
++            if (start !== -1) {
++                result.push(value.slice(start, end));
++                start = -1;
++                end = -1;
++            }
++
++            return;
++        }
++
++        if (start === -1) {
++            start = tokenStart;
++        }
++
++        end = tokenEnd;
++
++        if (isOpeningToken(type)) {
++            depth++;
++        } else if (isClosingToken(type)) {
++            depth--;
++        }
++    });
++
++    if (start !== -1) {
++        result.push(value.slice(start, end));
++    }
++
++    return result;
++}
++
++function splitTopLevel(value, delimiterType, delimiterValue) {
++    const result = [];
++    let depth = 0;
++    let start = -1;
++    let end = -1;
++
++    tokenize(value, (type, tokenStart, tokenEnd) => {
++        const isDelimiter = type === delimiterType &&
++            (delimiterValue === undefined || value.slice(tokenStart, tokenEnd) === delimiterValue);
++
++        if (depth === 0 && isDelimiter) {
++            result.push(start === -1 ? '' : value.slice(start, end).trim());
++            start = -1;
++            end = -1;
++            return;
++        }
++
++        if (start === -1) {
++            if (type === TYPE.WhiteSpace || type === TYPE.Comment) {
++                return;
++            }
++
++            start = tokenStart;
++        }
++
++        end = tokenEnd;
++
++        if (isOpeningToken(type)) {
++            depth++;
++        } else if (isClosingToken(type)) {
++            depth--;
++        }
++    });
++
++    if (start !== -1) {
++        result.push(value.slice(start, end).trim());
++    }
++
++    return result;
++}
++
++function getCssWideKeyword(lexer, value) {
++    const keyword = value.trim().toLowerCase();
++
++    for (const cssWideKeyword of lexer.cssWideKeywords) {
++        if (cssWideKeyword.toLowerCase() === keyword) {
++            return keyword;
++        }
++    }
++
++    return null;
++}
++
++function getPropertiesInitial(lexer, name) {
++    if (!lexer.propertiesInitial) {
++        return undefined;
++    }
++
++    const property = names.property(name);
++
++    if (hasOwnProperty.call(lexer.propertiesInitial, property.name)) {
++        return lexer.propertiesInitial[property.name];
++    }
++
++    if (hasOwnProperty.call(lexer.propertiesInitial, property.basename)) {
++        return lexer.propertiesInitial[property.basename];
++    }
++
++    return undefined;
++}
++
++function getInitialValue(lexer, name, seen) {
++    const initial = getPropertiesInitial(lexer, name);
++
++    if (typeof initial === 'string') {
++        return initial;
++    }
++
++    if (Array.isArray(initial)) {
++        seen = seen || [];
++
++        const property = names.property(name);
++
++        if (seen.includes(property.name)) {
++            return null;
++        }
++
++        seen = seen.concat(property.name);
++
++        const values = [];
++
++        for (const longhand of initial) {
++            const value = getInitialValue(lexer, longhand, seen);
++
++            if (value === null) {
++                return null;
++            }
++
++            values.push(value);
++        }
++
++        return values.length && values.every(value => value === values[0])
++            ? values[0]
++            : values.join(' ');
++    }
++
++    return null;
++}
++
++function collectPropertyRefs(syntax, result) {
++    result = result || [];
++
++    if (!syntax || typeof syntax !== 'object') {
++        return result;
++    }
++
++    if (syntax.type === 'Property') {
++        if (!result.includes(syntax.name)) {
++            result.push(syntax.name);
++        }
++
++        return result;
++    }
++
++    if (Array.isArray(syntax.terms)) {
++        for (const term of syntax.terms) {
++            collectPropertyRefs(term, result);
++        }
++    }
++
++    if (syntax.term) {
++        collectPropertyRefs(syntax.term, result);
++    }
++
++    return result;
++}
++
++function resolveDefinition(lexer, propertyName) {
++    const property = names.property(propertyName);
++    const descriptor = lexer.getProperty(propertyName);
++
++    if (!descriptor) {
++        return null;
++    }
++
++    if (hasOwnProperty.call(SHORTHANDS, property.name)) {
++        return SHORTHANDS[property.name];
++    }
++
++    if (property.basename !== property.name && hasOwnProperty.call(SHORTHANDS, property.basename)) {
++        return SHORTHANDS[property.basename];
++    }
++
++    const initial = getPropertiesInitial(lexer, property.name);
++
++    if (Array.isArray(initial)) {
++        return {
++            name: property.name,
++            kind: COMPONENTS,
++            longhands: initial,
++            termMap: null
++        };
++    }
++
++    const longhands = collectPropertyRefs(descriptor.syntax);
++
++    if (longhands.length > 1) {
++        return {
++            name: property.name,
++            kind: COMPONENTS,
++            longhands,
++            termMap: null
++        };
++    }
++
++    return null;
++}
++
++function getComponentsFromMatch(match, value) {
++    const tokens = tokenizeValue(value);
++    const components = [];
++    let tokenIndex = 0;
++
++    for (const child of match.match) {
++        const leaves = [];
++
++        collectLeaves(child, leaves);
++
++        if (leaves.length === 0) {
++            continue;
++        }
++
++        let firstToken = null;
++        let lastToken = null;
++
++        for (let i = 0; i < leaves.length; i++) {
++            const token = tokens[tokenIndex];
++
++            if (!token || token.value !== leaves[i].token) {
++                return null;
++            }
++
++            if (firstToken === null) {
++                firstToken = token;
++            }
++
++            lastToken = token;
++            tokenIndex++;
++        }
++
++        components.push({
++            syntax: child.syntax,
++            text: value.slice(firstToken.start, lastToken.end),
++            start: firstToken.start,
++            end: lastToken.end
++        });
++    }
++
++    if (tokenIndex !== tokens.length) {
++        return null;
++    }
++
++    return components;
++}
++
++function collectLeaves(node, leaves) {
++    if (node.match) {
++        for (const child of node.match) {
++            collectLeaves(child, leaves);
++        }
++    } else if (hasOwnProperty.call(node, 'token')) {
++        leaves.push(node);
++    }
++}
++
++function isIgnorableComponent(syntax) {
++    return syntax === null || (
++        syntax.type === 'Token' && syntax.value === '/' ||
++        syntax.type === 'Comma' ||
++        syntax.type === 'Multiplier' && syntax.comma === true
++    );
++}
++
++function getComponentName(syntax) {
++    return syntax && (
++        syntax.type === 'Property' ||
++        syntax.type === 'Type' ||
++        syntax.type === 'Keyword'
++    )
++        ? syntax.name
++        : null;
++}
++
++function getComponentLonghand(lexer, def, syntax, text, assigned) {
++    const name = getComponentName(syntax);
++
++    if (name !== null) {
++        if (def.termMap && hasOwnProperty.call(def.termMap, name)) {
++            return def.termMap[name];
++        }
++
++        if (def.longhands.includes(name)) {
++            return name;
++        }
++    }
++
++    if (text) {
++        for (const longhand of def.longhands) {
++            if (!hasOwnProperty.call(assigned, longhand) && lexer.matchProperty(longhand, text).matched) {
++                return longhand;
++            }
++        }
++    }
++
++    return null;
++}
++
++function assignComponents(lexer, def, value, match) {
++    const components = getComponentsFromMatch(match, value);
++
++    if (components === null) {
++        return null;
++    }
++
++    const assigned = Object.create(null);
++
++    for (const component of components) {
++        if (isIgnorableComponent(component.syntax)) {
++            continue;
++        }
++
++        const longhand = getComponentLonghand(
++            lexer,
++            def,
++            component.syntax,
++            component.text,
++            assigned
++        );
++
++        if (longhand === null) {
++            return null;
++        }
++
++        if (hasOwnProperty.call(assigned, longhand)) {
++            assigned[longhand].text = value.slice(assigned[longhand].start, component.end);
++            assigned[longhand].end = component.end;
++        } else {
++            assigned[longhand] = {
++                text: component.text,
++                start: component.start,
++                end: component.end
++            };
++        }
++    }
++
++    return assigned;
++}
++
++function buildExpanded(lexer, def, assigned) {
++    const result = {};
++
++    for (const longhand of def.longhands) {
++        let value;
++
++        if (hasOwnProperty.call(assigned, longhand)) {
++            value = assigned[longhand].text;
++        } else {
++            value = getInitialValue(lexer, longhand);
++
++            if (value === null) {
++                return null;
++            }
++        }
++
++        result[longhand] = value;
++    }
++
++    return result;
++}
++
++function expandBox(lexer, def, value) {
++    const parts = splitAtoms(value.trim());
++
++    if (parts.length < 1 || parts.length > 4) {
++        return null;
++    }
++
++    let values;
++
++    switch (parts.length) {
++        case 1:
++            values = [parts[0], parts[0], parts[0], parts[0]];
++            break;
++
++        case 2:
++            values = [parts[0], parts[1], parts[0], parts[1]];
++            break;
++
++        case 3:
++            values = [parts[0], parts[1], parts[2], parts[1]];
++            break;
++
++        default:
++            values = parts;
++    }
++
++    const result = {};
++
++    for (let i = 0; i < def.longhands.length; i++) {
++        result[def.longhands[i]] = values[i];
++    }
++
++    return result;
++}
++
++function expandBorderRadius(lexer, def, value) {
++    const sides = splitTopLevel(value.trim(), TYPE.Delim, '/');
++
++    if (sides.length < 1 || sides.length > 2) {
++        return null;
++    }
++
++    const horizontal = splitAtoms(sides[0]);
++    const vertical = sides.length === 2 ? splitAtoms(sides[1]) : null;
++
++    if (horizontal.length < 1 || horizontal.length > 4 ||
++        vertical !== null && (vertical.length < 1 || vertical.length > 4)) {
++        return null;
++    }
++
++    function distribute(parts) {
++        switch (parts.length) {
++            case 1:
++                return [parts[0], parts[0], parts[0], parts[0]];
++            case 2:
++                return [parts[0], parts[1], parts[0], parts[1]];
++            case 3:
++                return [parts[0], parts[1], parts[2], parts[1]];
++            default:
++                return parts;
++        }
++    }
++
++    const horizontalValues = distribute(horizontal);
++    const verticalValues = vertical === null ? null : distribute(vertical);
++    const result = {};
++
++    for (let i = 0; i < def.longhands.length; i++) {
++        result[def.longhands[i]] = verticalValues === null
++            ? horizontalValues[i]
++            : horizontalValues[i] + ' ' + verticalValues[i];
++    }
++
++    return result;
++}
++
++function expandTwo(lexer, def, value) {
++    const parts = splitAtoms(value.trim());
++
++    if (parts.length < 1 || parts.length > 2) {
++        return null;
++    }
++
++    return {
++        [def.longhands[0]]: parts[0],
++        [def.longhands[1]]: parts.length === 2 ? parts[1] : parts[0]
++    };
++}
++
++function expandComponents(lexer, def, value, match) {
++    const assigned = assignComponents(lexer, def, value, match);
++
++    if (assigned === null) {
++        return null;
++    }
++
++    return buildExpanded(lexer, def, assigned);
++}
++
++function expandFlex(lexer, def, value, match) {
++    const keyword = value.trim().toLowerCase();
++
++    // `none` and `auto` are special flex keywords rather than values of
++    // individual flex longhands.
++    if (keyword === 'none') {
++        return buildExpanded(lexer, def, {
++            'flex-grow': { text: '0', start: 0, end: 0 },
++            'flex-shrink': { text: '0', start: 0, end: 0 },
++            'flex-basis': { text: 'auto', start: 0, end: 0 }
++        });
++    }
++
++    if (keyword === 'auto') {
++        return buildExpanded(lexer, def, {
++            'flex-grow': { text: '1', start: 0, end: 0 },
++            'flex-shrink': { text: '1', start: 0, end: 0 },
++            'flex-basis': { text: 'auto', start: 0, end: 0 }
++        });
++    }
++
++    return expandComponents(lexer, def, value, match);
++}
++
++function expandBackground(lexer, def, value) {
++    const layers = splitTopLevel(value.trim(), TYPE.Comma);
++
++    if (layers.length === 0) {
++        return null;
++    }
++
++    const result = Object.create(null);
++
++    for (const longhand of def.longhands) {
++        result[longhand] = [];
++    }
++
++    for (let i = 0; i < layers.length; i++) {
++        const isFinal = i === layers.length - 1;
++        const layer = layers[i];
++        const type = isFinal ? 'final-bg-layer' : 'bg-layer';
++        const match = lexer.matchType(type, layer);
++
++        if (match.matched === null) {
++            return null;
++        }
++
++        const components = getComponentsFromMatch(match.matched, layer);
++
++        if (components === null) {
++            return null;
++        }
++
++        const layerValues = Object.create(null);
++        let boxCount = 0;
++
++        for (const component of components) {
++            if (isIgnorableComponent(component.syntax)) {
++                continue;
++            }
++
++            const name = getComponentName(component.syntax);
++
++            switch (name) {
++                case 'bg-image':
++                    layerValues['background-image'] = component.text;
++                    break;
++
++                case 'bg-position':
++                    layerValues['background-position'] = component.text;
++                    break;
++
++                case 'bg-size':
++                    layerValues['background-size'] = component.text;
++                    break;
++
++                case 'repeat-style':
++                    layerValues['background-repeat'] = component.text;
++                    break;
++
++                case 'attachment':
++                    layerValues['background-attachment'] = component.text;
++                    break;
++
++                case 'visual-box':
++                    if (boxCount === 0) {
++                        layerValues['background-origin'] = component.text;
++                        layerValues['background-clip'] = component.text;
++                    } else {
++                        layerValues['background-clip'] = component.text;
++                    }
++
++                    boxCount++;
++                    break;
++
++                case 'background-color':
++                    if (!isFinal) {
++                        return null;
++                    }
++
++                    layerValues['background-color'] = component.text;
++                    break;
++
++                default:
++                    return null;
++            }
++        }
++
++        for (const longhand of def.longhands) {
++            if (longhand === 'background-color' && !isFinal) {
++                continue;
++            }
++
++            let layerValue = layerValues[longhand];
++
++            if (layerValue === undefined) {
++                layerValue = getInitialValue(lexer, longhand);
++
++                if (layerValue === null) {
++                    return null;
++                }
++            }
++
++            result[longhand].push(layerValue);
++        }
++    }
++
++    const expanded = {};
++
++    for (const longhand of def.longhands) {
++        expanded[longhand] = result[longhand].join(', ');
++    }
++
++    return expanded;
++}
++
++function expandShorthand(lexer, propertyName, value) {
++    const def = resolveDefinition(lexer, propertyName);
++
++    if (def === null) {
++        return null;
++    }
++
++    if (typeof value !== 'string') {
++        if (value && typeof value === 'object' && lexer.syntax && typeof lexer.syntax.generate === 'function') {
++            value = lexer.syntax.generate(value);
++        } else {
++            return null;
++        }
++    }
++
++    const trimmed = value.trim();
++
++    if (!trimmed) {
++        return null;
++    }
++
++    const cssWideKeyword = getCssWideKeyword(lexer, trimmed);
++
++    if (cssWideKeyword !== null) {
++        const result = {};
++
++        for (const longhand of def.longhands) {
++            result[longhand] = trimmed;
++        }
++
++        return result;
++    }
++
++    const match = lexer.matchProperty(propertyName, value);
++
++    if (match.matched === null) {
++        return null;
++    }
++
++    switch (def.kind) {
++        case BOX:
++            return expandBox(lexer, def, value);
++
++        case BORDER_RADIUS:
++            return expandBorderRadius(lexer, def, value);
++
++        case TWO:
++            return expandTwo(lexer, def, value);
++
++        case FLEX:
++            return expandFlex(lexer, def, value, match.matched);
++
++        case BACKGROUND:
++            return expandBackground(lexer, def, value);
++
++        case FONT:
++        case COMPONENTS:
++            return expandComponents(lexer, def, value, match.matched);
++    }
++
++    return null;
++}
++
++function getLonghandValues(def, longhands) {
++    if (!longhands || typeof longhands !== 'object') {
++        return null;
++    }
++
++    const values = [];
++
++    for (const longhand of def.longhands) {
++        if (!hasOwnProperty.call(longhands, longhand)) {
++            return null;
++        }
++
++        const value = longhands[longhand];
++
++        if (typeof value !== 'string' && typeof value !== 'number') {
++            return null;
++        }
++
++        values.push(String(value).trim());
++    }
++
++    return values;
++}
++
++function compressCssWide(lexer, values) {
++    let anyCssWide = false;
++    let allCssWide = true;
++    let keyword = null;
++    let differentKeywords = false;
++
++    for (const value of values) {
++        const current = getCssWideKeyword(lexer, value);
++
++        if (current === null) {
++            allCssWide = false;
++        } else {
++            anyCssWide = true;
++
++            if (keyword === null) {
++                keyword = current;
++            } else if (keyword !== current) {
++                differentKeywords = true;
++            }
++        }
++    }
++
++    if (!anyCssWide) {
++        return undefined;
++    }
++
++    if (!allCssWide || differentKeywords) {
++        return null;
++    }
++
++    return values[0].trim();
++}
++
++function compressBox(values) {
++    const [top, right, bottom, left] = values;
++
++    if (top === right && right === bottom && bottom === left) {
++        return top;
++    }
++
++    if (top === bottom && right === left) {
++        return top + ' ' + right;
++    }
++
++    if (right === left) {
++        return top + ' ' + right + ' ' + bottom;
++    }
++
++    return values.join(' ');
++}
++
++function compressBorderRadius(values) {
++    const parts = [];
++
++    for (const value of values) {
++        const atoms = splitAtoms(value);
++
++        if (atoms.length < 1 || atoms.length > 2) {
++            return null;
++        }
++
++        parts.push(atoms);
++    }
++
++    const hasVertical = parts.some(atoms => atoms.length === 2);
++    const horizontal = parts.map(atoms => atoms[0]);
++
++    if (!hasVertical) {
++        return compressBox(horizontal);
++    }
++
++    const vertical = parts.map(atoms => atoms.length === 2 ? atoms[1] : atoms[0]);
++
++    return compressBox(horizontal) + ' / ' + compressBox(vertical);
++}
++
++function compressBackground(lexer, def, values) {
++    const longhandValues = Object.create(null);
++    const lists = Object.create(null);
++    let layerCount = 1;
++
++    for (let i = 0; i < def.longhands.length; i++) {
++        longhandValues[def.longhands[i]] = values[i];
++    }
++
++    for (const longhand of def.longhands) {
++        if (longhand === 'background-color') {
++            continue;
++        }
++
++        const list = splitTopLevel(longhandValues[longhand], TYPE.Comma);
++
++        if (list.length === 0) {
++            return null;
++        }
++
++        lists[longhand] = list;
++
++        if (list.length > layerCount) {
++            layerCount = list.length;
++        }
++    }
++
++    for (const longhand of def.longhands) {
++        if (longhand !== 'background-color' &&
++            lists[longhand].length !== 1 &&
++            lists[longhand].length !== layerCount) {
++            return null;
++        }
++    }
++
++    const color = splitTopLevel(longhandValues['background-color'], TYPE.Comma);
++
++    if (color.length !== 1) {
++        return null;
++    }
++
++    const layers = [];
++
++    for (let i = 0; i < layerCount; i++) {
++        const layer = [];
++
++        for (const longhand of def.longhands) {
++            if (longhand === 'background-color') {
++                continue;
++            }
++
++            const list = lists[longhand];
++            const value = list.length === 1 ? list[0] : list[i];
++
++            if (longhand === 'background-position') {
++                const sizeList = lists['background-size'];
++                const size = sizeList.length === 1 ? sizeList[0] : sizeList[i];
++
++                layer.push(value + '/' + size);
++            } else if (longhand !== 'background-size') {
++                layer.push(value);
++            }
++        }
++
++        if (i === layerCount - 1) {
++            layer.push(longhandValues['background-color']);
++        }
++
++        layers.push(layer.join(' '));
++    }
++
++    return layers.join(', ');
++}
++
++function compressFont(lexer, def, values) {
++    const result = [];
++
++    for (let i = 0; i < def.longhands.length; i++) {
++        if (def.longhands[i] === 'font-size' && def.longhands[i + 1] === 'line-height') {
++            result.push(values[i] + '/' + values[i + 1]);
++            i++;
++        } else {
++            result.push(values[i]);
++        }
++    }
++
++    return result.join(' ');
++}
++
++function compressShorthand(lexer, propertyName, longhands) {
++    const def = resolveDefinition(lexer, propertyName);
++
++    if (def === null) {
++        return null;
++    }
++
++    const values = getLonghandValues(def, longhands);
++
++    if (values === null) {
++        return null;
++    }
++
++    const cssWideKeyword = compressCssWide(lexer, values);
++
++    if (cssWideKeyword === null) {
++        return null;
++    }
++
++    if (cssWideKeyword !== undefined) {
++        return cssWideKeyword;
++    }
++
++    switch (def.kind) {
++        case BOX:
++            return compressBox(values);
++
++        case BORDER_RADIUS:
++            return compressBorderRadius(values);
++
++        case TWO:
++            return values[0] === values[1]
++                ? values[0]
++                : values[0] + ' ' + values[1];
++
++        case BACKGROUND:
++            return compressBackground(lexer, def, values);
++
++        case FONT:
++            return compressFont(lexer, def, values);
++
++        case FLEX:
++        case COMPONENTS:
++            return values.join(' ');
++    }
++
++    return null;
++}
++
++export {
++    expandShorthand,
++    compressShorthand
++};
+diff --git a/lib/syntax/config/lexer.js b/lib/syntax/config/lexer.js
+index b479ac5..ccd6169 100644
+--- a/lib/syntax/config/lexer.js
++++ b/lib/syntax/config/lexer.js
+@@ -6,5 +6,6 @@ export default {
+     generic: true,
+     cssWideKeywords,
+     ...definitions,
++    propertiesInitial: definitions.propertiesInitial,
+     node
+ };
+diff --git a/lib/syntax/config/mix.js b/lib/syntax/config/mix.js
+index f2b2724..36addef 100644
+--- a/lib/syntax/config/mix.js
++++ b/lib/syntax/config/mix.js
+@@ -95,6 +95,13 @@ export default function mix(dest, src) {
+                 }
+                 break;
+ 
++            case 'propertiesInitial':
++                result[prop] = {
++                    ...dest[prop],
++                    ...value
++                };
++                break;
++
+             case 'parseContext':
+                 result[prop] = {
+                     ...dest[prop],
+diff --git a/lib/syntax/create.js b/lib/syntax/create.js
+index 9bb32c5..d630037 100644
+--- a/lib/syntax/create.js
++++ b/lib/syntax/create.js
+@@ -46,6 +46,7 @@ function createSyntax(config) {
+         types: config.types,
+         atrules: config.atrules,
+         properties: config.properties,
++        propertiesInitial: config.propertiesInitial,
+         node: config.node
+     }, syntax);
+ 

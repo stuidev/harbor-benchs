@@ -27,7 +27,9 @@
         "ls",
         "cat",
         "tail",
-        "mkdir"
+        "mkdir",
+        "git",
+        "gh"
       ]
     },
     "files": {
@@ -38,6 +40,14 @@
         "{{flow.dir}}/../../jobs",
         "{{flow.dir}}/../../logs"
       ]
+    }
+  },
+  "context": {
+    "window_width_tokens": 200000,
+    "compaction": {
+      "compaction_trigger_ratio": 0.8,
+      "compaction_target_ratio": 0.3,
+      "keep_last_blocks": 10
     }
   }
 }

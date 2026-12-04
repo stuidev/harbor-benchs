@@ -1,0 +1,44 @@
+[verifier] model.patch applied (23031 bytes)
+[verifier] Resetting files touched by test.patch
+[verifier] Applying test.patch
+JUNIT report written to /logs/verifier/base_backend.xml
+JUNIT report written to /logs/verifier/base_frontend.xml
+
+<--- Last few GCs --->
+
+[284:0x37a43000]     7561 ms: Mark-Compact 1909.1 (2187.2) -> 1906.5 (2186.5) MB, pooled: 9 MB, 1190.62 / 0.00 ms  (average mu = 0.150, current mu = 0.026) allocation failure; scavenge might not succeed
+[284:0x37a43000]     8657 ms: Mark-Compact 1907.4 (2187.3) -> 1907.4 (2187.3) MB, pooled: 9 MB, 1094.63 / 0.00 ms  (average mu = 0.080, current mu = 0.001) allocation failure; scavenge might not succeed
+
+FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x72ded8 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node (vitest 1)]
+ 2: 0xba1870  [node (vitest 1)]
+ 3: 0xba195f  [node (vitest 1)]
+ 4: 0xe3a495  [node (vitest 1)]
+ 5: 0xe4b61c  [node (vitest 1)]
+ 6: 0xe21263  [node (vitest 1)]
+ 7: 0xdf6eb0  [node (vitest 1)]
+ 8: 0x12ecef8  [node (vitest 1)]
+ 9: 0x7d91dbe76636 
+JUNIT report written to /logs/verifier/new.xml
+Searching for JUnit reports matching pattern: /logs/verifier/base*.xml
+Found 2 JUnit report files
+Reading JUnit report file: /logs/verifier/base_frontend.xml
+Reading JUnit report file: /logs/verifier/base_backend.xml
+Converting 36 test cases to CTRF format
+Writing CTRF report to: /logs/verifier/base-ctrf.json
+CTRF report written to /logs/verifier/base-ctrf.json
+Conversion completed successfully.
+Searching for JUnit reports matching pattern: /logs/verifier/new*.xml
+Found 1 JUnit report files
+Reading JUnit report file: /logs/verifier/new.xml
+Converting 7 test cases to CTRF format
+Writing CTRF report to: /logs/verifier/new-ctrf.json
+CTRF report written to /logs/verifier/new-ctrf.json
+Conversion completed successfully.
+[verifier] CTRF ok: /logs/verifier/base-ctrf.json
+[verifier] CTRF ok: /logs/verifier/new-ctrf.json
+===== grade =====
+P2P 31/31 pass 0 fail; F2P 7/7 pass 0 fail; PARTIAL 1.0; BINARY 1
+[verifier] reward.json={"reward": 1, "f2p_total": 7, "f2p_passed": 7, "p2p_total": 31, "p2p_passed": 31, "f2p": 1.0, "p2p": 1.0, "partial": 1.0}

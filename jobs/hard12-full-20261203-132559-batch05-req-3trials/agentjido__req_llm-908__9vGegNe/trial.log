@@ -1,0 +1,111 @@
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Skipping image OS validation for hb__1d97270f8590bb1a7903aad1414062ca: docker inspect returned 1
+Running command: apt-get update -qq && apt-get install -y -qq python3 python3-venv
+Command outputs captured
+Running command: python3 -m venv /installed-agent/skiller/venv && env -u PIP_INDEX_URL -u PIP_EXTRA_INDEX_URL -u PIP_NO_INDEX -u PIP_FIND_LINKS PIP_CONFIG_FILE=/dev/null /installed-agent/skiller/venv/bin/pip install --index-url https://pypi.org/simple /installed-agent/skiller-0.1.0b56-py3-none-any.whl
+Command outputs captured
+Running command: mkdir -p "$HOME/.skiller/settings"
+Command outputs captured
+Running command: printf "%s" "$HOME"
+Command outputs captured
+Running command: /installed-agent/skiller/venv/bin/skiller run /installed-agent/skiller/harbor-agent.yaml
+Command outputs captured
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Running command: /installed-agent/skiller/venv/bin/skiller input receive fdfc51ba-86aa-42cb-bd0e-0082a69a6fad --text 'V1: Add opt-in provider ownership for file references
+Parent tracker: #829
+Roadmap: [ReqLLM 1.x roadmap](https://github.com/agentjido/req_llm/blob/main/ROADMAP_V1.md) (pending merge)
+
+## Outcome
+
+Add opt-in provider ownership and lifecycle metadata to file references while preserving every legacy `Message.ContentPart` constructor, struct value, JSON encoding, provider wire encoding, and cross-provider behavior.
+
+## Compatibility
+
+**V1 additive — legacy bytes, URLs, images, files, maps, and `file_id` inputs remain unowned references with their exact current normalization and encoding. Ownership validation applies only to references explicitly created or marked as owned.**
+
+## Scope
+
+- Represent owner, provider reference ID, purpose/status, expiry, size/hash, and safe metadata through an explicit owned-reference constructor or a reserved namespaced entry in the existing `ContentPart.metadata` map.
+- Require explicit ownership at construction or upload time; never infer ownership and mutate a legacy `file_id` value automatically.
+- Validate provider mismatch and known expiry only for explicitly owned references.
+- Keep legacy unowned references accepted and encoded exactly as they are today.
+- Ensure new owned-reference diagnostics and telemetry redact IDs, URLs, bytes, and credentials.
+- Adapt OpenAI, Anthropic, and Google encoders only to consume explicit ownership metadata; their legacy branches remain unchanged.
+
+## Out of scope
+
+- Adding fields to `Message.ContentPart` or changing its schema, default values, `Inspect`, or Jason encoder.
+- A universal file/storage object replacing `ContentPart`.
+- Rejecting an unowned legacy `file_id` because ownership is unknown.
+- Uploading files, implicitly reading local paths, changing accepted multimodal inputs, or normalizing media operation results.
+
+## Acceptance criteria
+
+- [ ] Every legacy file/document/image input produces an equal `ContentPart`, equal `Map.from_struct/1` value, equal Jason output, and equal provider request body.
+- [ ] Only explicitly owned references carry owner/lifecycle metadata or receive owner/expiry validation.
+- [ ] Explicit foreign-provider and known-expired owned references fail before I/O with a typed error defined by the new API.
+- [ ] Legacy unowned references retain current routing and error behavior.
+- [ ] New owned-reference logs, inspection helpers, diagnostics, and telemetry are redacted by default.
+- [ ] Context persistence is deterministic for both legacy and explicitly owned values.
+
+## Non-breaking merge gate
+
+- [ ] `Message.ContentPart` gains no fields and its existing constructors, defaults, `Inspect`, and Jason encoder do not change.
+- [ ] Existing request and fixture snapshots pass without refresh; new fixtures may be added only for explicit owned references.
+- [ ] No legacy input gains metadata, validation, warnings, or failures merely by upgrading ReqLLM.
+- [ ] No provider callback, public return/error shape, stream element, or operation default changes.
+- [ ] Any design requiring automatic legacy ownership inference or changed encoding is deferred to #830.
+
+## Validation
+
+- [ ] Run legacy `ContentPart` construction, equality, context, `Inspect`, Jason, and provider-wire snapshots.
+- [ ] Run explicit ownership construction, serialization, mismatch, expiry, persistence, and redaction tests.
+- [ ] Run OpenAI, Anthropic, and Google legacy request replays without fixture changes.
+- [ ] Run `mix test` and `mix quality`.
+
+## Pull request boundary
+
+This issue closes through exactly one pull request containing the explicit ownership convention/API, focused provider consumption, direct tests, and directly affected documentation. Uploads, struct expansion, automatic legacy migration, and unrelated cleanup are excluded.
+
+Proposed squash title: `feat: add owned provider file references`
+
+## Dependencies
+
+Depends on #832.
+
+### Additional contract requirements
+
+Ownership API and observable behavior added by this issue, beyond the base statement:
+
+**Constructor.** `ReqLLM.Message.ContentPart.owned_file_id/3` — authored as `owned_file_id(reference_id, owner, opts \\ [])` — creates an explicitly provider-owned file reference. The returned value is an ordinary `:file` `ContentPart` with `file_id` set to `reference_id`; the struct gains no fields, and `Map.from_struct/1` has exactly the same keys as an unowned reference. Accepted options are:
+
+- `:media_type` — content media type string, default `"application/pdf"`.
+- `:metadata` — user metadata merged into the part metadata; user keys never collide with the reserved ownership namespace.
+- `:purpose`, `:status` — lifecycle values, normalized and serialized as strings.
+- `:expires_at` — a `DateTime`; invalid values raise `ArgumentError` mentioning `expires_at`.
+- `:size` — byte size; must be a non-negative integer, else `ArgumentError` mentioning `size`.
+- `:sha256` — content hash string.
+- `:provider_metadata` — additional literals that must be JSON-encodable, else `ArgumentError` mentioning JSON safety.
+- Any other option raises `ArgumentError` mentioning unknown provider-owned file options.
+
+**Ownership storage convention.** Ownership is recorded as a reserved, versioned record (with a `schema_version` of `1`) containing the owning provider name, the provider reference ID, and any supplied `purpose`, `status`, `expires_at`, `size`, `sha256`, and `metadata` values. The record lives inside the existing `ContentPart.metadata` map under the reserved namespace `"req_llm"` -> `"provider_file"`, so it persists deterministically through Jason encoding/decoding and context normalization; `ContentPart.file_id/1,2,3` values and all other legacy inputs remain unowned and never gain such a record.
+
+**Ownership access.** `ReqLLM.Message.ContentPart.owned_file?/1` returns whether a part carries explicit ownership (`false` for legacy `file_id` parts). `ReqLLM.Message.ContentPart.provider_file_reference/1` returns `{:ok, record}` with the full record (including the reference ID) for owned parts and `:error` otherwise. `ReqLLM.Message.ContentPart.inspect_provider_file/1` returns `{:ok, record}` whose provider reference ID is replaced with `"[REDACTED]"` and whose URLs and secret-like metadata values do not appear, while the provider and lifecycle values remain visible; it returns `:error` for unowned parts.
+
+**Typed validation error.** Using an explicitly owned reference whose owner differs from the requested provider, or whose `expires_at` lies in the past, fails with `ReqLLM.Error.Invalid.ProviderFileReference`. This exception is an `Exception` with fields `:reason` (`:provider_mismatch` or `:expired`), `:owner` (the owning provider name), `:provider` (the requested provider name), `:expires_at` (ISO-8601 string or `nil`), and `:status` (string or `nil`). Its message identifies providers but never includes the reference ID.
+
+**Context-level validation.** `ReqLLM.ProviderFileReference.validate_context(context, provider, opts \\ [])` returns `:ok` when all owned references in the context belong to `provider` and are unexpired, and `{:error, %ReqLLM.Error.Invalid.ProviderFileReference{}}` otherwise; unowned legacy references always pass. The option `now: %DateTime{}` supplies the clock for expiry checks. `ReqLLM.generate_text/3` and `ReqLLM.stream_text/3` perform this validation after context normalization and return the typed error before any provider request or other I/O is made.
+
+**Redaction.** For explicitly owned references, `inspect/1` renders the owner provider with `file_id: [REDACTED]` and never the reference ID, URL, or secret-like metadata; `ReqLLM.ProviderFileReference.sanitize_content_part/1` returns a descriptor map whose `file_id` is `"[REDACTED]"` for owned parts and whose encoding contains no reference IDs, URLs, or credential-like values; context telemetry renders owned file parts without reference IDs, URLs, or credential-like metadata. Unowned legacy values are rendered and sanitized exactly as before (`file_id` unchanged).
+
+**Provider encoding.** OpenAI encodes an owned reference as its existing `input_file` with `file_id`; Anthropic as its existing document block with a `file` source carrying `file_id` plus any user metadata such as `title`; Google as its existing `fileData` part using the reference ID as `fileUri` with the part'"'"'s `mimeType`. Ownership metadata itself never appears in provider request bodies, and legacy encoding branches are unchanged.
+
+## Rules for this task
+
+Solve the task yourself. Do not look up the upstream solution: do not fetch later commits, pull requests, patches,
+diffs or main-branch files of this repository from GitHub or any mirror. Use the network only to install dependencies
+and to read third-party documentation.
+' --wait
+Collecting main service artifacts
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.

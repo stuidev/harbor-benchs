@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="14" failures="0" errors="0" time="0.778">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-04T00:11:39.461Z" hostname="148763c35389" tests="2" failures="0" errors="0" skipped="0" time="0.010263808">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.001990343">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.007253458">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-04T00:11:39.463Z" hostname="148763c35389" tests="6" failures="0" errors="0" skipped="0" time="0.010612695">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.001479969">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000284133">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.000170108">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.000594858">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000967585">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.006091184">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/handlers/multiAgentDelegation.test.ts" timestamp="2026-12-04T00:11:39.465Z" hostname="148763c35389" tests="6" failures="0" errors="0" skipped="0" time="0.013991872">
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent delegation &gt; runs the delegated instructions and feeds the tool_result back" time="0.007360853">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent delegation &gt; handles unknown agents with a stream error and an error tool_result" time="0.001390265">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent delegation &gt; reports sub-agent failures only through the tool_result" time="0.001143633">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent delegation &gt; uses a placeholder when the sub-agent produces no text" time="0.001001246">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent delegation &gt; supports recursive delegation and returns the deepest result" time="0.001323882">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent delegation &gt; detects circular delegation and reports it on the stream" time="0.000676742">
+        </testcase>
+    </testsuite>
+</testsuites>

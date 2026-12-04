@@ -1,0 +1,143 @@
+{
+    "schema_version": 1,
+    "id": "21a4c158-e382-4607-9d1f-9ed4b47fcd7c",
+    "task_name": "ibragim-badertdinov/sqlfmt-create-table-ddl-formatting",
+    "trial_name": "sqlfmt-create-table-ddl-formatti__R75ifBJ",
+    "trial_uri": "file:///home/max/develop/harbor-hard12/jobs/hard12-full-20261203-132559-batch06/sqlfmt-create-table-ddl-formatti__R75ifBJ",
+    "task_id": {
+        "path": "datasets/hard12/sqlfmt-create-table-ddl-formatting"
+    },
+    "source": "hard12",
+    "task_checksum": "af21bfcc3822ee93299e41434b5211edc5b9a4274f975e9b321d3a3add655fee",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "datasets/hard12/sqlfmt-create-table-ddl-formatting",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "hard12"
+        },
+        "trial_name": "sqlfmt-create-table-ddl-formatti__R75ifBJ",
+        "trials_dir": "jobs/hard12-full-20261203-132559-batch06",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 0.25,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "adapter.skiller_agent:SkillerAgent",
+            "import_path": null,
+            "model_name": "deepseek-flash",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.deepseek.com"
+            ],
+            "kwargs": {
+                "wheel": "dist/skiller-0.1.0b56-py3-none-any.whl",
+                "profile": "harness/profile.json",
+                "providers": "harness/providers.json"
+            },
+            "env": {
+                "SKILLER_DEEPSEEK_API_KEY": "${SKILLER_DEEPSEEK_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a34bab4e-04e8-42be-a793-c49ce8da674d",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "skiller",
+        "version": "0.1.0-beta.56",
+        "model_info": {
+            "name": "deepseek-flash",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1,
+            "f2p_total": 32,
+            "f2p_passed": 32,
+            "p2p_total": 1272,
+            "p2p_passed": 1272,
+            "f2p": 1.0,
+            "p2p": 1.0,
+            "partial": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-03T16:06:23.741126Z",
+    "finished_at": "2026-12-03T16:26:23.585670Z",
+    "environment_setup": {
+        "started_at": "2026-12-03T16:06:23.924981Z",
+        "finished_at": "2026-12-03T16:06:38.887101Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-03T16:06:38.887159Z",
+        "finished_at": "2026-12-03T16:07:33.108906Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-03T16:07:33.109031Z",
+        "finished_at": "2026-12-03T16:24:44.736188Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-03T16:24:57.410847Z",
+        "finished_at": "2026-12-03T16:26:23.585653Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

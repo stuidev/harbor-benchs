@@ -1,0 +1,15 @@
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Skipping image OS validation for hb__1d97270f8590bb1a7903aad1414062ca: docker inspect returned 1
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && mkdir -p /tmp/harbor-pi-agent && chmod 700 /tmp/harbor-pi-agent
+Command outputs captured
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && chmod 600 /tmp/harbor-pi-agent/models.json
+Command outputs captured
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && pi_instruction_2f0f1fea123c4c28ac0f1340894e374e="$PI_INSTRUCTION_2F0F1FEA123C4C28AC0F1340894E374E"; unset PI_INSTRUCTION_2F0F1FEA123C4C28AC0F1340894E374E; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && printf "%s" "$pi_instruction_2f0f1fea123c4c28ac0f1340894e374e" | PI_CODING_AGENT_DIR=/tmp/harbor-pi-agent pi --print --mode json --session-dir /logs/agent/pi/sessions --provider harbor-endpoint --model deepseek-flash --thinking high 2>&1 | grep -v '"type":"message_update"' | stdbuf -oL tee /logs/agent/pi.txt
+Command outputs captured
+Wrote Pi trajectory to jobs/hard12-pi-20261203-181907-batch05b/agentjido__req_llm-908__F5RSLvH/agent/trajectory.json
+Collecting main service artifacts
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
