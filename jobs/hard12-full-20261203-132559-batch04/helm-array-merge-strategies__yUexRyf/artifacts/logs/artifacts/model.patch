@@ -1,0 +1,2136 @@
+diff --git a/internal/chart/v3/lint/rules/chartfile.go b/internal/chart/v3/lint/rules/chartfile.go
+index 29991a8d..2b953d1e 100644
+--- a/internal/chart/v3/lint/rules/chartfile.go
++++ b/internal/chart/v3/lint/rules/chartfile.go
+@@ -29,6 +29,7 @@ import (
+ 	chart "helm.sh/helm/v4/internal/chart/v3"
+ 	"helm.sh/helm/v4/internal/chart/v3/lint/support"
+ 	chartutil "helm.sh/helm/v4/internal/chart/v3/util"
++	commonutil "helm.sh/helm/v4/pkg/chart/common/util"
+ )
+ 
+ // Chartfile runs a set of linter rules related to Chart.yaml file
+@@ -67,6 +68,18 @@ func Chartfile(linter *support.Linter) {
+ 	linter.RunLinterRule(support.ErrorSev, chartFileName, validateChartIconURL(chartFile))
+ 	linter.RunLinterRule(support.ErrorSev, chartFileName, validateChartType(chartFile))
+ 	linter.RunLinterRule(support.ErrorSev, chartFileName, validateChartDependencies(chartFile))
++
++	// Merge strategy annotations.
++	for _, err := range commonutil.MergeStrategyAnnotationWarnings(chartFile.Annotations) {
++		linter.RunLinterRule(support.WarningSev, chartFileName, err)
++	}
++	// Merge strategy paths can only be validated against the chart defaults
++	// when the chart values can be read.
++	if values, err := loadChartValuesForMergeStrategies(linter.ChartDir); err == nil {
++		for _, err := range commonutil.MergeStrategyPathWarnings(chartFile.Annotations, values) {
++			linter.RunLinterRule(support.WarningSev, chartFileName, err)
++		}
++	}
+ }
+ 
+ func validateChartVersionType(data map[string]any) error {
+@@ -211,6 +224,20 @@ func validateChartType(cf *chart.Metadata) error {
+ 	return nil
+ }
+ 
++// loadChartValuesForMergeStrategies loads the chart default values so that the
++// merge strategy annotations can be validated against them.
++func loadChartValuesForMergeStrategies(chartDir string) (map[string]any, error) {
++	b, err := os.ReadFile(filepath.Join(chartDir, "values.yaml"))
++	if err != nil {
++		return nil, err
++	}
++	values := make(map[string]any)
++	if err := yaml.Unmarshal(b, &values); err != nil {
++		return nil, err
++	}
++	return values, nil
++}
++
+ // loadChartFileForTypeCheck loads the Chart.yaml
+ // in a generic form of a map[string]interface{}, so that the type
+ // of the values can be checked
+diff --git a/internal/chart/v3/lint/rules/chartfile_merge_strategy_test.go b/internal/chart/v3/lint/rules/chartfile_merge_strategy_test.go
+new file mode 100644
+index 00000000..1fb99b08
+--- /dev/null
++++ b/internal/chart/v3/lint/rules/chartfile_merge_strategy_test.go
+@@ -0,0 +1,88 @@
++/*
++Copyright The Helm Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package rules
++
++import (
++	"strings"
++	"testing"
++
++	"helm.sh/helm/v4/internal/chart/v3/lint/support"
++)
++
++const (
++	mergeStrategyChartDir         = "testdata/mergestrategychart"
++	mergeStrategyNoValuesChartDir = "testdata/mergestrategynovalues"
++)
++
++func lintMessages(t *testing.T, chartDir string) []string {
++	t.Helper()
++	linter := support.Linter{ChartDir: chartDir}
++	Chartfile(&linter)
++	messages := make([]string, 0, len(linter.Messages))
++	for _, msg := range linter.Messages {
++		messages = append(messages, msg.Err.Error())
++	}
++	return messages
++}
++
++func requireMessageContaining(t *testing.T, messages []string, substrings ...string) {
++	t.Helper()
++	for _, msg := range messages {
++		matched := true
++		for _, substring := range substrings {
++			if !strings.Contains(msg, substring) {
++				matched = false
++				break
++			}
++		}
++		if matched {
++			return
++		}
++	}
++	t.Errorf("expected a warning containing %q, got %v", substrings, messages)
++}
++
++func TestChartfileMergeStrategyAnnotations(t *testing.T) {
++	messages := lintMessages(t, mergeStrategyChartDir)
++
++	// unsupported strategy
++	requireMessageContaining(t, messages, "unsupported", "env")
++
++	// merge without a merge key
++	requireMessageContaining(t, messages, "containers")
++
++	// merge key without a strategy
++	requireMessageContaining(t, messages, "orphan")
++
++	// path validation against the chart defaults
++	requireMessageContaining(t, messages, "not found", "missing")
++	requireMessageContaining(t, messages, "non-array", "scalar")
++}
++
++func TestChartfileMergeStrategyAnnotationsWithoutValues(t *testing.T) {
++	messages := lintMessages(t, mergeStrategyNoValuesChartDir)
++
++	requireMessageContaining(t, messages, "unsupported", "env")
++	requireMessageContaining(t, messages, "containers")
++	requireMessageContaining(t, messages, "orphan")
++
++	for _, msg := range messages {
++		if strings.Contains(msg, "not found") || strings.Contains(msg, "non-array") {
++			t.Errorf("unexpected path warning without values.yaml: %s", msg)
++		}
++	}
++}
+diff --git a/internal/chart/v3/lint/rules/testdata/mergestrategychart/Chart.yaml b/internal/chart/v3/lint/rules/testdata/mergestrategychart/Chart.yaml
+new file mode 100644
+index 00000000..07c6bda1
+--- /dev/null
++++ b/internal/chart/v3/lint/rules/testdata/mergestrategychart/Chart.yaml
+@@ -0,0 +1,12 @@
++apiVersion: v3
++name: mergestrategychart
++description: A chart declaring merge strategies
++version: 0.1.0
++icon: http://riverrun.io
++annotations:
++  helm.sh/merge-strategy/args: append
++  helm.sh/merge-strategy/missing: append
++  helm.sh/merge-strategy/scalar: append
++  helm.sh/merge-strategy/env: replace
++  helm.sh/merge-strategy/containers: merge
++  helm.sh/merge-key/orphan: name
+diff --git a/internal/chart/v3/lint/rules/testdata/mergestrategychart/values.yaml b/internal/chart/v3/lint/rules/testdata/mergestrategychart/values.yaml
+new file mode 100644
+index 00000000..2dfec0b7
+--- /dev/null
++++ b/internal/chart/v3/lint/rules/testdata/mergestrategychart/values.yaml
+@@ -0,0 +1,5 @@
++args:
++  - default
++scalar: value
++containers:
++  - name: main
+diff --git a/internal/chart/v3/lint/rules/testdata/mergestrategynovalues/Chart.yaml b/internal/chart/v3/lint/rules/testdata/mergestrategynovalues/Chart.yaml
+new file mode 100644
+index 00000000..96fdf9fc
+--- /dev/null
++++ b/internal/chart/v3/lint/rules/testdata/mergestrategynovalues/Chart.yaml
+@@ -0,0 +1,10 @@
++apiVersion: v3
++name: mergestrategynovalues
++description: A chart declaring merge strategies without default values
++version: 0.1.0
++icon: http://riverrun.io
++annotations:
++  helm.sh/merge-strategy/args: append
++  helm.sh/merge-strategy/env: replace
++  helm.sh/merge-strategy/containers: merge
++  helm.sh/merge-key/orphan: name
+diff --git a/pkg/action/install.go b/pkg/action/install.go
+index 50df13c0..1ed7dfcf 100644
+--- a/pkg/action/install.go
++++ b/pkg/action/install.go
+@@ -130,6 +130,13 @@ type Install struct {
+ 	// TakeOwnership will ignore the check for helm annotations and take ownership of the resources.
+ 	TakeOwnership bool
+ 	PostRenderer  postrenderer.PostRenderer
++	// MergeStrategies overrides the merge strategies declared by the chart
++	// annotations. Entries use the "path=strategy" format, where strategy is
++	// either "append" or "merge".
++	MergeStrategies []string
++	// MergeKeys overrides the merge keys declared by the chart annotations.
++	// Entries use the "path=field" format.
++	MergeKeys []string
+ 	// Lock to control raceconditions when the process receives a SIGTERM
+ 	Lock           sync.Mutex
+ 	goroutineCount atomic.Int32
+@@ -358,7 +365,7 @@ func (i *Install) RunWithContext(ctx context.Context, ch ci.Charter, vals map[st
+ 		IsInstall: !isUpgrade,
+ 		IsUpgrade: isUpgrade,
+ 	}
+-	valuesToRender, err := util.ToRenderValuesWithSchemaValidation(chrt, vals, options, caps, i.SkipSchemaValidation)
++	valuesToRender, err := util.ToRenderValuesWithMergeStrategies(chrt, vals, options, caps, i.SkipSchemaValidation, i.MergeStrategies, i.MergeKeys)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+diff --git a/pkg/action/merge_strategy_test.go b/pkg/action/merge_strategy_test.go
+new file mode 100644
+index 00000000..dedb3169
+--- /dev/null
++++ b/pkg/action/merge_strategy_test.go
+@@ -0,0 +1,171 @@
++/*
++Copyright The Helm Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package action
++
++import (
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	chcommon "helm.sh/helm/v4/pkg/chart/common"
++	chart "helm.sh/helm/v4/pkg/chart/v2"
++	rcommon "helm.sh/helm/v4/pkg/release/common"
++	release "helm.sh/helm/v4/pkg/release/v1"
++)
++
++func withAnnotations(annotations map[string]string) chartOption {
++	return func(opts *chartOptions) {
++		if opts.Metadata.Annotations == nil {
++			opts.Metadata.Annotations = map[string]string{}
++		}
++		for key, value := range annotations {
++			opts.Metadata.Annotations[key] = value
++		}
++	}
++}
++
++func listChart(opts ...chartOption) *chart.Chart {
++	templates := []*chcommon.File{{
++		Name:    "templates/list",
++		ModTime: time.Now(),
++		Data:    []byte("args: {{ .Values.args | toJson }}"),
++	}}
++	return buildChartWithTemplates(templates, opts...)
++}
++
++func TestInstallReleaseWithChartMergeStrategyAnnotations(t *testing.T) {
++	instAction := installAction(t)
++
++	c := listChart(
++		withValues(map[string]any{"args": []any{"default"}}),
++		withAnnotations(map[string]string{
++			"helm.sh/merge-strategy/args": "append",
++		}),
++	)
++
++	resi, err := instAction.Run(c, map[string]any{"args": []any{"user"}})
++	require.NoError(t, err)
++	res, err := releaserToV1Release(resi)
++	require.NoError(t, err)
++
++	assert.Contains(t, res.Manifest, `args: ["default","user"]`)
++}
++
++func TestInstallReleaseWithMergeStrategyOverrides(t *testing.T) {
++	instAction := installAction(t)
++	// The chart declares no annotation: only the CLI override applies.
++	instAction.MergeStrategies = []string{"args=append"}
++
++	c := listChart(withValues(map[string]any{"args": []any{"default"}}))
++
++	resi, err := instAction.Run(c, map[string]any{"args": []any{"user"}})
++	require.NoError(t, err)
++	res, err := releaserToV1Release(resi)
++	require.NoError(t, err)
++
++	assert.Contains(t, res.Manifest, `args: ["default","user"]`)
++}
++
++func TestInstallReleaseWithMergeStrategyInvalidOverride(t *testing.T) {
++	instAction := installAction(t)
++	instAction.MergeStrategies = []string{"args"}
++
++	c := listChart(withValues(map[string]any{"args": []any{"default"}}))
++
++	_, err := instAction.Run(c, map[string]any{"args": []any{"user"}})
++	require.Error(t, err)
++}
++
++func TestUpgradeReleaseReuseValuesWithMergeStrategy(t *testing.T) {
++	annotations := map[string]string{
++		"helm.sh/merge-strategy/args": "append",
++	}
++
++	newChart := func() *chart.Chart {
++		return listChart(
++			withName("sample"),
++			withValues(map[string]any{"args": []any{"default"}}),
++			withAnnotations(annotations),
++		)
++	}
++
++	tests := []struct {
++		name     string
++		setup    func(*Upgrade)
++		expected []any
++	}{
++		{
++			name: "reuse values appends old before new",
++			setup: func(u *Upgrade) {
++				u.ReuseValues = true
++			},
++			expected: []any{"old", "new"},
++		},
++		{
++			name: "reset then reuse values appends old before new",
++			setup: func(u *Upgrade) {
++				u.ResetThenReuseValues = true
++			},
++			expected: []any{"old", "new"},
++		},
++		{
++			name: "reset values ignores strategies",
++			setup: func(u *Upgrade) {
++				u.ResetValues = true
++			},
++			expected: []any{"new"},
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			upAction := upgradeAction(t)
++			tt.setup(upAction)
++
++			rel := &release.Release{
++				Name: "nuketown",
++				Info: &release.Info{
++					FirstDeployed: time.Now(),
++					LastDeployed:  time.Now(),
++					Status:        rcommon.StatusDeployed,
++					Description:   "Named Release Stub",
++				},
++				Chart:  newChart(),
++				Config: map[string]any{"args": []any{"old"}},
++			}
++			require.NoError(t, upAction.cfg.Releases.Create(rel))
++
++			resi, err := upAction.Run(rel.Name, newChart(), map[string]any{"args": []any{"new"}})
++			require.NoError(t, err)
++			res, err := releaserToV1Release(resi)
++			require.NoError(t, err)
++
++			args, ok := res.Config["args"].([]any)
++			require.True(t, ok, "expected args in %v", res.Config)
++			assert.Equal(t, tt.expected, args)
++
++			if tt.name == "reuse values appends old before new" {
++				// The rendered manifest reflects the coalesced chart defaults
++				// as well.
++				assert.True(t, strings.Contains(res.Manifest, `"old"`), res.Manifest)
++			}
++		})
++	}
++}
+diff --git a/pkg/action/upgrade.go b/pkg/action/upgrade.go
+index 0f360fe3..ec8d5fbc 100644
+--- a/pkg/action/upgrade.go
++++ b/pkg/action/upgrade.go
+@@ -101,6 +101,13 @@ type Upgrade struct {
+ 	ReuseValues bool
+ 	// ResetThenReuseValues will reset the values to the chart's built-ins then merge with user's last supplied values.
+ 	ResetThenReuseValues bool
++	// MergeStrategies overrides the merge strategies declared by the chart
++	// annotations. Entries use the "path=strategy" format, where strategy is
++	// either "append" or "merge".
++	MergeStrategies []string
++	// MergeKeys overrides the merge keys declared by the chart annotations.
++	// Entries use the "path=field" format.
++	MergeKeys []string
+ 	// MaxHistory limits the maximum number of revisions saved per release
+ 	MaxHistory int
+ 	// RollbackOnFailure enables rolling back the upgraded release on failure
+@@ -291,7 +298,7 @@ func (u *Upgrade) prepareUpgrade(name string, chart *chartv2.Chart, vals map[str
+ 	if err != nil {
+ 		return nil, nil, false, err
+ 	}
+-	valuesToRender, err := util.ToRenderValuesWithSchemaValidation(chart, vals, options, caps, u.SkipSchemaValidation)
++	valuesToRender, err := util.ToRenderValuesWithMergeStrategies(chart, vals, options, caps, u.SkipSchemaValidation, u.MergeStrategies, u.MergeKeys)
+ 	if err != nil {
+ 		return nil, nil, false, err
+ 	}
+@@ -618,7 +625,7 @@ func (u *Upgrade) reuseValues(chart *chartv2.Chart, current *release.Release, ne
+ 			return nil, fmt.Errorf("failed to rebuild old values: %w", err)
+ 		}
+ 
+-		newVals = util.CoalesceTables(newVals, current.Config)
++		newVals = util.CoalesceTablesWithChartStrategies(newVals, current.Config, chart, u.MergeStrategies, u.MergeKeys)
+ 
+ 		chart.Values = oldVals
+ 
+@@ -629,7 +636,7 @@ func (u *Upgrade) reuseValues(chart *chartv2.Chart, current *release.Release, ne
+ 	if u.ResetThenReuseValues {
+ 		u.cfg.Logger().Debug("merging values from old release to new values")
+ 
+-		newVals = util.CoalesceTables(newVals, current.Config)
++		newVals = util.CoalesceTablesWithChartStrategies(newVals, current.Config, chart, u.MergeStrategies, u.MergeKeys)
+ 
+ 		return newVals, nil
+ 	}
+diff --git a/pkg/chart/common.go b/pkg/chart/common.go
+index cec2c709..aeae361f 100644
+--- a/pkg/chart/common.go
++++ b/pkg/chart/common.go
+@@ -68,6 +68,13 @@ func (r *v2Accessor) MetadataAsMap() map[string]any {
+ 	return ret
+ }
+ 
++func (r *v2Accessor) Annotations() map[string]string {
++	if r.chrt.Metadata == nil {
++		return nil
++	}
++	return r.chrt.Metadata.Annotations
++}
++
+ func (r *v2Accessor) Files() []*common.File {
+ 	return r.chrt.Files
+ }
+@@ -137,6 +144,13 @@ func (r *v3Accessor) MetadataAsMap() map[string]any {
+ 	return ret
+ }
+ 
++func (r *v3Accessor) Annotations() map[string]string {
++	if r.chrt.Metadata == nil {
++		return nil
++	}
++	return r.chrt.Metadata.Annotations
++}
++
+ func (r *v3Accessor) Files() []*common.File {
+ 	return r.chrt.Files
+ }
+diff --git a/pkg/chart/common/util/coalesce.go b/pkg/chart/common/util/coalesce.go
+index 5994febb..33f6ccc5 100644
+--- a/pkg/chart/common/util/coalesce.go
++++ b/pkg/chart/common/util/coalesce.go
+@@ -20,6 +20,7 @@ import (
+ 	"fmt"
+ 	"log"
+ 	"maps"
++	"strings"
+ 
+ 	"helm.sh/helm/v4/internal/copystructure"
+ 	chart "helm.sh/helm/v4/pkg/chart"
+@@ -42,12 +43,28 @@ func concatPrefix(a, b string) string {
+ //   - Scalar values and arrays are replaced, maps are merged
+ //   - A chart has access to all of the variables for it, as well as all of
+ //     the values destined for its dependencies.
++//   - Arrays annotated by the chart with "helm.sh/merge-strategy/<path>" are
++//     merged instead of replaced, according to the annotated strategy.
+ func CoalesceValues(chrt chart.Charter, vals map[string]any) (common.Values, error) {
++	return CoalesceValuesWithMergeStrategies(chrt, vals, nil, nil)
++}
++
++// CoalesceValuesWithMergeStrategies coalesces all of the values in a chart (and
++// its subcharts) applying the merge strategies declared by the chart
++// annotations, as well as the user supplied merge strategy overrides.
++//
++// The overrides use the "path=value" format and take precedence over the chart
++// annotations for the same path.
++func CoalesceValuesWithMergeStrategies(chrt chart.Charter, vals map[string]any, mergeStrategies, mergeKeys []string) (common.Values, error) {
++	opts, err := newMergeOptions(mergeStrategies, mergeKeys)
++	if err != nil {
++		return vals, err
++	}
+ 	valsCopy, err := copyValues(vals)
+ 	if err != nil {
+ 		return vals, err
+ 	}
+-	return coalesce(log.Printf, chrt, valsCopy, "", false)
++	return coalesce(log.Printf, chrt, valsCopy, "", false, opts)
+ }
+ 
+ // MergeValues is used to merge the values in a chart and its subcharts. This
+@@ -65,11 +82,56 @@ func CoalesceValues(chrt chart.Charter, vals map[string]any) (common.Values, err
+ // logic need to retain them for when Coalescing will happen again later in the
+ // business logic.
+ func MergeValues(chrt chart.Charter, vals map[string]any) (common.Values, error) {
++	return MergeValuesWithMergeStrategies(chrt, vals, nil, nil)
++}
++
++// MergeValuesWithMergeStrategies merges the values in a chart and its
++// subcharts, applying the merge strategies declared by the chart annotations as
++// well as the user supplied merge strategy overrides. Unlike coalescing, nil
++// values are preserved.
++func MergeValuesWithMergeStrategies(chrt chart.Charter, vals map[string]any, mergeStrategies, mergeKeys []string) (common.Values, error) {
++	opts, err := newMergeOptions(mergeStrategies, mergeKeys)
++	if err != nil {
++		return vals, err
++	}
+ 	valsCopy, err := copyValues(vals)
+ 	if err != nil {
+ 		return vals, err
+ 	}
+-	return coalesce(log.Printf, chrt, valsCopy, "", true)
++	return coalesce(log.Printf, chrt, valsCopy, "", true, opts)
++}
++
++// mergeOptions carries user supplied merge strategy overrides through the
++// coalescing logic.
++type mergeOptions struct {
++	overrides map[string]MergeStrategy
++}
++
++func newMergeOptions(mergeStrategies, mergeKeys []string) (*mergeOptions, error) {
++	overrides, err := ParseMergeStrategyOverrides(mergeStrategies, mergeKeys)
++	if err != nil {
++		return nil, err
++	}
++	return &mergeOptions{overrides: overrides}, nil
++}
++
++// strategiesFor resolves the merge strategies that apply to the given chart.
++// Strategies are chart scoped: only the annotations of the chart itself (plus
++// user overrides) are considered.
++func (o *mergeOptions) strategiesFor(ch chart.Accessor) map[string]MergeStrategy {
++	var annotations map[string]string
++	if ch != nil {
++		annotations = ch.Annotations()
++	}
++	return o.resolve(annotations)
++}
++
++// resolve combines chart annotations with the user supplied overrides.
++func (o *mergeOptions) resolve(annotations map[string]string) map[string]MergeStrategy {
++	if o == nil || len(o.overrides) == 0 {
++		return ExtractMergeStrategies(annotations)
++	}
++	return ResolveMergeStrategies(annotations, o.overrides)
+ }
+ 
+ func copyValues(vals map[string]any) (common.Values, error) {
+@@ -96,13 +158,13 @@ type printFn func(format string, v ...any)
+ // Note, the merge argument specifies whether this is being used by MergeValues
+ // or CoalesceValues. Coalescing removes null values and their keys in some
+ // situations while merging keeps the null values.
+-func coalesce(printf printFn, ch chart.Charter, dest map[string]any, prefix string, merge bool) (map[string]any, error) {
+-	coalesceValues(printf, ch, dest, prefix, merge)
+-	return coalesceDeps(printf, ch, dest, prefix, merge)
++func coalesce(printf printFn, ch chart.Charter, dest map[string]any, prefix string, merge bool, opts *mergeOptions) (map[string]any, error) {
++	coalesceValues(printf, ch, dest, prefix, merge, opts)
++	return coalesceDeps(printf, ch, dest, prefix, merge, opts)
+ }
+ 
+ // coalesceDeps coalesces the dependencies of the given chart.
+-func coalesceDeps(printf printFn, chrt chart.Charter, dest map[string]any, prefix string, merge bool) (map[string]any, error) {
++func coalesceDeps(printf printFn, chrt chart.Charter, dest map[string]any, prefix string, merge bool, opts *mergeOptions) (map[string]any, error) {
+ 	ch, err := chart.NewAccessor(chrt)
+ 	if err != nil {
+ 		return dest, err
+@@ -121,11 +183,12 @@ func coalesceDeps(printf printFn, chrt chart.Charter, dest map[string]any, prefi
+ 		if dv, ok := dest[sub.Name()]; ok {
+ 			dvmap := dv.(map[string]any)
+ 			subPrefix := concatPrefix(prefix, ch.Name())
+-			// Get globals out of dest and merge them into dvmap.
+-			coalesceGlobals(printf, dvmap, dest, subPrefix, merge)
++			// Get globals out of dest and merge them into dvmap, honoring the
++			// merge strategies the subchart declared for global values.
++			coalesceGlobals(printf, dvmap, dest, subPrefix, merge, opts.strategiesFor(sub))
+ 			// Now coalesce the rest of the values.
+ 			var err error
+-			dest[sub.Name()], err = coalesce(printf, subchart, dvmap, subPrefix, merge)
++			dest[sub.Name()], err = coalesce(printf, subchart, dvmap, subPrefix, merge, opts)
+ 			if err != nil {
+ 				return dest, err
+ 			}
+@@ -137,7 +200,7 @@ func coalesceDeps(printf printFn, chrt chart.Charter, dest map[string]any, prefi
+ // coalesceGlobals copies the globals out of src and merges them into dest.
+ //
+ // For convenience, returns dest.
+-func coalesceGlobals(printf printFn, dest, src map[string]any, prefix string, _ bool) {
++func coalesceGlobals(printf printFn, dest, src map[string]any, prefix string, merge bool, strategies map[string]MergeStrategy) {
+ 	var dg, sg map[string]any
+ 
+ 	if destglob, ok := dest[common.GlobalKey]; !ok {
+@@ -154,6 +217,11 @@ func coalesceGlobals(printf printFn, dest, src map[string]any, prefix string, _
+ 		return
+ 	}
+ 
++	// Apply the strategies the subchart declared for global values. The parent
++	// provided globals are treated as the user values, and the subchart's own
++	// globals as the chart defaults.
++	sg = applyGlobalMergeStrategies(printf, strategies, dg, sg, concatPrefix(prefix, common.GlobalKey), merge)
++
+ 	// EXPERIMENTAL: In the past, we have disallowed globals to test tables. This
+ 	// reverses that decision. It may somehow be possible to introduce a loop
+ 	// here, but I haven't found a way. So for the time being, let's allow
+@@ -189,6 +257,59 @@ func coalesceGlobals(printf printFn, dest, src map[string]any, prefix string, _
+ 	dest[common.GlobalKey] = dg
+ }
+ 
++// applyGlobalMergeStrategies applies the strategies a chart declared for global
++// values to the globals it receives from its parent. The "global." prefix of
++// the annotated paths is stripped before applying the strategy to the globals
++// map. The source (parent) globals map is never modified.
++func applyGlobalMergeStrategies(printf printFn, strategies map[string]MergeStrategy, defaults, globals map[string]any, prefix string, merge bool) map[string]any {
++	if len(strategies) == 0 || defaults == nil || globals == nil {
++		return globals
++	}
++
++	applicable := make(map[string]MergeStrategy)
++	for path, strategy := range strategies {
++		globalPath, ok := strings.CutPrefix(path, common.GlobalKey+".")
++		if !ok || !validStrategyPath(globalPath) {
++			continue
++		}
++		applicable[globalPath] = strategy
++	}
++	if len(applicable) == 0 {
++		return globals
++	}
++
++	// The strategy is applied to a copy so that the parent's globals are left
++	// untouched.
++	copied := copyTable(globals)
++
++	for _, path := range sortedStrategyPaths(applicable) {
++		strategy := applicable[path]
++
++		defaultValue, ok := valueAtPath(defaults, path)
++		if !ok {
++			continue
++		}
++		defaultArray, ok := toArray(defaultValue)
++		if !ok {
++			continue
++		}
++
++		userValue, ok := valueAtPath(copied, path)
++		if !ok {
++			continue
++		}
++		userArray, ok := toArray(userValue)
++		if !ok {
++			continue
++		}
++
++		merged := mergeArrays(printf, strategy, defaultArray, userArray, concatPrefix(prefix, path), merge)
++		setValueAtPath(copied, path, merged)
++	}
++
++	return copied
++}
++
+ func copyMap(src map[string]any) map[string]any {
+ 	m := make(map[string]any, len(src))
+ 	maps.Copy(m, src)
+@@ -198,7 +319,7 @@ func copyMap(src map[string]any) map[string]any {
+ // coalesceValues builds up a values map for a particular chart.
+ //
+ // Values in v will override the values in the chart.
+-func coalesceValues(printf printFn, c chart.Charter, v map[string]any, prefix string, merge bool) {
++func coalesceValues(printf printFn, c chart.Charter, v map[string]any, prefix string, merge bool, opts *mergeOptions) {
+ 	ch, err := chart.NewAccessor(c)
+ 	if err != nil {
+ 		return
+@@ -230,6 +351,10 @@ func coalesceValues(printf printFn, c chart.Charter, v map[string]any, prefix st
+ 		}
+ 	}
+ 
++	// Pre-merge the arrays annotated with a merge strategy before the
++	// individual keys are processed by the regular coalescing logic.
++	applyMergeStrategies(printf, opts.strategiesFor(ch), vc, v, subPrefix, merge)
++
+ 	for key, val := range vc {
+ 		if value, ok := v[key]; ok {
+ 			if value == nil && !merge {
+@@ -291,6 +416,28 @@ func MergeTables(dst, src map[string]any) map[string]any {
+ 	return coalesceTablesFullKey(log.Printf, dst, src, "", true)
+ }
+ 
++// CoalesceTablesWithChartStrategies merges a source map into a destination map
++// applying the merge strategies declared by the given chart annotations and the
++// user supplied merge strategy overrides.
++//
++// dst is considered authoritative, so for the append strategy the src (old or
++// chart default) elements come before the dst (new or user) elements.
++func CoalesceTablesWithChartStrategies(dst, src map[string]any, chrt chart.Charter, mergeStrategies, mergeKeys []string) map[string]any {
++	opts, err := newMergeOptions(mergeStrategies, mergeKeys)
++	if err != nil {
++		return CoalesceTables(dst, src)
++	}
++
++	var annotations map[string]string
++	if ch, err := chart.NewAccessor(chrt); err == nil {
++		annotations = ch.Annotations()
++	}
++
++	applyMergeStrategies(log.Printf, opts.resolve(annotations), src, dst, "", false)
++
++	return CoalesceTables(dst, src)
++}
++
+ // coalesceTablesFullKey merges a source map into a destination map.
+ //
+ // dest is considered authoritative.
+diff --git a/pkg/chart/common/util/coalesce_test.go b/pkg/chart/common/util/coalesce_test.go
+index 1d0baa84..26eaeca0 100644
+--- a/pkg/chart/common/util/coalesce_test.go
++++ b/pkg/chart/common/util/coalesce_test.go
+@@ -715,7 +715,7 @@ func TestCoalesceValuesWarnings(t *testing.T) {
+ 		warnings = append(warnings, fmt.Sprintf(format, v...))
+ 	}
+ 
+-	_, err := coalesce(printf, c, vals, "", false)
++	_, err := coalesce(printf, c, vals, "", false, nil)
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+diff --git a/pkg/chart/common/util/merge_strategy.go b/pkg/chart/common/util/merge_strategy.go
+new file mode 100644
+index 00000000..b96f533a
+--- /dev/null
++++ b/pkg/chart/common/util/merge_strategy.go
+@@ -0,0 +1,413 @@
++/*
++Copyright The Helm Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package util
++
++import (
++	"fmt"
++	"reflect"
++	"sort"
++	"strings"
++
++	"helm.sh/helm/v4/internal/copystructure"
++)
++
++const (
++	// MergeStrategyAnnotationPrefix is the Chart.yaml annotation prefix used to
++	// declare how the values array at a given path should be coalesced.
++	MergeStrategyAnnotationPrefix = "helm.sh/merge-strategy/"
++	// MergeKeyAnnotationPrefix is the Chart.yaml annotation prefix used to
++	// declare which object field identifies elements of a values array.
++	MergeKeyAnnotationPrefix = "helm.sh/merge-key/"
++
++	// MergeStrategyAppend concatenates the chart (or old) elements before the
++	// user (or new) elements.
++	MergeStrategyAppend = "append"
++	// MergeStrategyMerge merges array-of-objects element wise, matching
++	// elements by the field identified by the companion merge key annotation.
++	MergeStrategyMerge = "merge"
++)
++
++// MergeStrategy describes how a values array at a path should be merged.
++type MergeStrategy struct {
++	// Strategy is either "append" or "merge".
++	Strategy string
++	// Key is the (optionally dotted) field path used to match array elements
++	// when the strategy is "merge".
++	Key string
++}
++
++// ExtractMergeStrategies extracts the actionable merge strategies from a set of
++// Chart.yaml annotations.
++//
++// Annotations with an empty or invalid path are ignored, as are annotations
++// declaring an unsupported strategy. A "merge" strategy without a companion
++// merge key annotation is downgraded to "append", because element-wise merging
++// is not possible without a key.
++func ExtractMergeStrategies(annotations map[string]string) map[string]MergeStrategy {
++	strategies := make(map[string]MergeStrategy)
++
++	keys := make(map[string]string)
++	for annotation, value := range annotations {
++		path, ok := strings.CutPrefix(annotation, MergeKeyAnnotationPrefix)
++		if !ok {
++			continue
++		}
++		if !validStrategyPath(path) {
++			continue
++		}
++		key := strings.TrimSpace(value)
++		if key == "" {
++			continue
++		}
++		keys[path] = key
++	}
++
++	for annotation, value := range annotations {
++		path, ok := strings.CutPrefix(annotation, MergeStrategyAnnotationPrefix)
++		if !ok {
++			continue
++		}
++		if !validStrategyPath(path) {
++			continue
++		}
++		strategy := strings.ToLower(strings.TrimSpace(value))
++		switch strategy {
++		case MergeStrategyAppend, MergeStrategyMerge:
++		default:
++			// Unsupported strategies are not actionable.
++			continue
++		}
++		s := MergeStrategy{Strategy: strategy}
++		if strategy == MergeStrategyMerge {
++			s.Key = keys[path]
++			if s.Key == "" {
++				// Without a merge key there is nothing to match on, so fall
++				// back to appending.
++				s.Strategy = MergeStrategyAppend
++			}
++		}
++		strategies[path] = s
++	}
++
++	return strategies
++}
++
++// ParseMergeStrategyOverrides parses user supplied (CLI) merge strategy
++// overrides. Both slices use the "path=value" format: strategies contain
++// "path=append" or "path=merge" entries, merge keys contain "path=field"
++// entries.
++func ParseMergeStrategyOverrides(mergeStrategies, mergeKeys []string) (map[string]MergeStrategy, error) {
++	overrides := make(map[string]MergeStrategy)
++
++	for _, entry := range mergeStrategies {
++		path, value, ok := strings.Cut(entry, "=")
++		path = strings.TrimSpace(path)
++		value = strings.ToLower(strings.TrimSpace(value))
++		if !ok || path == "" {
++			return nil, fmt.Errorf("invalid merge strategy %q: expected format is path=strategy", entry)
++		}
++		if value != MergeStrategyAppend && value != MergeStrategyMerge {
++			return nil, fmt.Errorf("unsupported merge strategy %q for path %q: supported strategies are %q and %q", value, path, MergeStrategyAppend, MergeStrategyMerge)
++		}
++		s := overrides[path]
++		s.Strategy = value
++		overrides[path] = s
++	}
++
++	for _, entry := range mergeKeys {
++		path, value, ok := strings.Cut(entry, "=")
++		path = strings.TrimSpace(path)
++		value = strings.TrimSpace(value)
++		if !ok || path == "" || value == "" {
++			return nil, fmt.Errorf("invalid merge key %q: expected format is path=field", entry)
++		}
++		s := overrides[path]
++		s.Key = value
++		overrides[path] = s
++	}
++
++	return overrides, nil
++}
++
++// ResolveMergeStrategies combines the strategies declared by chart annotations
++// with user supplied overrides. Overrides take precedence for a given path.
++func ResolveMergeStrategies(annotations map[string]string, overrides map[string]MergeStrategy) map[string]MergeStrategy {
++	strategies := ExtractMergeStrategies(annotations)
++	if len(overrides) == 0 {
++		return strategies
++	}
++
++	for path, override := range overrides {
++		if !validStrategyPath(path) {
++			continue
++		}
++		current := strategies[path]
++		if override.Strategy != "" {
++			current.Strategy = override.Strategy
++		}
++		if override.Key != "" {
++			current.Key = override.Key
++		}
++		switch current.Strategy {
++		case MergeStrategyMerge:
++			if current.Key == "" {
++				current.Strategy = MergeStrategyAppend
++			}
++		case MergeStrategyAppend:
++		default:
++			// No actionable strategy for this path.
++			continue
++		}
++		strategies[path] = current
++	}
++
++	return strategies
++}
++
++// validStrategyPath reports whether path is a usable dot separated values path.
++func validStrategyPath(path string) bool {
++	if path == "" || strings.TrimSpace(path) != path {
++		return false
++	}
++	for segment := range strings.SplitSeq(path, ".") {
++		if segment == "" {
++			return false
++		}
++	}
++	return true
++}
++
++// sortedStrategyPaths returns the strategy paths ordered so that deeper paths
++// are processed before their parents, which keeps the result deterministic.
++func sortedStrategyPaths(strategies map[string]MergeStrategy) []string {
++	paths := make([]string, 0, len(strategies))
++	for path := range strategies {
++		paths = append(paths, path)
++	}
++	sort.Slice(paths, func(i, j int) bool {
++		di := strings.Count(paths[i], ".")
++		dj := strings.Count(paths[j], ".")
++		if di != dj {
++			return di > dj
++		}
++		return paths[i] < paths[j]
++	})
++	return paths
++}
++
++// valueAtPath looks up a dot separated path inside a values map.
++func valueAtPath(values map[string]any, path string) (any, bool) {
++	segments := strings.Split(path, ".")
++	var current any = values
++	for _, segment := range segments {
++		table, ok := current.(map[string]any)
++		if !ok {
++			return nil, false
++		}
++		current, ok = table[segment]
++		if !ok {
++			return nil, false
++		}
++	}
++	return current, true
++}
++
++// setValueAtPath sets value at a dot separated path inside a values map. It
++// reports whether the path existed, i.e. whether the value was stored.
++func setValueAtPath(values map[string]any, path string, value any) bool {
++	segments := strings.Split(path, ".")
++	current := values
++	for _, segment := range segments[:len(segments)-1] {
++		next, ok := current[segment]
++		if !ok {
++			return false
++		}
++		table, ok := next.(map[string]any)
++		if !ok {
++			return false
++		}
++		current = table
++	}
++	current[segments[len(segments)-1]] = value
++	return true
++}
++
++// toArray converts v to a []any when v is a slice of any element type.
++func toArray(v any) ([]any, bool) {
++	if v == nil {
++		return nil, false
++	}
++	if arr, ok := v.([]any); ok {
++		return arr, true
++	}
++	rv := reflect.ValueOf(v)
++	if rv.Kind() != reflect.Slice && rv.Kind() != reflect.Array {
++		return nil, false
++	}
++	arr := make([]any, rv.Len())
++	for i := 0; i < rv.Len(); i++ {
++		arr[i] = rv.Index(i).Interface()
++	}
++	return arr, true
++}
++
++// copyArray deep copies an array of values.
++func copyArray(src []any) []any {
++	out, err := copystructure.Copy(src)
++	if err != nil {
++		// Without a successful copy we fall back to copying the slice only, so
++		// that the original slice header is never shared.
++		return append([]any(nil), src...)
++	}
++	copied, ok := out.([]any)
++	if !ok {
++		return append([]any(nil), src...)
++	}
++	return copied
++}
++
++// copyTable deep copies a values table.
++func copyTable(src map[string]any) map[string]any {
++	out, err := copystructure.Copy(src)
++	if err != nil {
++		return copyMap(src)
++	}
++	copied, ok := out.(map[string]any)
++	if !ok {
++		return copyMap(src)
++	}
++	return copied
++}
++
++// applyMergeStrategies pre-merges the arrays found at the annotated paths of
++// the defaults (chart) values and the user values, storing the result in the
++// user values so that the regular coalescing logic picks it up.
++func applyMergeStrategies(printf printFn, strategies map[string]MergeStrategy, defaults, dest map[string]any, prefix string, merge bool) {
++	if len(strategies) == 0 || defaults == nil || dest == nil {
++		return
++	}
++
++	for _, path := range sortedStrategyPaths(strategies) {
++		strategy := strategies[path]
++
++		defaultValue, ok := valueAtPath(defaults, path)
++		if !ok {
++			continue
++		}
++		defaultArray, ok := toArray(defaultValue)
++		if !ok {
++			continue
++		}
++
++		userValue, ok := valueAtPath(dest, path)
++		if !ok {
++			continue
++		}
++		userArray, ok := toArray(userValue)
++		if !ok {
++			continue
++		}
++
++		merged := mergeArrays(printf, strategy, defaultArray, userArray, concatPrefix(prefix, path), merge)
++		setValueAtPath(dest, path, merged)
++	}
++}
++
++// mergeArrays merges the default (chart) array with the user array according to
++// the given strategy. For the append strategy the default elements come first.
++func mergeArrays(printf printFn, strategy MergeStrategy, defaults, user []any, prefix string, merge bool) []any {
++	// The chart defaults are deep copied before being touched so that the chart
++	// values are never mutated by the merge.
++	defaults = copyArray(defaults)
++
++	if strategy.Strategy != MergeStrategyMerge || strategy.Key == "" {
++		merged := make([]any, 0, len(defaults)+len(user))
++		merged = append(merged, defaults...)
++		merged = append(merged, user...)
++		return merged
++	}
++
++	return mergeArraysByKey(printf, strategy.Key, defaults, user, prefix, merge)
++}
++
++// mergeArraysByKey matches array-of-objects elements by the given key path and
++// recursively merges matched pairs. Unmatched defaults are preserved in order
++// and unmatched user elements are appended. Elements that are not tables, or
++// that lack the merge key, are preserved as is.
++func mergeArraysByKey(printf printFn, keyPath string, defaults, user []any, prefix string, merge bool) []any {
++	merged := make([]any, 0, len(defaults)+len(user))
++	matched := make([]bool, len(user))
++
++	for _, def := range defaults {
++		defTable, ok := def.(map[string]any)
++		if !ok {
++			merged = append(merged, def)
++			continue
++		}
++		defKey, ok := valueAtPath(defTable, keyPath)
++		if !ok || defKey == nil {
++			merged = append(merged, def)
++			continue
++		}
++
++		index := -1
++		for i, element := range user {
++			if matched[i] {
++				continue
++			}
++			userTable, ok := element.(map[string]any)
++			if !ok {
++				continue
++			}
++			userKey, ok := valueAtPath(userTable, keyPath)
++			if !ok || userKey == nil {
++				continue
++			}
++			if reflect.DeepEqual(defKey, userKey) {
++				index = i
++				break
++			}
++		}
++
++		if index < 0 {
++			// No user counterpart: keep the default element.
++			merged = append(merged, def)
++			continue
++		}
++
++		matched[index] = true
++		userTable, _ := user[index].(map[string]any)
++		merged = append(merged, mergeArrayElements(printf, userTable, defTable, prefix, merge))
++	}
++
++	for i, element := range user {
++		if matched[i] {
++			continue
++		}
++		merged = append(merged, element)
++	}
++
++	return merged
++}
++
++// mergeArrayElements recursively merges a user element on top of its default
++// counterpart. User fields win.
++func mergeArrayElements(printf printFn, user, defaults map[string]any, prefix string, merge bool) map[string]any {
++	dest := copyTable(user)
++	src := copyTable(defaults)
++	return coalesceTablesFullKey(printf, dest, src, prefix, merge)
++}
+diff --git a/pkg/chart/common/util/merge_strategy_lint.go b/pkg/chart/common/util/merge_strategy_lint.go
+new file mode 100644
+index 00000000..da32b9fd
+--- /dev/null
++++ b/pkg/chart/common/util/merge_strategy_lint.go
+@@ -0,0 +1,108 @@
++/*
++Copyright The Helm Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package util
++
++import (
++	"fmt"
++	"sort"
++	"strings"
++)
++
++// MergeStrategyAnnotationWarnings validates merge strategy annotations and
++// returns a warning for every annotation that cannot be acted upon.
++func MergeStrategyAnnotationWarnings(annotations map[string]string) []error {
++	var warnings []error
++	if len(annotations) == 0 {
++		return nil
++	}
++
++	declared := make(map[string]bool)
++	for _, annotation := range sortedAnnotationKeys(annotations) {
++		path, ok := strings.CutPrefix(annotation, MergeStrategyAnnotationPrefix)
++		if !ok {
++			continue
++		}
++		if !validStrategyPath(path) {
++			warnings = append(warnings, fmt.Errorf("merge strategy annotation %q has an invalid path: paths must be dot separated and non-empty", annotation))
++			continue
++		}
++		declared[path] = true
++
++		strategy := strings.ToLower(strings.TrimSpace(annotations[annotation]))
++		switch strategy {
++		case MergeStrategyAppend:
++		case MergeStrategyMerge:
++			if strings.TrimSpace(annotations[MergeKeyAnnotationPrefix+path]) == "" {
++				warnings = append(warnings, fmt.Errorf("merge strategy %q for path %q requires a merge key: annotate the chart with %q", MergeStrategyMerge, path, MergeKeyAnnotationPrefix+path))
++			}
++		default:
++			warnings = append(warnings, fmt.Errorf("unsupported merge strategy %q for path %q: supported strategies are %q and %q", strategy, path, MergeStrategyAppend, MergeStrategyMerge))
++		}
++	}
++
++	for _, annotation := range sortedAnnotationKeys(annotations) {
++		path, ok := strings.CutPrefix(annotation, MergeKeyAnnotationPrefix)
++		if !ok {
++			continue
++		}
++		if !validStrategyPath(path) {
++			warnings = append(warnings, fmt.Errorf("merge key annotation %q has an invalid path: paths must be dot separated and non-empty", annotation))
++			continue
++		}
++		if !declared[path] {
++			warnings = append(warnings, fmt.Errorf("merge key annotation %q for path %q has no matching %q annotation", annotation, path, MergeStrategyAnnotationPrefix+path))
++		}
++	}
++
++	return warnings
++}
++
++// MergeStrategyPathWarnings validates the annotated strategy paths against the
++// chart default values and returns a warning for every path that is missing or
++// that does not resolve to an array.
++func MergeStrategyPathWarnings(annotations map[string]string, values map[string]any) []error {
++	var warnings []error
++	if len(annotations) == 0 {
++		return nil
++	}
++
++	for _, annotation := range sortedAnnotationKeys(annotations) {
++		path, ok := strings.CutPrefix(annotation, MergeStrategyAnnotationPrefix)
++		if !ok || !validStrategyPath(path) {
++			continue
++		}
++		value, ok := valueAtPath(values, path)
++		if !ok {
++			warnings = append(warnings, fmt.Errorf("merge strategy path %q not found in chart values", path))
++			continue
++		}
++		if _, ok := toArray(value); !ok {
++			warnings = append(warnings, fmt.Errorf("merge strategy path %q resolves to a non-array value in chart values", path))
++		}
++	}
++
++	return warnings
++}
++
++func sortedAnnotationKeys(annotations map[string]string) []string {
++	keys := make([]string, 0, len(annotations))
++	for annotation := range annotations {
++		keys = append(keys, annotation)
++	}
++	sort.Strings(keys)
++	return keys
++}
+diff --git a/pkg/chart/common/util/merge_strategy_test.go b/pkg/chart/common/util/merge_strategy_test.go
+new file mode 100644
+index 00000000..15e656fe
+--- /dev/null
++++ b/pkg/chart/common/util/merge_strategy_test.go
+@@ -0,0 +1,502 @@
++/*
++Copyright The Helm Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package util
++
++import (
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	chart "helm.sh/helm/v4/pkg/chart/v2"
++)
++
++func TestExtractMergeStrategies(t *testing.T) {
++	tests := []struct {
++		name        string
++		annotations map[string]string
++		expected    map[string]MergeStrategy
++	}{
++		{
++			name:        "no annotations",
++			annotations: nil,
++			expected:    map[string]MergeStrategy{},
++		},
++		{
++			name: "append and merge",
++			annotations: map[string]string{
++				"helm.sh/merge-strategy/args": "append",
++				"helm.sh/merge-strategy/env":  "merge",
++				"helm.sh/merge-key/env":       "name",
++				"unrelated":                   "value",
++			},
++			expected: map[string]MergeStrategy{
++				"args": {Strategy: MergeStrategyAppend},
++				"env":  {Strategy: MergeStrategyMerge, Key: "name"},
++			},
++		},
++		{
++			name: "merge without a merge key falls back to append",
++			annotations: map[string]string{
++				"helm.sh/merge-strategy/env": "MERGE",
++			},
++			expected: map[string]MergeStrategy{
++				"env": {Strategy: MergeStrategyAppend},
++			},
++		},
++		{
++			name: "invalid paths and unsupported strategies are excluded",
++			annotations: map[string]string{
++				"helm.sh/merge-strategy/":      "append",
++				"helm.sh/merge-strategy/a..b":  "append",
++				"helm.sh/merge-strategy/a.":    "append",
++				"helm.sh/merge-strategy/other": "replace",
++				"helm.sh/merge-key/other":      "name",
++			},
++			expected: map[string]MergeStrategy{},
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			assert.Equal(t, tt.expected, ExtractMergeStrategies(tt.annotations))
++		})
++	}
++}
++
++func TestParseMergeStrategyOverrides(t *testing.T) {
++	overrides, err := ParseMergeStrategyOverrides([]string{"args=append", "env=merge"}, []string{"env=name"})
++	require.NoError(t, err)
++	assert.Equal(t, map[string]MergeStrategy{
++		"args": {Strategy: MergeStrategyAppend},
++		"env":  {Strategy: MergeStrategyMerge, Key: "name"},
++	}, overrides)
++
++	_, err = ParseMergeStrategyOverrides([]string{"args"}, nil)
++	assert.Error(t, err)
++
++	_, err = ParseMergeStrategyOverrides([]string{"args=replace"}, nil)
++	assert.Error(t, err)
++}
++
++func TestCoalesceValuesMergeStrategies(t *testing.T) {
++	tests := []struct {
++		name        string
++		annotations map[string]string
++		chartValues map[string]any
++		userValues  map[string]any
++		expected    map[string]any
++	}{
++		{
++			name: "arrays are replaced without annotations",
++			chartValues: map[string]any{
++				"args": []any{"default"},
++			},
++			userValues: map[string]any{
++				"args": []any{"user"},
++			},
++			expected: map[string]any{
++				"args": []any{"user"},
++			},
++		},
++		{
++			name: "append puts chart defaults first",
++			annotations: map[string]string{
++				"helm.sh/merge-strategy/args": MergeStrategyAppend,
++			},
++			chartValues: map[string]any{
++				"args": []any{"default"},
++			},
++			userValues: map[string]any{
++				"args": []any{"user"},
++			},
++			expected: map[string]any{
++				"args": []any{"default", "user"},
++			},
++		},
++		{
++			name: "append works on nested paths",
++			annotations: map[string]string{
++				"helm.sh/merge-strategy/controller.args": MergeStrategyAppend,
++			},
++			chartValues: map[string]any{
++				"controller": map[string]any{
++					"args":  []any{"default"},
++					"image": "nginx",
++				},
++			},
++			userValues: map[string]any{
++				"controller": map[string]any{
++					"args": []any{"user"},
++				},
++			},
++			expected: map[string]any{
++				"controller": map[string]any{
++					"args":  []any{"default", "user"},
++					"image": "nginx",
++				},
++			},
++		},
++		{
++			name: "merge matches elements by key and user fields win",
++			annotations: map[string]string{
++				"helm.sh/merge-strategy/env": MergeStrategyMerge,
++				"helm.sh/merge-key/env":      "name",
++			},
++			chartValues: map[string]any{
++				"env": []any{
++					map[string]any{"name": "A", "value": "defaultA", "keep": "yes"},
++					map[string]any{"name": "B", "value": "defaultB"},
++				},
++			},
++			userValues: map[string]any{
++				"env": []any{
++					map[string]any{"name": "B", "value": "userB"},
++					map[string]any{"name": "C", "value": "userC"},
++				},
++			},
++			expected: map[string]any{
++				"env": []any{
++					map[string]any{"name": "A", "value": "defaultA", "keep": "yes"},
++					map[string]any{"name": "B", "value": "userB"},
++					map[string]any{"name": "C", "value": "userC"},
++				},
++			},
++		},
++		{
++			name: "merge supports a dotted merge key",
++			annotations: map[string]string{
++				"helm.sh/merge-strategy/ports": MergeStrategyMerge,
++				"helm.sh/merge-key/ports":      "meta.name",
++			},
++			chartValues: map[string]any{
++				"ports": []any{
++					map[string]any{"meta": map[string]any{"name": "http"}, "port": 80},
++				},
++			},
++			userValues: map[string]any{
++				"ports": []any{
++					map[string]any{"meta": map[string]any{"name": "http"}, "port": 8080},
++				},
++			},
++			expected: map[string]any{
++				"ports": []any{
++					map[string]any{"meta": map[string]any{"name": "http"}, "port": 8080},
++				},
++			},
++		},
++		{
++			name: "merge preserves non-map elements and elements without the key",
++			annotations: map[string]string{
++				"helm.sh/merge-strategy/env": MergeStrategyMerge,
++				"helm.sh/merge-key/env":      "name",
++			},
++			chartValues: map[string]any{
++				"env": []any{
++					"scalar",
++					map[string]any{"value": "no-key"},
++					map[string]any{"name": "A", "value": "defaultA"},
++				},
++			},
++			userValues: map[string]any{
++				"env": []any{
++					"user-scalar",
++					map[string]any{"name": "A", "value": "userA"},
++				},
++			},
++			expected: map[string]any{
++				"env": []any{
++					"scalar",
++					map[string]any{"value": "no-key"},
++					map[string]any{"name": "A", "value": "userA"},
++					"user-scalar",
++				},
++			},
++		},
++		{
++			name: "null user values delete keys during element merging",
++			annotations: map[string]string{
++				"helm.sh/merge-strategy/env": MergeStrategyMerge,
++				"helm.sh/merge-key/env":      "name",
++			},
++			chartValues: map[string]any{
++				"env": []any{
++					map[string]any{"name": "A", "value": "defaultA", "drop": "me"},
++				},
++			},
++			userValues: map[string]any{
++				"env": []any{
++					map[string]any{"name": "A", "drop": nil},
++				},
++			},
++			expected: map[string]any{
++				"env": []any{
++					map[string]any{"name": "A", "value": "defaultA"},
++				},
++			},
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			c := &chart.Chart{
++				Metadata: &chart.Metadata{Name: "app", Annotations: tt.annotations},
++				Values:   tt.chartValues,
++			}
++			chartValuesBefore := map[string]any{"values": c.Values}
++			vals, err := CoalesceValues(c, tt.userValues)
++			require.NoError(t, err)
++			assert.Equal(t, tt.expected, map[string]any(vals))
++			// The chart defaults must not be mutated.
++			assert.Equal(t, chartValuesBefore["values"], c.Values)
++		})
++	}
++}
++
++func TestCoalesceValuesMergeStrategyMergingPreservesNil(t *testing.T) {
++	c := &chart.Chart{
++		Metadata: &chart.Metadata{
++			Name: "app",
++			Annotations: map[string]string{
++				"helm.sh/merge-strategy/env": MergeStrategyMerge,
++				"helm.sh/merge-key/env":      "name",
++			},
++		},
++		Values: map[string]any{
++			"env": []any{
++				map[string]any{"name": "A", "value": "defaultA", "drop": "me"},
++			},
++		},
++	}
++
++	vals, err := MergeValues(c, map[string]any{
++		"env": []any{
++			map[string]any{"name": "A", "drop": nil},
++		},
++	})
++	require.NoError(t, err)
++
++	env, ok := vals["env"].([]any)
++	require.True(t, ok)
++	require.Len(t, env, 1)
++	elem, ok := env[0].(map[string]any)
++	require.True(t, ok)
++	assert.Contains(t, elem, "drop")
++	assert.Nil(t, elem["drop"])
++	assert.Equal(t, "defaultA", elem["value"])
++}
++
++func TestCoalesceValuesMergeStrategiesAreChartScoped(t *testing.T) {
++	sub := &chart.Chart{
++		Metadata: &chart.Metadata{Name: "sub"},
++		Values: map[string]any{
++			"args": []any{"sub-default"},
++		},
++	}
++	parent := &chart.Chart{
++		Metadata: &chart.Metadata{
++			Name: "parent",
++			Annotations: map[string]string{
++				"helm.sh/merge-strategy/args": MergeStrategyAppend,
++			},
++		},
++		Values: map[string]any{},
++	}
++	parent.AddDependency(sub)
++
++	vals, err := CoalesceValues(parent, map[string]any{
++		"args": []any{"user"},
++		"sub": map[string]any{
++			"args": []any{"sub-user"},
++		},
++	})
++	require.NoError(t, err)
++
++	assert.Equal(t, []any{"user"}, vals["args"])
++	subVals := vals["sub"].(map[string]any)
++	assert.Equal(t, []any{"sub-user"}, subVals["args"])
++}
++
++func TestCoalesceValuesMergeStrategyOverrides(t *testing.T) {
++	c := &chart.Chart{
++		Metadata: &chart.Metadata{
++			Name: "app",
++			Annotations: map[string]string{
++				"helm.sh/merge-strategy/env": MergeStrategyMerge,
++				"helm.sh/merge-key/env":      "name",
++			},
++		},
++		Values: map[string]any{
++			"env": []any{
++				map[string]any{"name": "A", "value": "defaultA"},
++			},
++		},
++	}
++
++	// The CLI override downgrades the annotated merge strategy to append.
++	vals, err := CoalesceValuesWithMergeStrategies(c, map[string]any{
++		"env": []any{
++			map[string]any{"name": "A", "value": "userA"},
++		},
++	}, []string{"env=append"}, nil)
++	require.NoError(t, err)
++	assert.Equal(t, []any{
++		map[string]any{"name": "A", "value": "defaultA"},
++		map[string]any{"name": "A", "value": "userA"},
++	}, vals["env"])
++}
++
++func TestCoalesceValuesGlobalMergeStrategy(t *testing.T) {
++	sub := &chart.Chart{
++		Metadata: &chart.Metadata{
++			Name: "sub",
++			Annotations: map[string]string{
++				"helm.sh/merge-strategy/global.hosts": MergeStrategyAppend,
++			},
++		},
++		Values: map[string]any{
++			"global": map[string]any{
++				"hosts": []any{"sub-host"},
++			},
++		},
++	}
++	parent := &chart.Chart{
++		Metadata: &chart.Metadata{Name: "parent"},
++		Values: map[string]any{
++			"global": map[string]any{
++				"hosts": []any{"parent-host"},
++			},
++		},
++	}
++	parent.AddDependency(sub)
++
++	vals, err := CoalesceValues(parent, map[string]any{})
++	require.NoError(t, err)
++
++	subVals := vals["sub"].(map[string]any)
++	global, ok := subVals["global"].(map[string]any)
++	require.True(t, ok)
++	assert.Equal(t, []any{"sub-host", "parent-host"}, global["hosts"])
++
++	// The parent scope must not see the subchart defaults.
++	parentGlobal := vals["global"].(map[string]any)
++	assert.Equal(t, []any{"parent-host"}, parentGlobal["hosts"])
++}
++
++func TestCoalesceValuesGlobalMergeStrategyNested(t *testing.T) {
++	sub := &chart.Chart{
++		Metadata: &chart.Metadata{
++			Name: "sub",
++			Annotations: map[string]string{
++				"helm.sh/merge-strategy/global.feature.hosts": MergeStrategyAppend,
++			},
++		},
++		Values: map[string]any{
++			"global": map[string]any{
++				"feature": map[string]any{
++					"hosts": []any{"sub-default"},
++				},
++			},
++		},
++	}
++	parent := &chart.Chart{
++		Metadata: &chart.Metadata{Name: "parent"},
++		Values: map[string]any{
++			"global": map[string]any{
++				"feature": map[string]any{
++					"hosts": []any{"parent-host"},
++				},
++			},
++		},
++	}
++	parent.AddDependency(sub)
++
++	vals, err := CoalesceValues(parent, map[string]any{
++		"sub": map[string]any{
++			"global": map[string]any{
++				"feature": map[string]any{
++					"hosts": []any{"sub-user"},
++				},
++			},
++		},
++	})
++	require.NoError(t, err)
++
++	subVals := vals["sub"].(map[string]any)
++	global := subVals["global"].(map[string]any)
++	feature := global["feature"].(map[string]any)
++	assert.Equal(t, []any{"sub-default", "sub-user", "parent-host"}, feature["hosts"])
++
++	parentGlobal := vals["global"].(map[string]any)
++	parentFeature := parentGlobal["feature"].(map[string]any)
++	assert.Equal(t, []any{"parent-host"}, parentFeature["hosts"])
++}
++
++func TestCoalesceValuesGlobalMergeStrategyWithUserValues(t *testing.T) {
++	sub := &chart.Chart{
++		Metadata: &chart.Metadata{
++			Name: "sub",
++			Annotations: map[string]string{
++				"helm.sh/merge-strategy/global.hosts": MergeStrategyAppend,
++			},
++		},
++		Values: map[string]any{
++			"global": map[string]any{
++				"hosts": []any{"sub-default"},
++			},
++		},
++	}
++	parent := &chart.Chart{
++		Metadata: &chart.Metadata{Name: "parent"},
++		Values: map[string]any{
++			"global": map[string]any{
++				"hosts": []any{"parent-host"},
++			},
++		},
++	}
++	parent.AddDependency(sub)
++
++	vals, err := CoalesceValues(parent, map[string]any{
++		"sub": map[string]any{
++			"global": map[string]any{
++				"hosts": []any{"sub-user"},
++			},
++		},
++	})
++	require.NoError(t, err)
++
++	subVals := vals["sub"].(map[string]any)
++	global := subVals["global"].(map[string]any)
++	assert.Equal(t, []any{"sub-default", "sub-user", "parent-host"}, global["hosts"])
++}
++
++func TestCoalesceTablesWithChartStrategies(t *testing.T) {
++	c := &chart.Chart{
++		Metadata: &chart.Metadata{
++			Name: "app",
++			Annotations: map[string]string{
++				"helm.sh/merge-strategy/args": MergeStrategyAppend,
++			},
++		},
++	}
++
++	src := map[string]any{"args": []any{"old"}}
++	dst := map[string]any{"args": []any{"new"}}
++
++	merged := CoalesceTablesWithChartStrategies(dst, src, c, nil, nil)
++	assert.Equal(t, []any{"old", "new"}, merged["args"])
++}
+diff --git a/pkg/chart/common/util/merge_strategy_v3_test.go b/pkg/chart/common/util/merge_strategy_v3_test.go
+new file mode 100644
+index 00000000..645dda66
+--- /dev/null
++++ b/pkg/chart/common/util/merge_strategy_v3_test.go
+@@ -0,0 +1,58 @@
++/*
++Copyright The Helm Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package util
++
++import (
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	chartv3 "helm.sh/helm/v4/internal/chart/v3"
++)
++
++func TestCoalesceValuesMergeStrategiesInternalChart(t *testing.T) {
++	c := &chartv3.Chart{
++		Metadata: &chartv3.Metadata{
++			Name:       "app",
++			APIVersion: chartv3.APIVersionV3,
++			Version:    "0.1.0",
++			Annotations: map[string]string{
++				"helm.sh/merge-strategy/env": MergeStrategyMerge,
++				"helm.sh/merge-key/env":      "name",
++			},
++		},
++		Values: map[string]any{
++			"env": []any{
++				map[string]any{"name": "A", "value": "defaultA"},
++			},
++		},
++	}
++
++	vals, err := CoalesceValues(c, map[string]any{
++		"env": []any{
++			map[string]any{"name": "A", "value": "userA"},
++			map[string]any{"name": "B", "value": "userB"},
++		},
++	})
++	require.NoError(t, err)
++
++	assert.Equal(t, []any{
++		map[string]any{"name": "A", "value": "userA"},
++		map[string]any{"name": "B", "value": "userB"},
++	}, vals["env"])
++}
+diff --git a/pkg/chart/common/util/values.go b/pkg/chart/common/util/values.go
+index 95ac7ba4..ef4f0345 100644
+--- a/pkg/chart/common/util/values.go
++++ b/pkg/chart/common/util/values.go
+@@ -34,6 +34,13 @@ func ToRenderValues(chrt chart.Charter, chrtVals map[string]any, options common.
+ //
+ // This takes both ReleaseOptions and Capabilities to merge into the render values.
+ func ToRenderValuesWithSchemaValidation(chrt chart.Charter, chrtVals map[string]any, options common.ReleaseOptions, caps *common.Capabilities, skipSchemaValidation bool) (common.Values, error) {
++	return ToRenderValuesWithMergeStrategies(chrt, chrtVals, options, caps, skipSchemaValidation, nil, nil)
++}
++
++// ToRenderValuesWithMergeStrategies composes the struct from the data coming
++// from the Releases, Charts and Values files, applying the chart merge
++// strategies and the user supplied merge strategy overrides.
++func ToRenderValuesWithMergeStrategies(chrt chart.Charter, chrtVals map[string]any, options common.ReleaseOptions, caps *common.Capabilities, skipSchemaValidation bool, mergeStrategies, mergeKeys []string) (common.Values, error) {
+ 	if caps == nil {
+ 		caps = common.DefaultCapabilities
+ 	}
+@@ -54,7 +61,7 @@ func ToRenderValuesWithSchemaValidation(chrt chart.Charter, chrtVals map[string]
+ 		},
+ 	}
+ 
+-	vals, err := CoalesceValues(chrt, chrtVals)
++	vals, err := CoalesceValuesWithMergeStrategies(chrt, chrtVals, mergeStrategies, mergeKeys)
+ 	if err != nil {
+ 		return common.Values(top), err
+ 	}
+diff --git a/pkg/chart/interfaces.go b/pkg/chart/interfaces.go
+index 6d94ad3e..bfb96c7d 100644
+--- a/pkg/chart/interfaces.go
++++ b/pkg/chart/interfaces.go
+@@ -27,6 +27,8 @@ type Accessor interface {
+ 	Name() string
+ 	IsRoot() bool
+ 	MetadataAsMap() map[string]any
++	// Annotations returns the annotations declared in the chart metadata.
++	Annotations() map[string]string
+ 	Files() []*common.File
+ 	Templates() []*common.File
+ 	ChartFullPath() string
+diff --git a/pkg/chart/v2/lint/rules/chartfile.go b/pkg/chart/v2/lint/rules/chartfile.go
+index f8f60928..9107b3f1 100644
+--- a/pkg/chart/v2/lint/rules/chartfile.go
++++ b/pkg/chart/v2/lint/rules/chartfile.go
+@@ -26,6 +26,7 @@ import (
+ 	"github.com/asaskevich/govalidator"
+ 	"sigs.k8s.io/yaml"
+ 
++	commonutil "helm.sh/helm/v4/pkg/chart/common/util"
+ 	chart "helm.sh/helm/v4/pkg/chart/v2"
+ 	"helm.sh/helm/v4/pkg/chart/v2/lint/support"
+ 	chartutil "helm.sh/helm/v4/pkg/chart/v2/util"
+@@ -67,6 +68,18 @@ func Chartfile(linter *support.Linter) {
+ 	linter.RunLinterRule(support.ErrorSev, chartFileName, validateChartIconURL(chartFile))
+ 	linter.RunLinterRule(support.ErrorSev, chartFileName, validateChartType(chartFile))
+ 	linter.RunLinterRule(support.ErrorSev, chartFileName, validateChartDependencies(chartFile))
++
++	// Merge strategy annotations.
++	for _, err := range commonutil.MergeStrategyAnnotationWarnings(chartFile.Annotations) {
++		linter.RunLinterRule(support.WarningSev, chartFileName, err)
++	}
++	// Merge strategy paths can only be validated against the chart defaults
++	// when the chart values can be read.
++	if values, err := loadChartValuesForMergeStrategies(linter.ChartDir); err == nil {
++		for _, err := range commonutil.MergeStrategyPathWarnings(chartFile.Annotations, values) {
++			linter.RunLinterRule(support.WarningSev, chartFileName, err)
++		}
++	}
+ 	linter.RunLinterRule(support.WarningSev, chartFileName, validateChartVersionStrictSemVerV2(chartFile))
+ }
+ 
+@@ -222,6 +235,20 @@ func validateChartType(cf *chart.Metadata) error {
+ 	return nil
+ }
+ 
++// loadChartValuesForMergeStrategies loads the chart default values so that the
++// merge strategy annotations can be validated against them.
++func loadChartValuesForMergeStrategies(chartDir string) (map[string]any, error) {
++	b, err := os.ReadFile(filepath.Join(chartDir, "values.yaml"))
++	if err != nil {
++		return nil, err
++	}
++	values := make(map[string]any)
++	if err := yaml.Unmarshal(b, &values); err != nil {
++		return nil, err
++	}
++	return values, nil
++}
++
+ // loadChartFileForTypeCheck loads the Chart.yaml
+ // in a generic form of a map[string]interface{}, so that the type
+ // of the values can be checked
+diff --git a/pkg/chart/v2/lint/rules/chartfile_merge_strategy_test.go b/pkg/chart/v2/lint/rules/chartfile_merge_strategy_test.go
+new file mode 100644
+index 00000000..ce39c4f9
+--- /dev/null
++++ b/pkg/chart/v2/lint/rules/chartfile_merge_strategy_test.go
+@@ -0,0 +1,88 @@
++/*
++Copyright The Helm Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package rules
++
++import (
++	"strings"
++	"testing"
++
++	"helm.sh/helm/v4/pkg/chart/v2/lint/support"
++)
++
++const (
++	mergeStrategyChartDir         = "testdata/mergestrategychart"
++	mergeStrategyNoValuesChartDir = "testdata/mergestrategynovalues"
++)
++
++func lintMessages(t *testing.T, chartDir string) []string {
++	t.Helper()
++	linter := support.Linter{ChartDir: chartDir}
++	Chartfile(&linter)
++	messages := make([]string, 0, len(linter.Messages))
++	for _, msg := range linter.Messages {
++		messages = append(messages, msg.Err.Error())
++	}
++	return messages
++}
++
++func requireMessageContaining(t *testing.T, messages []string, substrings ...string) {
++	t.Helper()
++	for _, msg := range messages {
++		matched := true
++		for _, substring := range substrings {
++			if !strings.Contains(msg, substring) {
++				matched = false
++				break
++			}
++		}
++		if matched {
++			return
++		}
++	}
++	t.Errorf("expected a warning containing %q, got %v", substrings, messages)
++}
++
++func TestChartfileMergeStrategyAnnotations(t *testing.T) {
++	messages := lintMessages(t, mergeStrategyChartDir)
++
++	// unsupported strategy
++	requireMessageContaining(t, messages, "unsupported", "env")
++
++	// merge without a merge key
++	requireMessageContaining(t, messages, "containers")
++
++	// merge key without a strategy
++	requireMessageContaining(t, messages, "orphan")
++
++	// path validation against the chart defaults
++	requireMessageContaining(t, messages, "not found", "missing")
++	requireMessageContaining(t, messages, "non-array", "scalar")
++}
++
++func TestChartfileMergeStrategyAnnotationsWithoutValues(t *testing.T) {
++	messages := lintMessages(t, mergeStrategyNoValuesChartDir)
++
++	requireMessageContaining(t, messages, "unsupported", "env")
++	requireMessageContaining(t, messages, "containers")
++	requireMessageContaining(t, messages, "orphan")
++
++	for _, msg := range messages {
++		if strings.Contains(msg, "not found") || strings.Contains(msg, "non-array") {
++			t.Errorf("unexpected path warning without values.yaml: %s", msg)
++		}
++	}
++}
+diff --git a/pkg/chart/v2/lint/rules/testdata/mergestrategychart/Chart.yaml b/pkg/chart/v2/lint/rules/testdata/mergestrategychart/Chart.yaml
+new file mode 100644
+index 00000000..9c4a6f45
+--- /dev/null
++++ b/pkg/chart/v2/lint/rules/testdata/mergestrategychart/Chart.yaml
+@@ -0,0 +1,12 @@
++apiVersion: v2
++name: mergestrategychart
++description: A chart declaring merge strategies
++version: 0.1.0
++icon: http://riverrun.io
++annotations:
++  helm.sh/merge-strategy/args: append
++  helm.sh/merge-strategy/missing: append
++  helm.sh/merge-strategy/scalar: append
++  helm.sh/merge-strategy/env: replace
++  helm.sh/merge-strategy/containers: merge
++  helm.sh/merge-key/orphan: name
+diff --git a/pkg/chart/v2/lint/rules/testdata/mergestrategychart/values.yaml b/pkg/chart/v2/lint/rules/testdata/mergestrategychart/values.yaml
+new file mode 100644
+index 00000000..2dfec0b7
+--- /dev/null
++++ b/pkg/chart/v2/lint/rules/testdata/mergestrategychart/values.yaml
+@@ -0,0 +1,5 @@
++args:
++  - default
++scalar: value
++containers:
++  - name: main
+diff --git a/pkg/chart/v2/lint/rules/testdata/mergestrategynovalues/Chart.yaml b/pkg/chart/v2/lint/rules/testdata/mergestrategynovalues/Chart.yaml
+new file mode 100644
+index 00000000..a820df44
+--- /dev/null
++++ b/pkg/chart/v2/lint/rules/testdata/mergestrategynovalues/Chart.yaml
+@@ -0,0 +1,10 @@
++apiVersion: v2
++name: mergestrategynovalues
++description: A chart declaring merge strategies without default values
++version: 0.1.0
++icon: http://riverrun.io
++annotations:
++  helm.sh/merge-strategy/args: append
++  helm.sh/merge-strategy/env: replace
++  helm.sh/merge-strategy/containers: merge
++  helm.sh/merge-key/orphan: name
+diff --git a/pkg/cmd/flags.go b/pkg/cmd/flags.go
+index 5a220d1c..3faeab9e 100644
+--- a/pkg/cmd/flags.go
++++ b/pkg/cmd/flags.go
+@@ -56,6 +56,13 @@ func addValueOptionsFlags(f *pflag.FlagSet, v *values.Options) {
+ 	f.StringArrayVar(&v.LiteralValues, "set-literal", []string{}, "set a literal STRING value on the command line")
+ }
+ 
++// addMergeStrategyFlags adds the flags used to override the merge strategies
++// declared by chart annotations.
++func addMergeStrategyFlags(f *pflag.FlagSet, mergeStrategies, mergeKeys *[]string) {
++	f.StringArrayVar(mergeStrategies, "merge-strategy", []string{}, "set the coalescing strategy for a values array path, overriding the chart annotations (can specify multiple: path=append or path=merge)")
++	f.StringArrayVar(mergeKeys, "merge-key", []string{}, "set the field used to match elements of a values array path merged with the merge strategy (can specify multiple: path=field)")
++}
++
+ func AddWaitFlag(cmd *cobra.Command, wait *kube.WaitStrategy) {
+ 	cmd.Flags().Var(
+ 		newWaitValue(kube.HookOnlyStrategy, wait),
+diff --git a/pkg/cmd/install.go b/pkg/cmd/install.go
+index ed10513c..403d778b 100644
+--- a/pkg/cmd/install.go
++++ b/pkg/cmd/install.go
+@@ -211,6 +211,7 @@ func addInstallFlags(cmd *cobra.Command, f *pflag.FlagSet, client *action.Instal
+ 	f.BoolVar(&client.HideNotes, "hide-notes", false, "if set, do not show notes in install output. Does not affect presence in chart metadata")
+ 	f.BoolVar(&client.TakeOwnership, "take-ownership", false, "if set, install will ignore the check for helm annotations and take ownership of the existing resources")
+ 	addValueOptionsFlags(f, valueOpts)
++	addMergeStrategyFlags(f, &client.MergeStrategies, &client.MergeKeys)
+ 	addChartPathOptionsFlags(f, &client.ChartPathOptions)
+ 	AddWaitFlag(cmd, &client.WaitStrategy)
+ 	cmd.MarkFlagsMutuallyExclusive("force-replace", "force-conflicts")
+diff --git a/pkg/cmd/upgrade.go b/pkg/cmd/upgrade.go
+index b71c4ae2..1c442205 100644
+--- a/pkg/cmd/upgrade.go
++++ b/pkg/cmd/upgrade.go
+@@ -156,6 +156,8 @@ func newUpgradeCmd(cfg *action.Configuration, out io.Writer) *cobra.Command {
+ 					instClient.TakeOwnership = client.TakeOwnership
+ 					instClient.ForceConflicts = client.ForceConflicts
+ 					instClient.ServerSideApply = client.ServerSideApply != "false"
++					instClient.MergeStrategies = client.MergeStrategies
++					instClient.MergeKeys = client.MergeKeys
+ 
+ 					if isReleaseUninstalled(versions) {
+ 						instClient.Replace = true
+@@ -303,6 +305,7 @@ func newUpgradeCmd(cfg *action.Configuration, out io.Writer) *cobra.Command {
+ 	addDryRunFlag(cmd)
+ 	addChartPathOptionsFlags(f, &client.ChartPathOptions)
+ 	addValueOptionsFlags(f, valueOpts)
++	addMergeStrategyFlags(f, &client.MergeStrategies, &client.MergeKeys)
+ 	bindOutputFlag(cmd, &outfmt)
+ 	bindPostRenderFlag(cmd, &client.PostRenderer, settings)
+ 	AddWaitFlag(cmd, &client.WaitStrategy)

@@ -1,0 +1,43 @@
+[verifier] model.patch applied (25493 bytes)
+[verifier] Resetting files touched by test.patch
+[verifier] Applying test.patch
+JUNIT report written to /logs/verifier/base_backend.xml
+JUNIT report written to /logs/verifier/base_frontend.xml
+
+<--- Last few GCs --->
+
+[281:0x1f80e000]    34741 ms: Scavenge (interleaved) 2024.0 (2033.5) -> 2017.5 (2050.8) MB, pooled: 0 MB, 3.36 / 0.00 ms  (average mu = 0.282, current mu = 0.218) allocation failure; 
+[281:0x1f80e000]    36302 ms: Mark-Compact (reduce) 2025.9 (2051.3) -> 2018.8 (2022.0) MB, pooled: 0 MB, 75.85 / 0.00 ms  (+ 1456.0 ms in 127 steps since start of marking, biggest step 63.5 ms, walltime since start of marking 1561 ms) (average mu = 0.253,
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x72ded8 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node (vitest 1)]
+ 2: 0xba1870  [node (vitest 1)]
+ 3: 0xba195f  [node (vitest 1)]
+ 4: 0xe3a495  [node (vitest 1)]
+ 5: 0xe3a4c2  [node (vitest 1)]
+ 6: 0xe3a7ba  [node (vitest 1)]
+ 7: 0xe4acda  [node (vitest 1)]
+ 8: 0xe4f080  [node (vitest 1)]
+ 9: 0x18e2041  [node (vitest 1)]
+JUNIT report written to /logs/verifier/new.xml
+Searching for JUnit reports matching pattern: /logs/verifier/base*.xml
+Found 2 JUnit report files
+Reading JUnit report file: /logs/verifier/base_frontend.xml
+Reading JUnit report file: /logs/verifier/base_backend.xml
+Converting 36 test cases to CTRF format
+Writing CTRF report to: /logs/verifier/base-ctrf.json
+CTRF report written to /logs/verifier/base-ctrf.json
+Conversion completed successfully.
+Searching for JUnit reports matching pattern: /logs/verifier/new*.xml
+Found 1 JUnit report files
+Reading JUnit report file: /logs/verifier/new.xml
+Converting 7 test cases to CTRF format
+Writing CTRF report to: /logs/verifier/new-ctrf.json
+CTRF report written to /logs/verifier/new-ctrf.json
+Conversion completed successfully.
+[verifier] CTRF ok: /logs/verifier/base-ctrf.json
+[verifier] CTRF ok: /logs/verifier/new-ctrf.json
+===== grade =====
+P2P 31/31 pass 0 fail; F2P 7/7 pass 0 fail; PARTIAL 1.0; BINARY 1
+[verifier] reward.json={"reward": 1, "f2p_total": 7, "f2p_passed": 7, "p2p_total": 31, "p2p_passed": 31, "f2p": 1.0, "p2p": 1.0, "partial": 1.0}

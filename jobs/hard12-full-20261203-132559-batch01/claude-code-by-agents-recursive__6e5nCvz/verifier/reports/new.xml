@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="7" failures="0" errors="0" time="0.395">
+    <testsuite name="tests/handlers/recursiveDelegation.test.ts" timestamp="2026-12-03T12:33:06.242Z" hostname="b538784b6b09" tests="7" failures="0" errors="0" skipped="0" time="0.037617423">
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should execute specified agent when orchestrator emits delegate_task tool call" time="0.023946011">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Create login form&quot;,
+  &quot;requestId&quot;: &quot;req-1&quot;,
+  &quot;sessionId&quot;: &quot;session-1&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend Agent&quot;,
+      &quot;description&quot;: &quot;Handles frontend development&quot;,
+      &quot;workingDirectory&quot;: &quot;/tmp/frontend&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://localhost:8080&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Create login form...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegating task: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;toolu_test_delegate_1&apos;
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;toolu_test_delegate_1&apos;,
+  isError: false
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 2, historyLength: 2 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should communicate sub-agent execution errors back to orchestrator" time="0.002259584">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Create dashboard&quot;,
+  &quot;requestId&quot;: &quot;req-4&quot;,
+  &quot;sessionId&quot;: &quot;session-4&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend Agent&quot;,
+      &quot;description&quot;: &quot;Handles frontend development&quot;,
+      &quot;workingDirectory&quot;: &quot;/tmp/frontend&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://localhost:8080&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Create dashboard...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegating task: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;toolu_test_delegate_2&apos;
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;toolu_test_delegate_2&apos;,
+  isError: true
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 2, historyLength: 2 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should handle unknown agent in delegation gracefully" time="0.001466144">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Delegate to unknown&quot;,
+  &quot;requestId&quot;: &quot;req-8&quot;,
+  &quot;sessionId&quot;: &quot;session-8&quot;,
+  &quot;availableAgents&quot;: []
+}
+[Multi-Agent] Processing request: { message: &apos;Delegate to unknown...&apos;, availableAgents: [] }
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegating task: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;unknown-agent&apos;,
+  toolUseId: &apos;toolu_test_unknown&apos;
+}
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;unknown-agent&apos;,
+  toolUseId: &apos;toolu_test_unknown&apos;,
+  isError: true
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 2, historyLength: 2 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should block circular delegation" time="0.001474084">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Orchestrate&quot;,
+  &quot;requestId&quot;: &quot;req-10&quot;,
+  &quot;sessionId&quot;: &quot;session-10&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend Agent&quot;,
+      &quot;description&quot;: &quot;Handles frontend&quot;,
+      &quot;workingDirectory&quot;: &quot;/tmp/frontend&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://localhost:8080&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Orchestrate...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegating task: { from: &apos;orchestrator&apos;, to: &apos;frontend&apos;, toolUseId: &apos;toolu_test_orch&apos; }
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegating task: { from: &apos;frontend&apos;, to: &apos;orchestrator&apos;, toolUseId: &apos;toolu_test_front&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should support multi-level delegation (A-&gt;B-&gt;C)" time="0.001805151">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Build API&quot;,
+  &quot;requestId&quot;: &quot;req-ml&quot;,
+  &quot;sessionId&quot;: &quot;session-ml&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/f&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://f&quot;
+    },
+    {
+      &quot;id&quot;: &quot;backend&quot;,
+      &quot;name&quot;: &quot;Backend&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/b&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://b&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Build API...&apos;, availableAgents: [ &apos;frontend&apos;, &apos;backend&apos; ] }
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegating task: { from: &apos;orchestrator&apos;, to: &apos;frontend&apos;, toolUseId: &apos;t1&apos; }
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegating task: { from: &apos;frontend&apos;, to: &apos;backend&apos;, toolUseId: &apos;t2&apos; }
+[Multi-Agent] Running agent turn: { agentId: &apos;backend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegation finished: { from: &apos;frontend&apos;, to: &apos;backend&apos;, toolUseId: &apos;t2&apos;, isError: false }
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 2, historyLength: 2 }
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;t1&apos;,
+  isError: false
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 2, historyLength: 2 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should reject or handle empty instructions" time="0.003748249">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Delegate with empty&quot;,
+  &quot;requestId&quot;: &quot;req-ei&quot;,
+  &quot;sessionId&quot;: &quot;session-ei&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;F&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/f&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://f&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Delegate with empty...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegating task: { from: &apos;orchestrator&apos;, to: &apos;frontend&apos;, toolUseId: &apos;te&apos; }
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;te&apos;,
+  isError: false
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 2, historyLength: 2 }
+[Multi-Agent] Delegating task: { from: &apos;orchestrator&apos;, to: &apos;frontend&apos;, toolUseId: &apos;te&apos; }
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;te&apos;,
+  isError: false
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 3, historyLength: 4 }
+[Multi-Agent] Delegating task: { from: &apos;orchestrator&apos;, to: &apos;frontend&apos;, toolUseId: &apos;te&apos; }
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;te&apos;,
+  isError: false
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 4, historyLength: 6 }
+[Multi-Agent] Delegating task: { from: &apos;orchestrator&apos;, to: &apos;frontend&apos;, toolUseId: &apos;te&apos; }
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;te&apos;,
+  isError: false
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 5, historyLength: 8 }
+[Multi-Agent] Delegating task: { from: &apos;orchestrator&apos;, to: &apos;frontend&apos;, toolUseId: &apos;te&apos; }
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;te&apos;,
+  isError: false
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 6, historyLength: 10 }
+[Multi-Agent] Delegating task: { from: &apos;orchestrator&apos;, to: &apos;frontend&apos;, toolUseId: &apos;te&apos; }
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;te&apos;,
+  isError: false
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 7, historyLength: 12 }
+[Multi-Agent] Delegating task: { from: &apos;orchestrator&apos;, to: &apos;frontend&apos;, toolUseId: &apos;te&apos; }
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;te&apos;,
+  isError: false
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 8, historyLength: 14 }
+[Multi-Agent] Delegating task: { from: &apos;orchestrator&apos;, to: &apos;frontend&apos;, toolUseId: &apos;te&apos; }
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;te&apos;,
+  isError: false
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should handle sub-agent that returns no text" time="0.001136828">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Silent delegate&quot;,
+  &quot;requestId&quot;: &quot;req-silent&quot;,
+  &quot;sessionId&quot;: &quot;session-silent&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;F&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/f&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://f&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Silent delegate...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegating task: { from: &apos;orchestrator&apos;, to: &apos;frontend&apos;, toolUseId: &apos;ts&apos; }
+[Multi-Agent] Running agent turn: { agentId: &apos;frontend&apos;, role: &apos;sub&apos;, round: 1, historyLength: 0 }
+[Multi-Agent] Delegation finished: {
+  from: &apos;orchestrator&apos;,
+  to: &apos;frontend&apos;,
+  toolUseId: &apos;ts&apos;,
+  isError: false
+}
+[Multi-Agent] Running agent turn: { agentId: &apos;orchestrator&apos;, role: &apos;root&apos;, round: 2, historyLength: 2 }
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>

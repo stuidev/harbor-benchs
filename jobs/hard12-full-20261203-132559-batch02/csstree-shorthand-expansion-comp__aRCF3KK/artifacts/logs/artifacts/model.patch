@@ -1,0 +1,2317 @@
+diff --git a/lib/__tests/lexer-shorthand.js b/lib/__tests/lexer-shorthand.js
+new file mode 100644
+index 0000000..15ae171
+--- /dev/null
++++ b/lib/__tests/lexer-shorthand.js
+@@ -0,0 +1,283 @@
++import assert from 'assert';
++import { lexer, fork } from 'css-tree';
++
++describe('lexer shorthand expand', () => {
++    it('expands box shorthands clockwise', () => {
++        assert.deepStrictEqual(lexer.expandShorthand('margin', '1px'), {
++            'margin-top': '1px',
++            'margin-right': '1px',
++            'margin-bottom': '1px',
++            'margin-left': '1px'
++        });
++        assert.deepStrictEqual(lexer.expandShorthand('margin', '1px 2px'), {
++            'margin-top': '1px',
++            'margin-right': '2px',
++            'margin-bottom': '1px',
++            'margin-left': '2px'
++        });
++        assert.deepStrictEqual(lexer.expandShorthand('padding', '1px 2px 3px'), {
++            'padding-top': '1px',
++            'padding-right': '2px',
++            'padding-bottom': '3px',
++            'padding-left': '2px'
++        });
++        assert.deepStrictEqual(lexer.expandShorthand('inset', '1px 2px 3px 4px'), {
++            top: '1px',
++            right: '2px',
++            bottom: '3px',
++            left: '4px'
++        });
++    });
++
++    it('expands border-radius with optional vertical radii', () => {
++        assert.deepStrictEqual(lexer.expandShorthand('border-radius', '1px 2px / 3px'), {
++            'border-top-left-radius': '1px 3px',
++            'border-top-right-radius': '2px 3px',
++            'border-bottom-right-radius': '1px 3px',
++            'border-bottom-left-radius': '2px 3px'
++        });
++    });
++
++    it('expands component shorthands in any order', () => {
++        assert.deepStrictEqual(lexer.expandShorthand('border', 'solid 1px red'), {
++            'border-width': '1px',
++            'border-style': 'solid',
++            'border-color': 'red'
++        });
++        assert.deepStrictEqual(lexer.expandShorthand('border-top', 'red'), {
++            'border-top-width': 'medium',
++            'border-top-style': 'none',
++            'border-top-color': 'red'
++        });
++        assert.deepStrictEqual(lexer.expandShorthand('outline', 'dashed blue 2px'), {
++            'outline-width': '2px',
++            'outline-style': 'dashed',
++            'outline-color': 'blue'
++        });
++        assert.deepStrictEqual(lexer.expandShorthand('list-style', 'inside square'), {
++            'list-style-type': 'square',
++            'list-style-position': 'inside',
++            'list-style-image': 'none'
++        });
++        assert.deepStrictEqual(lexer.expandShorthand('flex-flow', 'wrap column'), {
++            'flex-direction': 'column',
++            'flex-wrap': 'wrap'
++        });
++    });
++
++    it('expands text-decoration', () => {
++        assert.deepStrictEqual(lexer.expandShorthand('text-decoration', 'underline overline red'), {
++            'text-decoration-line': 'underline overline',
++            'text-decoration-style': 'solid',
++            'text-decoration-color': 'red',
++            'text-decoration-thickness': 'auto'
++        });
++    });
++
++    it('expands two-value shorthands', () => {
++        assert.deepStrictEqual(lexer.expandShorthand('overflow', 'hidden'), {
++            'overflow-x': 'hidden',
++            'overflow-y': 'hidden'
++        });
++        assert.deepStrictEqual(lexer.expandShorthand('gap', '10px 20px'), {
++            'row-gap': '10px',
++            'column-gap': '20px'
++        });
++    });
++
++    it('expands flex', () => {
++        assert.deepStrictEqual(lexer.expandShorthand('flex', '1 2 30px'), {
++            'flex-grow': '1',
++            'flex-shrink': '2',
++            'flex-basis': '30px'
++        });
++        assert.deepStrictEqual(lexer.expandShorthand('flex', 'none'), {
++            'flex-grow': '0',
++            'flex-shrink': '0',
++            'flex-basis': 'auto'
++        });
++    });
++
++    it('expands background layers', () => {
++        assert.deepStrictEqual(lexer.expandShorthand('background', 'url(a) center/cover no-repeat red'), {
++            'background-image': 'url(a)',
++            'background-position': 'center',
++            'background-size': 'cover',
++            'background-repeat': 'no-repeat',
++            'background-origin': 'padding-box',
++            'background-clip': 'border-box',
++            'background-attachment': 'scroll',
++            'background-color': 'red'
++        });
++        assert.deepStrictEqual(lexer.expandShorthand('background', 'url(a), url(b) red'), {
++            'background-image': 'url(a), url(b)',
++            'background-position': '0% 0%, 0% 0%',
++            'background-size': 'auto auto, auto auto',
++            'background-repeat': 'repeat, repeat',
++            'background-origin': 'padding-box, padding-box',
++            'background-clip': 'border-box, border-box',
++            'background-attachment': 'scroll, scroll',
++            'background-color': 'red'
++        });
++    });
++
++    it('expands font', () => {
++        assert.deepStrictEqual(lexer.expandShorthand('font', 'italic small-caps bold 12px/1.5 Arial'), {
++            'font-style': 'italic',
++            'font-variant': 'small-caps',
++            'font-weight': 'bold',
++            'font-stretch': 'normal',
++            'font-size': '12px',
++            'line-height': '1.5',
++            'font-family': 'Arial'
++        });
++    });
++
++    it('expands CSS-wide keywords to every longhand', () => {
++        for (const keyword of lexer.cssWideKeywords) {
++            const expanded = lexer.expandShorthand('margin', keyword);
++
++            assert.deepStrictEqual(expanded, {
++                'margin-top': keyword,
++                'margin-right': keyword,
++                'margin-bottom': keyword,
++                'margin-left': keyword
++            });
++        }
++    });
++
++    it('returns null for unknown shorthands and invalid values', () => {
++        assert.strictEqual(lexer.expandShorthand('color', 'red'), null);
++        assert.strictEqual(lexer.expandShorthand('margin', '1px 2px 3px 4px 5px'), null);
++        assert.strictEqual(lexer.expandShorthand('flex', '1 2 3 4'), null);
++    });
++
++    it('works with a forked syntax', () => {
++        const custom = fork({
++            properties: {
++                margin: '<\'margin-top\'>{1,4} | foo'
++            }
++        });
++
++        assert.deepStrictEqual(custom.lexer.expandShorthand('margin', 'foo'), {
++            'margin-top': 'foo',
++            'margin-right': 'foo',
++            'margin-bottom': 'foo',
++            'margin-left': 'foo'
++        });
++    });
++});
++
++describe('lexer shorthand compress', () => {
++    it('compresses box shorthands to the fewest values', () => {
++        assert.strictEqual(lexer.compressShorthand('margin', {
++            'margin-top': '1px',
++            'margin-right': '2px',
++            'margin-bottom': '3px',
++            'margin-left': '2px'
++        }), '1px 2px 3px');
++        assert.strictEqual(lexer.compressShorthand('margin', {
++            'margin-top': '1px',
++            'margin-right': '2px',
++            'margin-bottom': '1px',
++            'margin-left': '2px'
++        }), '1px 2px');
++        assert.strictEqual(lexer.compressShorthand('margin', {
++            'margin-top': '1px',
++            'margin-right': '1px',
++            'margin-bottom': '1px',
++            'margin-left': '1px'
++        }), '1px');
++    });
++
++    it('compresses border-radius', () => {
++        assert.strictEqual(lexer.compressShorthand('border-radius', {
++            'border-top-left-radius': '1px 2px',
++            'border-top-right-radius': '3px 2px',
++            'border-bottom-right-radius': '4px 2px',
++            'border-bottom-left-radius': '3px 2px'
++        }), '1px 3px 4px / 2px');
++    });
++
++    it('compresses two-value shorthands', () => {
++        assert.strictEqual(lexer.compressShorthand('overflow', {
++            'overflow-x': 'hidden',
++            'overflow-y': 'hidden'
++        }), 'hidden');
++        assert.strictEqual(lexer.compressShorthand('gap', {
++            'row-gap': '1px',
++            'column-gap': '2px'
++        }), '1px 2px');
++    });
++
++    it('joins slash separated longhands', () => {
++        const background = lexer.expandShorthand('background', 'url(a) center/cover red');
++
++        assert.strictEqual(
++            lexer.compressShorthand('background', background),
++            'url(a) center/cover repeat padding-box border-box scroll red'
++        );
++
++        const font = lexer.expandShorthand('font', '12px/1.5 Arial');
++
++        assert.strictEqual(
++            lexer.compressShorthand('font', font),
++            'normal normal normal normal 12px/1.5 Arial'
++        );
++    });
++
++    it('compresses CSS-wide keywords', () => {
++        assert.strictEqual(lexer.compressShorthand('margin', {
++            'margin-top': 'inherit',
++            'margin-right': 'inherit',
++            'margin-bottom': 'inherit',
++            'margin-left': 'inherit'
++        }), 'inherit');
++        assert.strictEqual(lexer.compressShorthand('margin', {
++            'margin-top': 'inherit',
++            'margin-right': 'initial',
++            'margin-bottom': 'inherit',
++            'margin-left': 'inherit'
++        }), null);
++    });
++
++    it('returns null for unknown shorthands and incomplete longhand sets', () => {
++        assert.strictEqual(lexer.compressShorthand('color', {}), null);
++        assert.strictEqual(lexer.compressShorthand('margin', {
++            'margin-top': '1px',
++            'margin-right': '1px',
++            'margin-bottom': '1px'
++        }), null);
++    });
++
++    it('round-trips expanded shorthands', () => {
++        const cases = [
++            ['margin', '1px 2px 3px 4px'],
++            ['padding', '1px'],
++            ['inset', '1px 2px'],
++            ['border-radius', '1px 2px 3px 4px / 5px'],
++            ['border', '1px solid red'],
++            ['border-top', 'red'],
++            ['outline', '1px dashed blue'],
++            ['overflow', 'hidden auto'],
++            ['flex', '1 1 auto'],
++            ['flex-flow', 'column wrap'],
++            ['gap', '1px 2px'],
++            ['text-decoration', 'underline wavy red 2px'],
++            ['list-style', 'square inside'],
++            ['background', 'url(a), url(b) red'],
++            ['font', 'italic bold 12px/1.5 Arial']
++        ];
++
++        for (const [property, value] of cases) {
++            const expanded = lexer.expandShorthand(property, value);
++            const compressed = lexer.compressShorthand(property, expanded);
++
++            assert.deepStrictEqual(
++                lexer.expandShorthand(property, compressed),
++                expanded,
++                `${property}: ${value} -> ${compressed}`
++            );
++        }
++    });
++});
+diff --git a/lib/lexer/Lexer.js b/lib/lexer/Lexer.js
+index d09f574..80174c7 100644
+--- a/lib/lexer/Lexer.js
++++ b/lib/lexer/Lexer.js
+@@ -10,6 +10,7 @@ import { matchAsTree } from './match.js';
+ import * as trace from './trace.js';
+ import { matchFragments } from './search.js';
+ import { getStructureFromConfig } from './structure.js';
++import { expandShorthand as expandShorthandValue, compressShorthand as compressShorthandValue } from './shorthand.js';
+ 
+ function dumpMapSyntax(map, compact, syntaxAsAst) {
+     const result = {};
+@@ -390,6 +391,13 @@ export class Lexer {
+         return matchSyntax(this, syntax, value, false);
+     }
+ 
++    expandShorthand(propertyName, value) {
++        return expandShorthandValue(this, propertyName, value);
++    }
++    compressShorthand(propertyName, longhands) {
++        return compressShorthandValue(this, propertyName, longhands);
++    }
++
+     findValueFragments(propertyName, value, type, name) {
+         return matchFragments(this, value, this.matchProperty(propertyName, value), type, name);
+     }
+diff --git a/lib/lexer/initial-data.js b/lib/lexer/initial-data.js
+new file mode 100644
+index 0000000..edcbf7e
+--- /dev/null
++++ b/lib/lexer/initial-data.js
+@@ -0,0 +1,1019 @@
++// Generated from mdn-data/css/properties.json initial values.
++// Do not edit manually.
++export default {
++    '--*': 'seeProse',
++    '-ms-accelerator': 'false',
++    '-ms-block-progression': 'tb',
++    '-ms-content-zoom-chaining': 'none',
++    '-ms-content-zoom-limit': [
++        '-ms-content-zoom-limit-max',
++        '-ms-content-zoom-limit-min'
++    ],
++    '-ms-content-zoom-limit-max': '400%',
++    '-ms-content-zoom-limit-min': '100%',
++    '-ms-content-zoom-snap': [
++        '-ms-content-zoom-snap-type',
++        '-ms-content-zoom-snap-points'
++    ],
++    '-ms-content-zoom-snap-points': 'snapInterval(0%, 100%)',
++    '-ms-content-zoom-snap-type': 'none',
++    '-ms-content-zooming': 'zoomForTheTopLevelNoneForTheRest',
++    '-ms-filter': '\'\'',
++    '-ms-flow-from': 'none',
++    '-ms-flow-into': 'none',
++    '-ms-grid-columns': 'none',
++    '-ms-grid-rows': 'none',
++    '-ms-high-contrast-adjust': 'auto',
++    '-ms-hyphenate-limit-chars': 'auto',
++    '-ms-hyphenate-limit-lines': 'no-limit',
++    '-ms-hyphenate-limit-zone': '0',
++    '-ms-ime-align': 'auto',
++    '-ms-overflow-style': 'auto',
++    '-ms-scroll-chaining': 'chained',
++    '-ms-scroll-limit': [
++        '-ms-scroll-limit-x-min',
++        '-ms-scroll-limit-y-min',
++        '-ms-scroll-limit-x-max',
++        '-ms-scroll-limit-y-max'
++    ],
++    '-ms-scroll-limit-x-max': 'auto',
++    '-ms-scroll-limit-x-min': '0',
++    '-ms-scroll-limit-y-max': 'auto',
++    '-ms-scroll-limit-y-min': '0',
++    '-ms-scroll-rails': 'railed',
++    '-ms-scroll-snap-points-x': 'snapInterval(0px, 100%)',
++    '-ms-scroll-snap-points-y': 'snapInterval(0px, 100%)',
++    '-ms-scroll-snap-type': 'none',
++    '-ms-scroll-snap-x': [
++        '-ms-scroll-snap-type',
++        '-ms-scroll-snap-points-x'
++    ],
++    '-ms-scroll-snap-y': [
++        '-ms-scroll-snap-type',
++        '-ms-scroll-snap-points-y'
++    ],
++    '-ms-scroll-translation': 'none',
++    '-ms-scrollbar-3dlight-color': 'dependsOnUserAgent',
++    '-ms-scrollbar-arrow-color': 'ButtonText',
++    '-ms-scrollbar-base-color': 'dependsOnUserAgent',
++    '-ms-scrollbar-darkshadow-color': 'ThreeDDarkShadow',
++    '-ms-scrollbar-face-color': 'ThreeDFace',
++    '-ms-scrollbar-highlight-color': 'ThreeDHighlight',
++    '-ms-scrollbar-shadow-color': 'ThreeDDarkShadow',
++    '-ms-scrollbar-track-color': 'Scrollbar',
++    '-ms-text-autospace': 'none',
++    '-ms-touch-select': 'grippers',
++    '-ms-user-select': 'text',
++    '-ms-wrap-flow': 'auto',
++    '-ms-wrap-margin': '0',
++    '-ms-wrap-through': 'wrap',
++    '-moz-appearance': 'noneButOverriddenInUserAgentCSS',
++    '-moz-binding': 'none',
++    '-moz-border-bottom-colors': 'none',
++    '-moz-border-left-colors': 'none',
++    '-moz-border-right-colors': 'none',
++    '-moz-border-top-colors': 'none',
++    '-moz-context-properties': 'none',
++    '-moz-float-edge': 'content-box',
++    '-moz-force-broken-image-icon': '0',
++    '-moz-orient': 'inline',
++    '-moz-outline-radius': [
++        '-moz-outline-radius-topleft',
++        '-moz-outline-radius-topright',
++        '-moz-outline-radius-bottomright',
++        '-moz-outline-radius-bottomleft'
++    ],
++    '-moz-outline-radius-bottomleft': '0',
++    '-moz-outline-radius-bottomright': '0',
++    '-moz-outline-radius-topleft': '0',
++    '-moz-outline-radius-topright': '0',
++    '-moz-stack-sizing': 'stretch-to-fit',
++    '-moz-text-blink': 'none',
++    '-moz-user-focus': 'none',
++    '-moz-user-input': 'auto',
++    '-moz-user-modify': 'read-only',
++    '-moz-window-dragging': 'drag',
++    '-moz-window-shadow': 'default',
++    '-webkit-appearance': 'noneButOverriddenInUserAgentCSS',
++    '-webkit-border-before': [
++        'border-width',
++        'border-style',
++        'color'
++    ],
++    '-webkit-border-before-color': 'currentcolor',
++    '-webkit-border-before-style': 'none',
++    '-webkit-border-before-width': 'medium',
++    '-webkit-box-reflect': 'none',
++    '-webkit-line-clamp': 'none',
++    '-webkit-mask': [
++        '-webkit-mask-image',
++        '-webkit-mask-repeat',
++        '-webkit-mask-attachment',
++        '-webkit-mask-position',
++        '-webkit-mask-origin',
++        '-webkit-mask-clip'
++    ],
++    '-webkit-mask-attachment': 'scroll',
++    '-webkit-mask-clip': 'border',
++    '-webkit-mask-composite': 'source-over',
++    '-webkit-mask-image': 'none',
++    '-webkit-mask-origin': 'padding',
++    '-webkit-mask-position': '0% 0%',
++    '-webkit-mask-position-x': '0%',
++    '-webkit-mask-position-y': '0%',
++    '-webkit-mask-repeat': 'repeat',
++    '-webkit-mask-repeat-x': 'repeat',
++    '-webkit-mask-repeat-y': 'repeat',
++    '-webkit-mask-size': 'auto auto',
++    '-webkit-overflow-scrolling': 'auto',
++    '-webkit-tap-highlight-color': 'black',
++    '-webkit-text-fill-color': 'currentcolor',
++    '-webkit-text-stroke': [
++        '-webkit-text-stroke-width',
++        '-webkit-text-stroke-color'
++    ],
++    '-webkit-text-stroke-color': 'currentcolor',
++    '-webkit-text-stroke-width': '0',
++    '-webkit-touch-callout': 'default',
++    '-webkit-user-modify': 'read-only',
++    '-webkit-user-select': 'auto',
++    'accent-color': 'auto',
++    'align-content': 'normal',
++    'align-items': 'normal',
++    'align-self': 'auto',
++    'align-tracks': 'normal',
++    'alignment-baseline': 'baseline',
++    'all': 'noPracticalInitialValue',
++    'anchor-name': 'none',
++    'anchor-scope': 'none',
++    'animation': [
++        'animation-name',
++        'animation-duration',
++        'animation-timing-function',
++        'animation-delay',
++        'animation-iteration-count',
++        'animation-direction',
++        'animation-fill-mode',
++        'animation-play-state',
++        'animation-timeline'
++    ],
++    'animation-composition': 'replace',
++    'animation-delay': '0s',
++    'animation-direction': 'normal',
++    'animation-duration': '0s',
++    'animation-fill-mode': 'none',
++    'animation-iteration-count': '1',
++    'animation-name': 'none',
++    'animation-play-state': 'running',
++    'animation-range': [
++        'animation-range-start',
++        'animation-range-end'
++    ],
++    'animation-range-end': 'normal',
++    'animation-range-start': 'normal',
++    'animation-timeline': 'auto',
++    'animation-timing-function': 'ease',
++    'animation-trigger': 'none',
++    'appearance': 'none',
++    'aspect-ratio': 'auto',
++    'backdrop-filter': 'none',
++    'backface-visibility': 'visible',
++    'background': [
++        'background-image',
++        'background-position',
++        'background-size',
++        'background-repeat',
++        'background-origin',
++        'background-clip',
++        'background-attachment',
++        'background-color'
++    ],
++    'background-attachment': 'scroll',
++    'background-blend-mode': 'normal',
++    'background-clip': 'border-box',
++    'background-color': 'transparent',
++    'background-image': 'none',
++    'background-origin': 'padding-box',
++    'background-position': '0% 0%',
++    'background-position-x': '0%',
++    'background-position-y': '0%',
++    'background-repeat': 'repeat',
++    'background-size': 'auto auto',
++    'baseline-shift': '0',
++    'baseline-source': 'auto',
++    'block-size': 'auto',
++    'border': [
++        'border-width',
++        'border-style',
++        'border-color'
++    ],
++    'border-block': [
++        'border-block-width',
++        'border-block-style',
++        'border-block-color'
++    ],
++    'border-block-color': 'currentcolor',
++    'border-block-end': [
++        'border-top-width',
++        'border-top-style',
++        'border-top-color'
++    ],
++    'border-block-end-color': 'currentcolor',
++    'border-block-end-style': 'none',
++    'border-block-end-width': 'medium',
++    'border-block-start': [
++        'border-width',
++        'border-style',
++        'color'
++    ],
++    'border-block-start-color': 'currentcolor',
++    'border-block-start-style': 'none',
++    'border-block-start-width': 'medium',
++    'border-block-style': 'none',
++    'border-block-width': 'medium',
++    'border-bottom': [
++        'border-bottom-width',
++        'border-bottom-style',
++        'border-bottom-color'
++    ],
++    'border-bottom-color': 'currentcolor',
++    'border-bottom-left-radius': '0',
++    'border-bottom-right-radius': '0',
++    'border-bottom-style': 'none',
++    'border-bottom-width': 'medium',
++    'border-collapse': 'separate',
++    'border-color': [
++        'border-top-color',
++        'border-right-color',
++        'border-bottom-color',
++        'border-left-color'
++    ],
++    'border-end-end-radius': '0',
++    'border-end-start-radius': '0',
++    'border-image': [
++        'border-image-source',
++        'border-image-slice',
++        'border-image-width',
++        'border-image-outset',
++        'border-image-repeat'
++    ],
++    'border-image-outset': '0',
++    'border-image-repeat': 'stretch',
++    'border-image-slice': '100%',
++    'border-image-source': 'none',
++    'border-image-width': '1',
++    'border-inline': [
++        'border-inline-width',
++        'border-inline-style',
++        'border-inline-color'
++    ],
++    'border-inline-color': 'currentcolor',
++    'border-inline-end': [
++        'border-width',
++        'border-style',
++        'color'
++    ],
++    'border-inline-end-color': 'currentcolor',
++    'border-inline-end-style': 'none',
++    'border-inline-end-width': 'medium',
++    'border-inline-start': [
++        'border-width',
++        'border-style',
++        'color'
++    ],
++    'border-inline-start-color': 'currentcolor',
++    'border-inline-start-style': 'none',
++    'border-inline-start-width': 'medium',
++    'border-inline-style': 'none',
++    'border-inline-width': 'medium',
++    'border-left': [
++        'border-left-width',
++        'border-left-style',
++        'border-left-color'
++    ],
++    'border-left-color': 'currentcolor',
++    'border-left-style': 'none',
++    'border-left-width': 'medium',
++    'border-radius': [
++        'border-top-left-radius',
++        'border-top-right-radius',
++        'border-bottom-right-radius',
++        'border-bottom-left-radius'
++    ],
++    'border-right': [
++        'border-right-width',
++        'border-right-style',
++        'border-right-color'
++    ],
++    'border-right-color': 'currentcolor',
++    'border-right-style': 'none',
++    'border-right-width': 'medium',
++    'border-spacing': '0',
++    'border-start-end-radius': '0',
++    'border-start-start-radius': '0',
++    'border-style': [
++        'border-top-style',
++        'border-right-style',
++        'border-bottom-style',
++        'border-left-style'
++    ],
++    'border-top': [
++        'border-top-width',
++        'border-top-style',
++        'border-top-color'
++    ],
++    'border-top-color': 'currentcolor',
++    'border-top-left-radius': '0',
++    'border-top-right-radius': '0',
++    'border-top-style': 'none',
++    'border-top-width': 'medium',
++    'border-width': [
++        'border-top-width',
++        'border-right-width',
++        'border-bottom-width',
++        'border-left-width'
++    ],
++    'bottom': 'auto',
++    'box-align': 'stretch',
++    'box-decoration-break': 'slice',
++    'box-direction': 'normal',
++    'box-flex': '0',
++    'box-flex-group': '1',
++    'box-lines': 'single',
++    'box-ordinal-group': '1',
++    'box-orient': 'inline-axis',
++    'box-pack': 'start',
++    'box-shadow': 'none',
++    'box-sizing': 'content-box',
++    'break-after': 'auto',
++    'break-before': 'auto',
++    'break-inside': 'auto',
++    'caption-side': 'top',
++    'caret': [
++        'caret-color',
++        'caret-animation',
++        'caret-shape'
++    ],
++    'caret-animation': 'auto',
++    'caret-color': 'auto',
++    'caret-shape': 'auto',
++    'clear': 'none',
++    'clip': 'auto',
++    'clip-path': 'none',
++    'clip-rule': 'nonzero',
++    'color': 'canvastext',
++    'color-interpolation-filters': 'linearRGB',
++    'color-scheme': 'normal',
++    'column-count': 'auto',
++    'column-fill': 'balance',
++    'column-gap': 'normal',
++    'column-height': 'auto',
++    'column-rule': [
++        'column-rule-width',
++        'column-rule-style',
++        'column-rule-color'
++    ],
++    'column-rule-color': 'currentcolor',
++    'column-rule-style': 'none',
++    'column-rule-width': 'medium',
++    'column-span': 'none',
++    'column-width': 'auto',
++    'column-wrap': 'auto',
++    'columns': [
++        'column-width',
++        'column-count',
++        'column-height'
++    ],
++    'contain': 'none',
++    'contain-intrinsic-block-size': 'none',
++    'contain-intrinsic-height': 'none',
++    'contain-intrinsic-inline-size': 'none',
++    'contain-intrinsic-size': [
++        'contain-intrinsic-width',
++        'contain-intrinsic-height'
++    ],
++    'contain-intrinsic-width': 'none',
++    'container': [
++        'container-name',
++        'container-type'
++    ],
++    'container-name': 'none',
++    'container-type': 'normal',
++    'content': 'normal',
++    'content-visibility': 'visible',
++    'corner-block-end-shape': [
++        'corner-end-start-shape',
++        'corner-end-end-shape'
++    ],
++    'corner-block-start-shape': [
++        'corner-start-start-shape',
++        'corner-start-end-shape'
++    ],
++    'corner-bottom-shape': [
++        'corner-bottom-left-shape',
++        'corner-bottom-right-shape'
++    ],
++    'corner-bottom-left-shape': 'round',
++    'corner-bottom-right-shape': 'round',
++    'corner-end-end-shape': 'round',
++    'corner-end-start-shape': 'round',
++    'corner-inline-end-shape': [
++        'corner-start-end-shape',
++        'corner-end-end-shape'
++    ],
++    'corner-inline-start-shape': [
++        'corner-start-start-shape',
++        'corner-start-end-shape'
++    ],
++    'corner-left-shape': [
++        'corner-top-left-shape',
++        'corner-bottom-left-shape'
++    ],
++    'corner-right-shape': [
++        'corner-top-right-shape',
++        'corner-bottom-right-shape'
++    ],
++    'corner-shape': [
++        'corner-top-left-shape',
++        'corner-top-right-shape',
++        'corner-bottom-left-shape',
++        'corner-bottom-right-shape'
++    ],
++    'corner-start-start-shape': 'round',
++    'corner-start-end-shape': 'round',
++    'corner-top-shape': [
++        'corner-top-left-shape',
++        'corner-top-right-shape'
++    ],
++    'corner-top-left-shape': 'round',
++    'corner-top-right-shape': 'round',
++    'counter-increment': 'none',
++    'counter-reset': 'none',
++    'counter-set': 'none',
++    'cursor': 'auto',
++    'cx': '0',
++    'cy': '0',
++    'd': 'none',
++    'direction': 'ltr',
++    'display': 'inline',
++    'dominant-baseline': 'auto',
++    'dynamic-range-limit': 'no-limit',
++    'empty-cells': 'show',
++    'field-sizing': 'fixed',
++    'fill': 'black',
++    'fill-opacity': '1',
++    'fill-rule': 'nonzero',
++    'filter': 'none',
++    'flex': [
++        'flex-grow',
++        'flex-shrink',
++        'flex-basis'
++    ],
++    'flex-basis': 'auto',
++    'flex-direction': 'row',
++    'flex-flow': [
++        'flex-direction',
++        'flex-wrap'
++    ],
++    'flex-grow': '0',
++    'flex-shrink': '1',
++    'flex-wrap': 'nowrap',
++    'float': 'none',
++    'flood-color': 'black',
++    'flood-opacity': 'black',
++    'font': [
++        'font-style',
++        'font-variant',
++        'font-weight',
++        'font-stretch',
++        'font-size',
++        'line-height',
++        'font-family'
++    ],
++    'font-family': 'dependsOnUserAgent',
++    'font-feature-settings': 'normal',
++    'font-kerning': 'auto',
++    'font-language-override': 'normal',
++    'font-optical-sizing': 'auto',
++    'font-palette': 'normal',
++    'font-size': 'medium',
++    'font-size-adjust': 'none',
++    'font-smooth': 'auto',
++    'font-stretch': 'normal',
++    'font-style': 'normal',
++    'font-synthesis': 'weight style small-caps position ',
++    'font-synthesis-position': 'none',
++    'font-synthesis-small-caps': 'auto',
++    'font-synthesis-style': 'auto',
++    'font-synthesis-weight': 'auto',
++    'font-variant': 'normal',
++    'font-variant-alternates': 'normal',
++    'font-variant-caps': 'normal',
++    'font-variant-east-asian': 'normal',
++    'font-variant-emoji': 'normal',
++    'font-variant-ligatures': 'normal',
++    'font-variant-numeric': 'normal',
++    'font-variant-position': 'normal',
++    'font-variation-settings': 'normal',
++    'font-weight': 'normal',
++    'font-width': 'normal',
++    'forced-color-adjust': 'auto',
++    'gap': [
++        'row-gap',
++        'column-gap'
++    ],
++    'grid': [
++        'grid-template-rows',
++        'grid-template-columns',
++        'grid-template-areas',
++        'grid-auto-rows',
++        'grid-auto-columns',
++        'grid-auto-flow',
++        'grid-column-gap',
++        'grid-row-gap',
++        'column-gap',
++        'row-gap'
++    ],
++    'grid-area': [
++        'grid-row-start',
++        'grid-column-start',
++        'grid-row-end',
++        'grid-column-end'
++    ],
++    'grid-auto-columns': 'auto',
++    'grid-auto-flow': 'row',
++    'grid-auto-rows': 'auto',
++    'grid-column': [
++        'grid-column-start',
++        'grid-column-end'
++    ],
++    'grid-column-end': 'auto',
++    'grid-column-gap': '0',
++    'grid-column-start': 'auto',
++    'grid-gap': [
++        'grid-row-gap',
++        'grid-column-gap'
++    ],
++    'grid-row': [
++        'grid-row-start',
++        'grid-row-end'
++    ],
++    'grid-row-end': 'auto',
++    'grid-row-gap': '0',
++    'grid-row-start': 'auto',
++    'grid-template': [
++        'grid-template-columns',
++        'grid-template-rows',
++        'grid-template-areas'
++    ],
++    'grid-template-areas': 'none',
++    'grid-template-columns': 'none',
++    'grid-template-rows': 'none',
++    'hanging-punctuation': 'none',
++    'height': 'auto',
++    'hyphenate-character': 'auto',
++    'hyphenate-limit-chars': 'auto',
++    'hyphens': 'manual',
++    'image-orientation': 'from-image',
++    'image-rendering': 'auto',
++    'image-resolution': '1dppx',
++    'ime-mode': 'auto',
++    'initial-letter': 'normal',
++    'initial-letter-align': 'auto',
++    'inline-size': 'auto',
++    'inset': [
++        'top',
++        'bottom',
++        'left',
++        'right'
++    ],
++    'inset-block': [
++        'inset-block-start',
++        'inset-block-end'
++    ],
++    'inset-block-end': 'auto',
++    'inset-block-start': 'auto',
++    'inset-inline': [
++        'inset-inline-start',
++        'inset-inline-end'
++    ],
++    'inset-inline-end': 'auto',
++    'inset-inline-start': 'auto',
++    'interpolate-size': 'numeric-only',
++    'isolation': 'auto',
++    'interactivity': 'auto',
++    'interest-delay': [
++        'interest-delay-start',
++        'interest-delay-end'
++    ],
++    'interest-delay-end': 'normal',
++    'interest-delay-start': 'normal',
++    'justify-content': 'normal',
++    'justify-items': 'legacy',
++    'justify-self': 'auto',
++    'justify-tracks': 'normal',
++    'left': 'auto',
++    'letter-spacing': 'normal',
++    'lighting-color': 'white',
++    'line-break': 'auto',
++    'line-clamp': 'none',
++    'line-height': 'normal',
++    'line-height-step': '0',
++    'list-style': [
++        'list-style-type',
++        'list-style-position',
++        'list-style-image'
++    ],
++    'list-style-image': 'none',
++    'list-style-position': 'outside',
++    'list-style-type': 'disc',
++    'margin': [
++        'margin-bottom',
++        'margin-left',
++        'margin-right',
++        'margin-top'
++    ],
++    'margin-block': [
++        'margin-block-start',
++        'margin-block-end'
++    ],
++    'margin-block-end': '0',
++    'margin-block-start': '0',
++    'margin-bottom': '0',
++    'margin-inline': [
++        'margin-inline-start',
++        'margin-inline-end'
++    ],
++    'margin-inline-end': '0',
++    'margin-inline-start': '0',
++    'margin-left': '0',
++    'margin-right': '0',
++    'margin-top': '0',
++    'margin-trim': 'none',
++    'marker': [
++        'marker-start',
++        'marker-mid',
++        'marker-end'
++    ],
++    'marker-end': 'none',
++    'marker-mid': 'none',
++    'marker-start': 'none',
++    'mask': [
++        'mask-image',
++        'mask-mode',
++        'mask-repeat',
++        'mask-position',
++        'mask-clip',
++        'mask-origin',
++        'mask-size',
++        'mask-composite'
++    ],
++    'mask-border': [
++        'mask-border-mode',
++        'mask-border-outset',
++        'mask-border-repeat',
++        'mask-border-slice',
++        'mask-border-source',
++        'mask-border-width'
++    ],
++    'mask-border-mode': 'alpha',
++    'mask-border-outset': '0',
++    'mask-border-repeat': 'stretch',
++    'mask-border-slice': '0',
++    'mask-border-source': 'none',
++    'mask-border-width': 'auto',
++    'mask-clip': 'border-box',
++    'mask-composite': 'add',
++    'mask-image': 'none',
++    'mask-mode': 'match-source',
++    'mask-origin': 'border-box',
++    'mask-position': '0% 0%',
++    'mask-repeat': 'repeat',
++    'mask-size': 'auto',
++    'mask-type': 'luminance',
++    'masonry-auto-flow': 'pack',
++    'math-depth': '0',
++    'math-shift': 'normal',
++    'math-style': 'normal',
++    'max-block-size': 'none',
++    'max-height': 'none',
++    'max-inline-size': 'none',
++    'max-lines': 'none',
++    'max-width': 'none',
++    'min-block-size': '0',
++    'min-height': 'auto',
++    'min-inline-size': '0',
++    'min-width': 'auto',
++    'mix-blend-mode': 'normal',
++    'object-fit': 'fill',
++    'object-position': '50% 50%',
++    'object-view-box': 'none',
++    'offset': [
++        'offset-position',
++        'offset-path',
++        'offset-distance',
++        'offset-anchor',
++        'offset-rotate'
++    ],
++    'offset-anchor': 'auto',
++    'offset-distance': '0',
++    'offset-path': 'none',
++    'offset-position': 'normal',
++    'offset-rotate': 'auto',
++    'opacity': '1',
++    'order': '0',
++    'orphans': '2',
++    'outline': [
++        'outline-width',
++        'outline-style',
++        'outline-color'
++    ],
++    'outline-color': 'auto',
++    'outline-offset': '0',
++    'outline-style': 'none',
++    'outline-width': 'medium',
++    'overflow': 'visible',
++    'overflow-anchor': 'auto',
++    'overflow-block': 'auto',
++    'overflow-clip-box': 'padding-box',
++    'overflow-clip-margin': '0px',
++    'overflow-inline': 'auto',
++    'overflow-wrap': 'normal',
++    'overflow-x': 'visible',
++    'overflow-y': 'visible',
++    'overlay': 'none',
++    'overscroll-behavior': 'auto',
++    'overscroll-behavior-block': 'auto',
++    'overscroll-behavior-inline': 'auto',
++    'overscroll-behavior-x': 'auto',
++    'overscroll-behavior-y': 'auto',
++    'padding': [
++        'padding-bottom',
++        'padding-left',
++        'padding-right',
++        'padding-top'
++    ],
++    'padding-block': [
++        'padding-block-start',
++        'padding-block-end'
++    ],
++    'padding-block-end': '0',
++    'padding-block-start': '0',
++    'padding-bottom': '0',
++    'padding-inline': [
++        'padding-inline-start',
++        'padding-inline-end'
++    ],
++    'padding-inline-end': '0',
++    'padding-inline-start': '0',
++    'padding-left': '0',
++    'padding-right': '0',
++    'padding-top': '0',
++    'page': 'auto',
++    'page-break-after': 'auto',
++    'page-break-before': 'auto',
++    'page-break-inside': 'auto',
++    'paint-order': 'normal',
++    'perspective': 'none',
++    'perspective-origin': '50% 50%',
++    'place-content': [
++        'align-content',
++        'justify-content'
++    ],
++    'place-items': [
++        'align-items',
++        'justify-items'
++    ],
++    'place-self': [
++        'align-self',
++        'justify-self'
++    ],
++    'pointer-events': 'auto',
++    'position': 'static',
++    'position-anchor': 'none',
++    'position-area': 'none',
++    'position-try': [
++        'position-try-fallbacks',
++        'position-try-order'
++    ],
++    'position-try-fallbacks': 'none',
++    'position-try-order': 'normal',
++    'position-visibility': 'anchors-visible',
++    'print-color-adjust': 'economy',
++    'quotes': 'dependsOnUserAgent',
++    'r': '0',
++    'reading-flow': 'normal',
++    'reading-order': '0',
++    'resize': 'none',
++    'right': 'auto',
++    'rotate': 'none',
++    'row-gap': 'normal',
++    'ruby-align': 'space-around',
++    'ruby-merge': 'separate',
++    'ruby-overhang': 'auto',
++    'ruby-position': 'alternate',
++    'rx': '0',
++    'ry': '0',
++    'scale': 'none',
++    'scroll-behavior': 'auto',
++    'scroll-initial-target': 'none',
++    'scroll-margin': [
++        'scroll-margin-bottom',
++        'scroll-margin-left',
++        'scroll-margin-right',
++        'scroll-margin-top'
++    ],
++    'scroll-margin-block': [
++        'scroll-margin-block-start',
++        'scroll-margin-block-end'
++    ],
++    'scroll-margin-block-end': '0',
++    'scroll-margin-block-start': '0',
++    'scroll-margin-bottom': '0',
++    'scroll-margin-inline': [
++        'scroll-margin-inline-start',
++        'scroll-margin-inline-end'
++    ],
++    'scroll-margin-inline-end': '0',
++    'scroll-margin-inline-start': '0',
++    'scroll-margin-left': '0',
++    'scroll-margin-right': '0',
++    'scroll-margin-top': '0',
++    'scroll-marker-group': 'none',
++    'scroll-padding': [
++        'scroll-padding-bottom',
++        'scroll-padding-left',
++        'scroll-padding-right',
++        'scroll-padding-top'
++    ],
++    'scroll-padding-block': [
++        'scroll-padding-block-start',
++        'scroll-padding-block-end'
++    ],
++    'scroll-padding-block-end': 'auto',
++    'scroll-padding-block-start': 'auto',
++    'scroll-padding-bottom': 'auto',
++    'scroll-padding-inline': [
++        'scroll-padding-inline-start',
++        'scroll-padding-inline-end'
++    ],
++    'scroll-padding-inline-end': 'auto',
++    'scroll-padding-inline-start': 'auto',
++    'scroll-padding-left': 'auto',
++    'scroll-padding-right': 'auto',
++    'scroll-padding-top': 'auto',
++    'scroll-snap-align': 'none',
++    'scroll-snap-coordinate': 'none',
++    'scroll-snap-destination': '0px 0px',
++    'scroll-snap-points-x': 'none',
++    'scroll-snap-points-y': 'none',
++    'scroll-snap-stop': 'normal',
++    'scroll-snap-type': 'none',
++    'scroll-snap-type-x': 'none',
++    'scroll-snap-type-y': 'none',
++    'scroll-target-group': 'none',
++    'scroll-timeline': [
++        'scroll-timeline-name',
++        'scroll-timeline-axis'
++    ],
++    'scroll-timeline-axis': 'block',
++    'scroll-timeline-name': 'none',
++    'scrollbar-color': 'auto',
++    'scrollbar-gutter': 'auto',
++    'scrollbar-width': 'auto',
++    'shape-image-threshold': '0.0',
++    'shape-margin': '0',
++    'shape-outside': 'none',
++    'shape-rendering': 'auto',
++    'speak-as': 'auto',
++    'stop-color': 'black',
++    'stop-opacity': 'black',
++    'stroke': [
++        'stroke-dasharray',
++        'stroke-dashoffset',
++        'stroke-linecap',
++        'stroke-linejoin',
++        'stroke-miterlimit',
++        'stroke-opacity',
++        'stroke-width'
++    ],
++    'stroke-color': 'transparent',
++    'stroke-dasharray': 'none',
++    'stroke-dashoffset': '0',
++    'stroke-linecap': 'butt',
++    'stroke-linejoin': 'miter',
++    'stroke-miterlimit': '4',
++    'stroke-opacity': '1',
++    'stroke-width': '1px',
++    'tab-size': '8',
++    'table-layout': 'auto',
++    'text-align': 'startOrNamelessValueIfLTRRightIfRTL',
++    'text-align-last': 'auto',
++    'text-anchor': 'start',
++    'text-autospace': 'normal',
++    'text-box': 'normal',
++    'text-box-edge': 'auto',
++    'text-box-trim': 'none',
++    'text-combine-upright': 'none',
++    'text-decoration': [
++        'text-decoration-color',
++        'text-decoration-style',
++        'text-decoration-line'
++    ],
++    'text-decoration-color': 'currentcolor',
++    'text-decoration-inset': '0',
++    'text-decoration-line': 'none',
++    'text-decoration-skip': 'objects',
++    'text-decoration-skip-ink': 'auto',
++    'text-decoration-style': 'solid',
++    'text-decoration-thickness': 'auto',
++    'text-emphasis': [
++        'text-emphasis-style',
++        'text-emphasis-color'
++    ],
++    'text-emphasis-color': 'currentcolor',
++    'text-emphasis-position': 'auto',
++    'text-emphasis-style': 'none',
++    'text-indent': '0',
++    'text-justify': 'auto',
++    'text-orientation': 'mixed',
++    'text-overflow': 'clip',
++    'text-rendering': 'auto',
++    'text-shadow': 'none',
++    'text-size-adjust': 'autoForSmartphoneBrowsersSupportingInflation',
++    'text-spacing-trim': 'normal',
++    'text-transform': 'none',
++    'text-underline-offset': 'auto',
++    'text-underline-position': 'auto',
++    'text-wrap': 'wrap',
++    'text-wrap-mode': 'wrap',
++    'text-wrap-style': 'auto',
++    'timeline-scope': 'none',
++    'timeline-trigger': [
++        'timeline-trigger-name',
++        'timeline-trigger-source',
++        'timeline-trigger-range',
++        'timeline-trigger-exit-range'
++    ],
++    'timeline-trigger-name': 'none',
++    'timeline-trigger-exit-range': [
++        'timeline-trigger-exit-range-start',
++        'timeline-trigger-exit-range-end'
++    ],
++    'timeline-trigger-exit-range-end': 'auto',
++    'timeline-trigger-exit-range-start': 'auto',
++    'timeline-trigger-range': [
++        'timeline-trigger-range-start',
++        'timeline-trigger-range-end'
++    ],
++    'timeline-trigger-range-end': 'normal',
++    'timeline-trigger-range-start': 'normal',
++    'timeline-trigger-source': 'auto',
++    'top': 'auto',
++    'touch-action': 'auto',
++    'transform': 'none',
++    'transform-box': 'view-box',
++    'transform-origin': '50% 50% 0',
++    'transform-style': 'flat',
++    'transition': [
++        'transition-delay',
++        'transition-duration',
++        'transition-property',
++        'transition-timing-function',
++        'transition-behavior'
++    ],
++    'transition-behavior': 'normal',
++    'transition-delay': '0s',
++    'transition-duration': '0s',
++    'transition-property': 'all',
++    'transition-timing-function': 'ease',
++    'translate': 'none',
++    'trigger-scope': 'none',
++    'unicode-bidi': 'normal',
++    'user-select': 'auto',
++    'vector-effect': 'none',
++    'vertical-align': 'baseline',
++    'view-timeline': [
++        'view-timeline-name',
++        'view-timeline-axis'
++    ],
++    'view-timeline-axis': 'block',
++    'view-timeline-inset': 'auto',
++    'view-timeline-name': 'none',
++    'view-transition-class': 'none',
++    'view-transition-name': 'none',
++    'visibility': 'visible',
++    'white-space': 'normal',
++    'white-space-collapse': 'collapse',
++    'widows': '2',
++    'width': 'auto',
++    'will-change': 'auto',
++    'word-break': 'normal',
++    'word-spacing': 'normal',
++    'word-wrap': 'normal',
++    'writing-mode': 'horizontal-tb',
++    'x': '0',
++    'y': '0',
++    'z-index': 'auto',
++    'zoom': '1'
++};
+diff --git a/lib/lexer/shorthand.js b/lib/lexer/shorthand.js
+new file mode 100644
+index 0000000..8e7b581
+--- /dev/null
++++ b/lib/lexer/shorthand.js
+@@ -0,0 +1,971 @@
++import * as names from '../utils/names.js';
++import initialData from './initial-data.js';
++
++const { hasOwnProperty } = Object.prototype;
++
++const BOX_LONGHANDS = {
++    margin: ['margin-top', 'margin-right', 'margin-bottom', 'margin-left'],
++    padding: ['padding-top', 'padding-right', 'padding-bottom', 'padding-left'],
++    inset: ['top', 'right', 'bottom', 'left']
++};
++
++const RADIUS_LONGHANDS = [
++    'border-top-left-radius',
++    'border-top-right-radius',
++    'border-bottom-right-radius',
++    'border-bottom-left-radius'
++];
++
++const BACKGROUND_LONGHANDS = [
++    'background-image',
++    'background-position',
++    'background-size',
++    'background-repeat',
++    'background-origin',
++    'background-clip',
++    'background-attachment',
++    'background-color'
++];
++
++const FONT_LONGHANDS = [
++    'font-style',
++    'font-variant',
++    'font-weight',
++    'font-stretch',
++    'font-size',
++    'line-height',
++    'font-family'
++];
++
++const FONT_PREFIX_LONGHANDS = [
++    'font-style',
++    'font-variant',
++    'font-weight',
++    'font-stretch'
++];
++
++function define(name, kind, longhands) {
++    return {
++        name,
++        kind,
++        longhands,
++        assignOrder: longhands
++    };
++}
++
++const SHORTHANDS = Object.create(null);
++
++for (const name of Object.keys(BOX_LONGHANDS)) {
++    SHORTHANDS[name] = define(name, 'box', BOX_LONGHANDS[name]);
++}
++
++SHORTHANDS['border-radius'] = define('border-radius', 'radius', RADIUS_LONGHANDS);
++SHORTHANDS.overflow = define('overflow', 'two', ['overflow-x', 'overflow-y']);
++SHORTHANDS.gap = define('gap', 'two', ['row-gap', 'column-gap']);
++
++SHORTHANDS.border = define('border', 'components', ['border-width', 'border-style', 'border-color']);
++SHORTHANDS['border-top'] = define('border-top', 'components', ['border-top-width', 'border-top-style', 'border-top-color']);
++SHORTHANDS['border-right'] = define('border-right', 'components', ['border-right-width', 'border-right-style', 'border-right-color']);
++SHORTHANDS['border-bottom'] = define('border-bottom', 'components', ['border-bottom-width', 'border-bottom-style', 'border-bottom-color']);
++SHORTHANDS['border-left'] = define('border-left', 'components', ['border-left-width', 'border-left-style', 'border-left-color']);
++SHORTHANDS.outline = define('outline', 'components', ['outline-width', 'outline-style', 'outline-color']);
++SHORTHANDS['list-style'] = define('list-style', 'components', ['list-style-type', 'list-style-position', 'list-style-image']);
++SHORTHANDS['list-style'].assignOrder = ['list-style-position', 'list-style-type', 'list-style-image'];
++SHORTHANDS['text-decoration'] = define('text-decoration', 'components', [
++    'text-decoration-line',
++    'text-decoration-style',
++    'text-decoration-color',
++    'text-decoration-thickness'
++]);
++SHORTHANDS.flex = define('flex', 'components', ['flex-grow', 'flex-shrink', 'flex-basis']);
++SHORTHANDS['flex-flow'] = define('flex-flow', 'components', ['flex-direction', 'flex-wrap']);
++SHORTHANDS.background = define('background', 'background', BACKGROUND_LONGHANDS);
++SHORTHANDS.font = define('font', 'font', FONT_LONGHANDS);
++
++function getShorthand(propertyName) {
++    if (typeof propertyName !== 'string') {
++        return null;
++    }
++
++    const descriptor = names.property(propertyName);
++
++    return SHORTHANDS[descriptor.name] || SHORTHANDS[descriptor.basename] || null;
++}
++
++function normalizeValue(lexer, value) {
++    if (typeof value === 'string') {
++        return value;
++    }
++
++    if (value && typeof value.type === 'string' && lexer.syntax && typeof lexer.syntax.generate === 'function') {
++        return lexer.syntax.generate(value);
++    }
++
++    return null;
++}
++
++function isCssWideKeyword(lexer, value) {
++    if (typeof value !== 'string') {
++        return false;
++    }
++
++    const keyword = value.trim().toLowerCase();
++
++    return lexer.cssWideKeywords.some(name => String(name).toLowerCase() === keyword);
++}
++
++function getInitialValue(propertyName, seen) {
++    if (!hasOwnProperty.call(initialData, propertyName)) {
++        return null;
++    }
++
++    const initial = initialData[propertyName];
++
++    if (typeof initial === 'string') {
++        return initial;
++    }
++
++    if (Array.isArray(initial)) {
++        seen = seen || new Set();
++
++        if (seen.has(propertyName)) {
++            return null;
++        }
++
++        seen.add(propertyName);
++
++        for (const name of initial) {
++            const value = getInitialValue(name, seen);
++
++            if (value !== null) {
++                return value;
++            }
++        }
++    }
++
++    return null;
++}
++
++function matches(lexer, propertyName, value) {
++    if (typeof value !== 'string' || value.trim() === '') {
++        return false;
++    }
++
++    return lexer.matchProperty(propertyName, value).matched !== null;
++}
++
++/*
++ * Splits a value by a top-level delimiter (a comma or a slash). Delimiters
++ * inside functions, strings, escapes and square brackets are ignored.
++ */
++function splitTopLevel(value, delimiter) {
++    const parts = [];
++    let part = '';
++    let quote = null;
++    let escaped = false;
++    let depth = 0;
++
++    for (let i = 0; i < value.length; i++) {
++        const ch = value[i];
++
++        if (escaped) {
++            part += ch;
++            escaped = false;
++            continue;
++        }
++
++        if (ch === '\\') {
++            part += ch;
++            escaped = true;
++            continue;
++        }
++
++        if (quote !== null) {
++            part += ch;
++
++            if (ch === quote) {
++                quote = null;
++            }
++
++            continue;
++        }
++
++        if (ch === '"' || ch === '\'') {
++            quote = ch;
++            part += ch;
++            continue;
++        }
++
++        if (ch === '(' || ch === '[') {
++            depth++;
++            part += ch;
++            continue;
++        }
++
++        if (ch === ')' || ch === ']') {
++            if (depth > 0) {
++                depth--;
++            }
++
++            part += ch;
++            continue;
++        }
++
++        if (depth === 0 && ch === delimiter) {
++            parts.push(part);
++            part = '';
++            continue;
++        }
++
++        part += ch;
++    }
++
++    parts.push(part);
++
++    return parts.map(str => str.trim());
++}
++
++/*
++ * Splits a value into top-level tokens. Whitespace separates tokens and a
++ * slash is returned as a token of its own. Everything inside functions,
++ * strings, escapes and square brackets is kept intact.
++ */
++function splitTokens(value) {
++    const tokens = [];
++    let token = '';
++    let quote = null;
++    let escaped = false;
++    let depth = 0;
++
++    const flush = () => {
++        if (token !== '') {
++            tokens.push(token);
++            token = '';
++        }
++    };
++
++    for (let i = 0; i < value.length; i++) {
++        const ch = value[i];
++
++        if (escaped) {
++            token += ch;
++            escaped = false;
++            continue;
++        }
++
++        if (ch === '\\') {
++            token += ch;
++            escaped = true;
++            continue;
++        }
++
++        if (quote !== null) {
++            token += ch;
++
++            if (ch === quote) {
++                quote = null;
++            }
++
++            continue;
++        }
++
++        if (ch === '"' || ch === '\'') {
++            quote = ch;
++            token += ch;
++            continue;
++        }
++
++        if (ch === '(' || ch === '[') {
++            depth++;
++            token += ch;
++            continue;
++        }
++
++        if (ch === ')' || ch === ']') {
++            if (depth > 0) {
++                depth--;
++            }
++
++            token += ch;
++            continue;
++        }
++
++        if (depth === 0 && (ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r' || ch === '\f')) {
++            flush();
++            continue;
++        }
++
++        if (depth === 0 && ch === '/') {
++            flush();
++            tokens.push('/');
++            continue;
++        }
++
++        token += ch;
++    }
++
++    flush();
++
++    return tokens;
++}
++
++function distributeBox(values) {
++    switch (values.length) {
++        case 1:
++            return [values[0], values[0], values[0], values[0]];
++        case 2:
++            return [values[0], values[1], values[0], values[1]];
++        case 3:
++            return [values[0], values[1], values[2], values[1]];
++        case 4:
++            return values.slice();
++        default:
++            return null;
++    }
++}
++
++function fillWithInitials(lexer, longhands, values) {
++    const result = {};
++
++    for (const name of longhands) {
++        result[name] = hasOwnProperty.call(values, name)
++            ? values[name]
++            : getInitialValue(name);
++    }
++
++    return result;
++}
++
++function assignComponent(lexer, longhands, assigned, candidate) {
++    for (const name of longhands) {
++        if (hasOwnProperty.call(assigned, name)) {
++            const value = assigned[name] + ' ' + candidate;
++
++            if (matches(lexer, name, value)) {
++                return { name, value };
++            }
++        }
++    }
++
++    for (const name of longhands) {
++        if (!hasOwnProperty.call(assigned, name) && matches(lexer, name, candidate)) {
++            return { name, value: candidate };
++        }
++    }
++
++    return null;
++}
++
++function assignComponents(lexer, longhands, tokens) {
++    const assigned = Object.create(null);
++    let index = 0;
++
++    while (index < tokens.length) {
++        let matched = null;
++
++        for (let size = tokens.length - index; size >= 1; size--) {
++            matched = assignComponent(
++                lexer,
++                longhands,
++                assigned,
++                tokens.slice(index, index + size).join(' ')
++            );
++
++            if (matched !== null) {
++                index += size;
++                break;
++            }
++        }
++
++        if (matched === null) {
++            return null;
++        }
++
++        assigned[matched.name] = matched.value;
++    }
++
++    return assigned;
++}
++
++function expandBox(lexer, spec, tokens) {
++    if (tokens.includes('/')) {
++        return null;
++    }
++
++    const values = distributeBox(tokens);
++
++    if (values === null) {
++        return null;
++    }
++
++    const result = {};
++
++    for (let i = 0; i < spec.longhands.length; i++) {
++        result[spec.longhands[i]] = values[i];
++    }
++
++    return result;
++}
++
++function expandTwo(lexer, spec, tokens) {
++    if (tokens.includes('/') || tokens.length < 1 || tokens.length > 2) {
++        return null;
++    }
++
++    const first = tokens[0];
++    const second = tokens.length === 2 ? tokens[1] : first;
++
++    return {
++        [spec.longhands[0]]: first,
++        [spec.longhands[1]]: second
++    };
++}
++
++function expandRadius(lexer, spec, value) {
++    const parts = splitTopLevel(value, '/');
++
++    if (parts.length < 1 || parts.length > 2) {
++        return null;
++    }
++
++    const horizontalTokens = splitTokens(parts[0]);
++    const verticalTokens = parts.length === 2 ? splitTokens(parts[1]) : horizontalTokens;
++
++    if (horizontalTokens.includes('/') || verticalTokens.includes('/')) {
++        return null;
++    }
++
++    const horizontal = distributeBox(horizontalTokens);
++    const vertical = distributeBox(verticalTokens);
++
++    if (horizontal === null || vertical === null) {
++        return null;
++    }
++
++    const result = {};
++
++    for (let i = 0; i < spec.longhands.length; i++) {
++        result[spec.longhands[i]] = horizontal[i] === vertical[i]
++            ? horizontal[i]
++            : horizontal[i] + ' ' + vertical[i];
++    }
++
++    return result;
++}
++
++function matchesBackgroundSlot(lexer, slot, token) {
++    return matches(lexer, slot, token);
++}
++
++function parseBackgroundLayer(lexer, tokens, isFinal) {
++    const layer = Object.create(null);
++    let index = 0;
++
++    while (index < tokens.length) {
++        const token = tokens[index];
++
++        if (token === '/') {
++            if (hasOwnProperty.call(layer, 'background-size')) {
++                return null;
++            }
++
++            const size = [];
++            index++;
++
++            while (index < tokens.length && tokens[index] !== '/' && size.length < 2) {
++                const candidate = size.concat(tokens[index]).join(' ');
++
++                if (!matches(lexer, 'background-size', candidate)) {
++                    break;
++                }
++
++                size.push(tokens[index]);
++                index++;
++            }
++
++            if (size.length === 0) {
++                return null;
++            }
++
++            layer['background-size'] = size.join(' ');
++            continue;
++        }
++
++        if (!hasOwnProperty.call(layer, 'background-image') && matchesBackgroundSlot(lexer, 'background-image', token)) {
++            layer['background-image'] = token;
++            index++;
++            continue;
++        }
++
++        if (!hasOwnProperty.call(layer, 'background-attachment') && matchesBackgroundSlot(lexer, 'background-attachment', token)) {
++            layer['background-attachment'] = token;
++            index++;
++            continue;
++        }
++
++        if (!hasOwnProperty.call(layer, 'background-repeat') && matchesBackgroundSlot(lexer, 'background-repeat', token)) {
++            const repeat = [token];
++            index++;
++
++            while (index < tokens.length && tokens[index] !== '/' && repeat.length < 2) {
++                const candidate = repeat.concat(tokens[index]).join(' ');
++
++                if (!matches(lexer, 'background-repeat', candidate)) {
++                    break;
++                }
++
++                repeat.push(tokens[index]);
++                index++;
++            }
++
++            layer['background-repeat'] = repeat.join(' ');
++            continue;
++        }
++
++        if (!hasOwnProperty.call(layer, 'background-origin') && matchesBackgroundSlot(lexer, 'background-origin', token)) {
++            layer['background-origin'] = token;
++            index++;
++            continue;
++        }
++
++        if (!hasOwnProperty.call(layer, 'background-clip') && matchesBackgroundSlot(lexer, 'background-clip', token)) {
++            layer['background-clip'] = token;
++            index++;
++            continue;
++        }
++
++        if (isFinal && !hasOwnProperty.call(layer, 'background-color') && matchesBackgroundSlot(lexer, 'background-color', token)) {
++            layer['background-color'] = token;
++            index++;
++            continue;
++        }
++
++        if (!hasOwnProperty.call(layer, 'background-position') && matchesBackgroundSlot(lexer, 'background-position', token)) {
++            const position = [token];
++            index++;
++
++            while (index < tokens.length && tokens[index] !== '/' && position.length < 4) {
++                const candidate = position.concat(tokens[index]).join(' ');
++
++                if (!matches(lexer, 'background-position', candidate)) {
++                    break;
++                }
++
++                position.push(tokens[index]);
++                index++;
++            }
++
++            layer['background-position'] = position.join(' ');
++            continue;
++        }
++
++        return null;
++    }
++
++    return layer;
++}
++
++function expandBackground(lexer, spec, value) {
++    const layerValues = splitTopLevel(value, ',');
++    const layers = [];
++
++    for (let i = 0; i < layerValues.length; i++) {
++        if (layerValues[i] === '') {
++            return null;
++        }
++
++        const layer = parseBackgroundLayer(lexer, splitTokens(layerValues[i]), i === layerValues.length - 1);
++
++        if (layer === null) {
++            return null;
++        }
++
++        layers.push(layer);
++    }
++
++    if (layers.length === 0) {
++        return null;
++    }
++
++    const result = {};
++    const nonColorLonghands = spec.longhands.filter(name => name !== 'background-color');
++
++    for (const name of nonColorLonghands) {
++        result[name] = layers
++            .map(layer => hasOwnProperty.call(layer, name) ? layer[name] : getInitialValue(name))
++            .join(', ');
++    }
++
++    const lastLayer = layers[layers.length - 1];
++
++    result['background-color'] = hasOwnProperty.call(lastLayer, 'background-color')
++        ? lastLayer['background-color']
++        : getInitialValue('background-color');
++
++    // keep the canonical longhand order in the returned object
++    const ordered = {};
++
++    for (const name of spec.longhands) {
++        ordered[name] = result[name];
++    }
++
++    return ordered;
++}
++
++function expandFont(lexer, spec, value) {
++    const tokens = splitTokens(value);
++    let sizeIndex = -1;
++
++    for (let i = 0; i < tokens.length; i++) {
++        if (tokens[i] === '/') {
++            continue;
++        }
++
++        if (matches(lexer, 'font-size', tokens[i])) {
++            sizeIndex = i;
++            break;
++        }
++    }
++
++    if (sizeIndex === -1) {
++        // A system font keyword (e.g. `caption`) has no size or family
++        // components that could be mapped to the longhands separately.
++        const family = tokens.filter(token => token !== '/').join(' ');
++
++        return fillWithInitials(lexer, spec.longhands, {
++            'font-family': family
++        });
++    }
++
++    const prefix = tokens.slice(0, sizeIndex);
++    const assignedPrefix = assignComponents(lexer, FONT_PREFIX_LONGHANDS, prefix);
++
++    if (assignedPrefix === null) {
++        return null;
++    }
++
++    let lineHeight;
++    let familyStart = sizeIndex + 1;
++
++    if (tokens[familyStart] === '/') {
++        lineHeight = tokens[familyStart + 1];
++
++        if (lineHeight === undefined || lineHeight === '/') {
++            return null;
++        }
++
++        familyStart += 2;
++    }
++
++    const family = tokens.slice(familyStart).join(' ');
++
++    if (family === '') {
++        return null;
++    }
++
++    const values = {
++        ...assignedPrefix,
++        'font-size': tokens[sizeIndex],
++        'font-family': family
++    };
++
++    if (lineHeight !== undefined) {
++        values['line-height'] = lineHeight;
++    }
++
++    return fillWithInitials(lexer, spec.longhands, values);
++}
++
++function expand(lexer, propertyName, value) {
++    const spec = getShorthand(propertyName);
++
++    if (spec === null) {
++        return null;
++    }
++
++    const str = normalizeValue(lexer, value);
++
++    if (str === null || lexer.matchProperty(spec.name, value).matched === null) {
++        return null;
++    }
++
++    if (isCssWideKeyword(lexer, str)) {
++        const keyword = str.trim().toLowerCase();
++        const result = {};
++
++        for (const name of spec.longhands) {
++            result[name] = keyword;
++        }
++
++        return result;
++    }
++
++    // CSS defines these flex keywords as combinations of the longhands
++    // which can't be inferred by matching a single component.
++    if (spec.name === 'flex') {
++        switch (str.trim().toLowerCase()) {
++            case 'none':
++                return {
++                    'flex-grow': '0',
++                    'flex-shrink': '0',
++                    'flex-basis': 'auto'
++                };
++            case 'auto':
++                return {
++                    'flex-grow': '1',
++                    'flex-shrink': '1',
++                    'flex-basis': 'auto'
++                };
++        }
++    }
++
++    switch (spec.kind) {
++        case 'box': {
++            const result = expandBox(lexer, spec, splitTokens(str));
++
++            return result === null ? null : fillWithInitials(lexer, spec.longhands, result);
++        }
++
++        case 'two': {
++            const result = expandTwo(lexer, spec, splitTokens(str));
++
++            return result === null ? null : fillWithInitials(lexer, spec.longhands, result);
++        }
++
++        case 'radius':
++            return expandRadius(lexer, spec, str);
++
++        case 'components': {
++            const result = assignComponents(lexer, spec.assignOrder, splitTokens(str));
++
++            return result === null ? null : fillWithInitials(lexer, spec.longhands, result);
++        }
++
++        case 'background':
++            return expandBackground(lexer, spec, str);
++
++        case 'font':
++            return expandFont(lexer, spec, str);
++
++        default:
++            return null;
++    }
++}
++
++function getLonghandValues(spec, longhands) {
++    if (!longhands || typeof longhands !== 'object') {
++        return null;
++    }
++
++    const values = [];
++
++    for (const name of spec.longhands) {
++        if (!hasOwnProperty.call(longhands, name) || longhands[name] === undefined || longhands[name] === null) {
++            return null;
++        }
++
++        if (typeof longhands[name] !== 'string') {
++            return null;
++        }
++
++        values.push(longhands[name].trim());
++    }
++
++    return values;
++}
++
++function getCssWideResult(lexer, values) {
++    let keyword = null;
++
++    for (const value of values) {
++        if (!isCssWideKeyword(lexer, value)) {
++            if (keyword !== null) {
++                return { mismatch: true };
++            }
++
++            continue;
++        }
++
++        const current = value.trim().toLowerCase();
++
++        if (keyword === null) {
++            keyword = current;
++        } else if (keyword !== current) {
++            return { mismatch: true };
++        }
++    }
++
++    return keyword === null ? null : { keyword };
++}
++
++function compressBox(values) {
++    const [top, right, bottom, left] = values;
++
++    if (top === right && top === bottom && top === left) {
++        return top;
++    }
++
++    if (top === bottom && right === left) {
++        return top + ' ' + right;
++    }
++
++    if (right === left) {
++        return top + ' ' + right + ' ' + bottom;
++    }
++
++    return top + ' ' + right + ' ' + bottom + ' ' + left;
++}
++
++function compressTwo(values) {
++    return values[0] === values[1]
++        ? values[0]
++        : values[0] + ' ' + values[1];
++}
++
++function compressRadius(values) {
++    const horizontal = [];
++    const vertical = [];
++
++    for (const value of values) {
++        const parts = splitTokens(value);
++
++        if (parts.length < 1 || parts.length > 2 || parts.includes('/')) {
++            return null;
++        }
++
++        horizontal.push(parts[0]);
++        vertical.push(parts.length === 2 ? parts[1] : parts[0]);
++    }
++
++    const horizontalString = compressBox(horizontal);
++    const verticalString = compressBox(vertical);
++
++    return horizontalString === verticalString
++        ? horizontalString
++        : horizontalString + ' / ' + verticalString;
++}
++
++function compressComponents(spec, values, joinWithSlash) {
++    let result = '';
++
++    for (let i = 0; i < spec.longhands.length; i++) {
++        const name = spec.longhands[i];
++        const value = values[i];
++
++        if (joinWithSlash.has(name) && i > 0) {
++            result += '/' + value;
++        } else {
++            result += (result === '' ? '' : ' ') + value;
++        }
++    }
++
++    return result;
++}
++
++function compressBackground(spec, values) {
++    const nonColorLonghands = spec.longhands.filter(name => name !== 'background-color');
++    const valueMap = Object.create(null);
++
++    for (let i = 0; i < spec.longhands.length; i++) {
++        valueMap[spec.longhands[i]] = values[i];
++    }
++
++    const parts = Object.create(null);
++    let layerCount = 1;
++
++    for (const name of nonColorLonghands) {
++        parts[name] = splitTopLevel(valueMap[name], ',');
++
++        if (parts[name].length > layerCount) {
++            layerCount = parts[name].length;
++        }
++    }
++
++    if (layerCount <= 1) {
++        let result = '';
++
++        for (const name of nonColorLonghands) {
++            result += name === 'background-size'
++                ? '/' + valueMap[name]
++                : (result === '' ? '' : ' ') + valueMap[name];
++        }
++
++        return result + ' ' + valueMap['background-color'];
++    }
++
++    const layers = [];
++
++    for (let i = 0; i < layerCount; i++) {
++        let layer = '';
++
++        for (const name of nonColorLonghands) {
++            const list = parts[name];
++            const value = list.length === 0
++                ? ''
++                : list[i % list.length];
++
++            layer += name === 'background-size'
++                ? '/' + value
++                : (layer === '' ? '' : ' ') + value;
++        }
++
++        if (i === layerCount - 1) {
++            layer += ' ' + valueMap['background-color'];
++        }
++
++        layers.push(layer);
++    }
++
++    return layers.join(', ');
++}
++
++function compress(lexer, propertyName, longhands) {
++    const spec = getShorthand(propertyName);
++
++    if (spec === null) {
++        return null;
++    }
++
++    const values = getLonghandValues(spec, longhands);
++
++    if (values === null) {
++        return null;
++    }
++
++    const cssWide = getCssWideResult(lexer, values);
++
++    if (cssWide !== null) {
++        return cssWide.mismatch ? null : cssWide.keyword;
++    }
++
++    switch (spec.kind) {
++        case 'box':
++            return compressBox(values);
++
++        case 'two':
++            return compressTwo(values);
++
++        case 'radius':
++            return compressRadius(values);
++
++        case 'components':
++            return compressComponents(spec, values, new Set());
++
++        case 'font':
++            return compressComponents(spec, values, new Set(['line-height']));
++
++        case 'background':
++            return compressBackground(spec, values);
++
++        default:
++            return null;
++    }
++}
++
++export function expandShorthand(lexer, propertyName, value) {
++    return expand(lexer, propertyName, value);
++}
++
++export function compressShorthand(lexer, propertyName, longhands) {
++    return compress(lexer, propertyName, longhands);
++}

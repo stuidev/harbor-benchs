@@ -1,0 +1,23 @@
+{
+  "llm": {
+    "provider": "codex",
+    "model": "gpt-6-luna"
+  },
+  "loop": {
+    "max_turns": 500,
+    "max_tool_calls": 20
+  },
+  "tools": {
+    "shell": {
+      "allowed_paths": [
+        "/"
+      ],
+      "allowlist_enabled": false
+    },
+    "files": {
+      "all": [
+        "/"
+      ]
+    }
+  }
+}

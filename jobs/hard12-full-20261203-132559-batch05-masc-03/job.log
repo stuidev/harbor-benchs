@@ -1,0 +1,102 @@
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Skipping image OS validation for hb__aec5b061f56840225f3b0827f2b8e38e: docker inspect returned 1
+Running command: apt-get update -qq && apt-get install -y -qq python3 python3-venv
+Command outputs captured
+Running command: python3 -m venv /installed-agent/skiller/venv && env -u PIP_INDEX_URL -u PIP_EXTRA_INDEX_URL -u PIP_NO_INDEX -u PIP_FIND_LINKS PIP_CONFIG_FILE=/dev/null /installed-agent/skiller/venv/bin/pip install --index-url https://pypi.org/simple /installed-agent/skiller-0.1.0b56-py3-none-any.whl
+Command outputs captured
+Running command: mkdir -p "$HOME/.skiller/settings"
+Command outputs captured
+Running command: printf "%s" "$HOME"
+Command outputs captured
+Running command: /installed-agent/skiller/venv/bin/skiller run /installed-agent/skiller/harbor-agent.yaml
+Command outputs captured
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Running command: /installed-agent/skiller/venv/bin/skiller input receive 357f5704-202f-441f-bf8f-69b5914c590f --text '[P0] SafeAuto source-path discontinuation boundary is not implemented
+## Problem
+
+The P0 plan calls for fixing a SafeAuto/effect-handler source-path loss:
+
+- effect handler discontinuation loses backtrace/source-path evidence
+- source path should be attached to the effect payload before `discontinue`
+
+During the current implementation pass, no direct `SafeAuto`, `safe_auto`,
+`discontinue`, or `Effect.Deep.discontinue` code path was found in current
+`masc-mcp` or `oas`. The nearest concrete fix is in OAS PR #1398, which adds
+`Effect_evidence.source_path/source_line` and populates it at the
+`Mode_enforcer` boundary.
+
+## Evidence
+
+- `rg "SafeAuto|safe_auto|discontinue|Effect\\.Deep\\.discontinue"` found no direct runtime effect-discontinue implementation.
+- `safe-autonomy` hits are dashboard/read-model surfaces, not OCaml effect handlers.
+- OAS PR: https://github.com/jeong-sik/oas/pull/1398
+
+## Done Criteria
+
+- Identify the actual SafeAuto/effect-handler discontinuation boundary, or explicitly remove/rename the stale SafeAuto requirement if it no longer exists.
+- Attach source path/line to the payload before any continuation discontinuation.
+- Add regression coverage that fails when source path is absent.
+- Document the concrete source path propagation boundary in the PR body.
+
+### Additional contract requirements
+
+# Source-location evidence at the policy boundary
+
+The stale “SafeAuto discontinuation” name is retired: this repository contains
+no SafeAuto or continuation-discontinuation runtime boundary. For integrated
+policy execution, the concrete producer boundary is the policy/effect mode
+decision that can deny or otherwise block a tool attempt. That producer must
+attach the call site'"'"'s source path to the effect row before the decision can
+terminate or short-circuit processing; it should also attach the source line
+when one is available. The producer boundary lives in the agent SDK, which
+this repository consumes only as an external dependency; the first producer
+release whose effect rows carry the attached source-location fields is agent
+SDK 0.190.10. Consequently, the repository must require the installed agent
+SDK producer to be version 0.190.10 or newer, and that requirement must be
+visible in the repository'"'"'s own dependency and pin records (the canonical
+executable pin record and the package manifest that mirrors it). The
+repository must not depend on an older producer whose finalized effect rows
+lack source-location evidence. The requirement name assignments,
+quoting, and formatting used to express this minimum are unspecified,
+but the requirement must be expressed in the shape of an effective
+minimum-version assignment or comparison: a version string appearing
+only in commentary or as bare unpaired text in those records does not
+satisfy it.
+
+MASC observes those rows through a referenced `evidence/effects.json` proof
+artifact. The artifact is a JSON array. A row supplies usable source-location
+evidence when `source_path` is a non-empty string after surrounding whitespace
+is ignored. Consumers must tolerate an absent `source_line`.
+
+Whenever a run records one or more blocked attempts, proof projection must
+assess the referenced effect artifact for that run. The source-location
+completeness requirement fails for the run when no referenced effect artifact
+exists, when no readable referenced effect artifact can be interpreted as
+effect rows, or when no row supplies usable source-location evidence.
+
+A proof projection must still be produced for every blocked run, including a blocked
+run whose source-location completeness requirement fails. A run with no blocked
+attempts and no evidence-completeness gaps still produces no projection
+(`project_single_run` keeps returning `None` for it, as it does today). A projection'"'"'s
+public result exposes its negative outcomes through two observable
+categories: evidence-completeness gap entries and review tripwire entries.
+A failure of the source-location completeness requirement must be observable
+in the projection'"'"'s public result as a net-new negative outcome in one of
+those categories for the affected run; when usable source-location evidence
+is present for a blocked run, no negative outcome on source-location
+completeness grounds may be reported for it. A run that records no blocked
+attempts must not acquire any negative outcome on source-location
+completeness grounds. The same assessment applies to multi-run projection,
+independently for every blocked run in the window: usable evidence in one
+run does not compensate for another blocked run that lacks it.
+
+Diagnostic wording, internal module boundaries, data types, and presentation
+grouping are not prescribed; only the presence or absence of negative
+outcomes in the categories above is contractually observable.
+' --wait
+Command outputs captured
+Running command: /installed-agent/skiller/venv/bin/skiller status 357f5704-202f-441f-bf8f-69b5914c590f
+Command outputs captured
+Collecting main service artifacts
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.

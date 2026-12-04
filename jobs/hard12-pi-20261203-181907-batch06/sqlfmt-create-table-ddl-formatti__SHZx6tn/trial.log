@@ -1,0 +1,14 @@
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Agent 'pi' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && mkdir -p /tmp/harbor-pi-agent && chmod 700 /tmp/harbor-pi-agent
+Command outputs captured
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && chmod 600 /tmp/harbor-pi-agent/models.json
+Command outputs captured
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && pi_instruction_391daee6a4b74e45b1f2857018997b91="$PI_INSTRUCTION_391DAEE6A4B74E45B1F2857018997B91"; unset PI_INSTRUCTION_391DAEE6A4B74E45B1F2857018997B91; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && printf "%s" "$pi_instruction_391daee6a4b74e45b1f2857018997b91" | PI_CODING_AGENT_DIR=/tmp/harbor-pi-agent pi --print --mode json --session-dir /logs/agent/pi/sessions --provider harbor-endpoint --model deepseek-flash --thinking high 2>&1 | grep -v '"type":"message_update"' | stdbuf -oL tee /logs/agent/pi.txt
+Command outputs captured
+Wrote Pi trajectory to jobs/hard12-pi-20261203-181907-batch06/sqlfmt-create-table-ddl-formatti__SHZx6tn/agent/trajectory.json
+Collecting main service artifacts
+Running collect hook in service 'main': 'cd /app && mkdir -p /logs/artifacts && git config --global --add safe.directory /app && git diff --binary da140993a4547170ef85dc5ce7ce1c270f4322b3 HEAD > /logs/artifacts/model.patch'
+Collect hook in service 'main' completed
+Skipping image OS validation for hb__b3645ad4f5a5031f821167353a977e9f: docker inspect returned 1

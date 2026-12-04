@@ -1,0 +1,65 @@
+{
+  "collected_at": "2026-12-03T18:23:06.570146+00:00",
+  "note": "Recibida notificación con texto esperado, pero registro alarma FAILED database is locked; origen exacto de notificación no confirmado",
+  "status": {
+    "run_id": "f1fc74ee-6f8e-475e-bd2b-fcf69c9d359a",
+    "status": "FAILED",
+    "wait_type": "none",
+    "prompt": "",
+    "last_event_sequence": 4,
+    "last_event_type": "RUN_FINISHED"
+  },
+  "logs": [
+    {
+      "sequence": 1,
+      "id": "13124798-7b3e-4ee5-80b7-5b283c83e873",
+      "run_id": "f1fc74ee-6f8e-475e-bd2b-fcf69c9d359a",
+      "type": "RUN_CREATE",
+      "created_at": "2026-12-03 18:19:20",
+      "step_id": null,
+      "step_type": null,
+      "agent_sequence": null,
+      "payload": {
+        "flow_path": "/home/max/develop/harbor-hard12/agents/alarm/alarm.yaml"
+      }
+    },
+    {
+      "sequence": 2,
+      "id": "aab3b005-c8b8-4870-8990-6eaab28bbe64",
+      "run_id": "f1fc74ee-6f8e-475e-bd2b-fcf69c9d359a",
+      "type": "STEP_STARTED",
+      "created_at": "2026-12-03 18:19:22",
+      "step_id": "schedule",
+      "step_type": "shell",
+      "agent_sequence": null,
+      "payload": {}
+    },
+    {
+      "sequence": 3,
+      "id": "e2c15904-d565-4b08-aabc-384be95e3fa2",
+      "run_id": "f1fc74ee-6f8e-475e-bd2b-fcf69c9d359a",
+      "type": "STEP_ERROR",
+      "created_at": "2026-12-03 18:19:44",
+      "step_id": "schedule",
+      "step_type": "shell",
+      "agent_sequence": null,
+      "payload": {
+        "error": "database is locked"
+      }
+    },
+    {
+      "sequence": 4,
+      "id": "47aecb08-6bdd-4f34-a9a2-7b66db25c4dd",
+      "run_id": "f1fc74ee-6f8e-475e-bd2b-fcf69c9d359a",
+      "type": "RUN_FINISHED",
+      "created_at": "2026-12-03 18:19:44",
+      "step_id": null,
+      "step_type": null,
+      "agent_sequence": null,
+      "payload": {
+        "status": "FAILED",
+        "error": "database is locked"
+      }
+    }
+  ]
+}

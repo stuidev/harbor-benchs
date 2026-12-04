@@ -1,0 +1,749 @@
+[verifier] model.patch applied (40068 bytes)
+[verifier] Resetting files touched by test.patch
+[verifier] Applying test.patch
+go-ctrf-json-reporter: successfully written ctrf json to /logs/verifier/base-ctrf.json
+go-ctrf-json-reporter: successfully written ctrf json to /logs/verifier/new-ctrf.json
+===== raw suite output: run.log =====
+{"Time":"2026-12-03T12:35:08.769113704Z","Action":"start","Package":"github.com/muesli/termenv"}
+{"Time":"2026-12-03T12:35:08.769292673Z","Action":"start","Package":"github.com/muesli/termenv/ansi"}
+{"Time":"2026-12-03T12:35:08.772133555Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTruncateANSIWrappersRegression"}
+{"Time":"2026-12-03T12:35:08.772169256Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTruncateANSIWrappersRegression","Output":"=== RUN   TestTruncateANSIWrappersRegression\n"}
+{"Time":"2026-12-03T12:35:08.77224011Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTruncateANSIWrappersRegression","Output":"--- PASS: TestTruncateANSIWrappersRegression (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77224715Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTruncateANSIWrappersRegression","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772255521Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression"}
+{"Time":"2026-12-03T12:35:08.772266771Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression","Output":"=== RUN   TestStylePreserveResetsRegression\n"}
+{"Time":"2026-12-03T12:35:08.772272272Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/without_preserve"}
+{"Time":"2026-12-03T12:35:08.772277272Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/without_preserve","Output":"=== RUN   TestStylePreserveResetsRegression/without_preserve\n"}
+{"Time":"2026-12-03T12:35:08.772290642Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/without_preserve","Output":"--- PASS: TestStylePreserveResetsRegression/without_preserve (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772296803Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/without_preserve","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772303993Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/with_preserve"}
+{"Time":"2026-12-03T12:35:08.772308883Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/with_preserve","Output":"=== RUN   TestStylePreserveResetsRegression/with_preserve\n"}
+{"Time":"2026-12-03T12:35:08.772317384Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/with_preserve","Output":"--- PASS: TestStylePreserveResetsRegression/with_preserve (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772323724Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/with_preserve","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772329844Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/reset_run"}
+{"Time":"2026-12-03T12:35:08.772334445Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/reset_run","Output":"=== RUN   TestStylePreserveResetsRegression/reset_run\n"}
+{"Time":"2026-12-03T12:35:08.772342975Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/reset_run","Output":"--- PASS: TestStylePreserveResetsRegression/reset_run (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772362176Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/reset_run","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772369317Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/multiple_styles"}
+{"Time":"2026-12-03T12:35:08.772374107Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/multiple_styles","Output":"=== RUN   TestStylePreserveResetsRegression/multiple_styles\n"}
+{"Time":"2026-12-03T12:35:08.772380717Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/multiple_styles","Output":"--- PASS: TestStylePreserveResetsRegression/multiple_styles (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772387487Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/multiple_styles","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772406868Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/ascii"}
+{"Time":"2026-12-03T12:35:08.772411819Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/ascii","Output":"=== RUN   TestStylePreserveResetsRegression/ascii\n"}
+{"Time":"2026-12-03T12:35:08.772418339Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/ascii","Output":"--- PASS: TestStylePreserveResetsRegression/ascii (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772432409Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression/ascii","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77244123Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression","Output":"--- PASS: TestStylePreserveResetsRegression (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77244727Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStylePreserveResetsRegression","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772457191Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression"}
+{"Time":"2026-12-03T12:35:08.772461831Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression","Output":"=== RUN   TestStyleTruncateRegression\n"}
+{"Time":"2026-12-03T12:35:08.772470951Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/fits"}
+{"Time":"2026-12-03T12:35:08.772475542Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/fits","Output":"=== RUN   TestStyleTruncateRegression/fits\n"}
+{"Time":"2026-12-03T12:35:08.772486032Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/fits","Output":"--- PASS: TestStyleTruncateRegression/fits (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772489252Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/fits","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772492172Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/plain"}
+{"Time":"2026-12-03T12:35:08.772494853Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/plain","Output":"=== RUN   TestStyleTruncateRegression/plain\n"}
+{"Time":"2026-12-03T12:35:08.772501693Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/plain","Output":"--- PASS: TestStyleTruncateRegression/plain (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772504773Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/plain","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772507623Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/styled"}
+{"Time":"2026-12-03T12:35:08.772510244Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/styled","Output":"=== RUN   TestStyleTruncateRegression/styled\n"}
+{"Time":"2026-12-03T12:35:08.772513614Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/styled","Output":"--- PASS: TestStyleTruncateRegression/styled (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772523544Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/styled","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772526324Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/styled_with_tail"}
+{"Time":"2026-12-03T12:35:08.772528604Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/styled_with_tail","Output":"=== RUN   TestStyleTruncateRegression/styled_with_tail\n"}
+{"Time":"2026-12-03T12:35:08.772531965Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/styled_with_tail","Output":"--- PASS: TestStyleTruncateRegression/styled_with_tail (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772539855Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/styled_with_tail","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772542745Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/preserve_resets_option"}
+{"Time":"2026-12-03T12:35:08.772545115Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/preserve_resets_option","Output":"=== RUN   TestStyleTruncateRegression/preserve_resets_option\n"}
+{"Time":"2026-12-03T12:35:08.772548565Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/preserve_resets_option","Output":"--- PASS: TestStyleTruncateRegression/preserve_resets_option (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772551695Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/preserve_resets_option","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772554496Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/ascii_drops_tail"}
+{"Time":"2026-12-03T12:35:08.772556836Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/ascii_drops_tail","Output":"=== RUN   TestStyleTruncateRegression/ascii_drops_tail\n"}
+{"Time":"2026-12-03T12:35:08.772560146Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/ascii_drops_tail","Output":"--- PASS: TestStyleTruncateRegression/ascii_drops_tail (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772563146Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression/ascii_drops_tail","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772566566Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression","Output":"--- PASS: TestStyleTruncateRegression (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772569476Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStyleTruncateRegression","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772574177Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestOutputTruncateRegression"}
+{"Time":"2026-12-03T12:35:08.772576797Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestOutputTruncateRegression","Output":"=== RUN   TestOutputTruncateRegression\n"}
+{"Time":"2026-12-03T12:35:08.772580247Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestOutputTruncateRegression","Output":"--- PASS: TestOutputTruncateRegression (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772582967Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestOutputTruncateRegression","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772585847Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression"}
+{"Time":"2026-12-03T12:35:08.772588557Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression","Output":"=== RUN   TestTemplateFuncsTruncateRegression\n"}
+{"Time":"2026-12-03T12:35:08.772591377Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_ansi"}
+{"Time":"2026-12-03T12:35:08.772595738Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_ansi","Output":"=== RUN   TestTemplateFuncsTruncateRegression/truncate_ansi\n"}
+{"Time":"2026-12-03T12:35:08.772603178Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_ansi","Output":"--- PASS: TestTemplateFuncsTruncateRegression/truncate_ansi (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772606738Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_ansi","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772610609Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_ansi_styled"}
+{"Time":"2026-12-03T12:35:08.772613449Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_ansi_styled","Output":"=== RUN   TestTemplateFuncsTruncateRegression/truncate_ansi_styled\n"}
+{"Time":"2026-12-03T12:35:08.772700113Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_ansi_styled","Output":"--- PASS: TestTemplateFuncsTruncateRegression/truncate_ansi_styled (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772719034Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_ansi_styled","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772727074Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_ascii"}
+{"Time":"2026-12-03T12:35:08.772732595Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_ascii","Output":"=== RUN   TestTemplateFuncsTruncateRegression/truncate_ascii\n"}
+{"Time":"2026-12-03T12:35:08.772743325Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_ascii","Output":"--- PASS: TestTemplateFuncsTruncateRegression/truncate_ascii (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772750716Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_ascii","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772756936Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_without_tail"}
+{"Time":"2026-12-03T12:35:08.772762056Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_without_tail","Output":"=== RUN   TestTemplateFuncsTruncateRegression/truncate_without_tail\n"}
+{"Time":"2026-12-03T12:35:08.772771597Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_without_tail","Output":"--- PASS: TestTemplateFuncsTruncateRegression/truncate_without_tail (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772778107Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression/truncate_without_tail","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772786367Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression","Output":"--- PASS: TestTemplateFuncsTruncateRegression (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772792518Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncsTruncateRegression","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772798628Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestOutputTemplateFuncsTruncateRegression"}
+{"Time":"2026-12-03T12:35:08.772804508Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestOutputTemplateFuncsTruncateRegression","Output":"=== RUN   TestOutputTemplateFuncsTruncateRegression\n"}
+{"Time":"2026-12-03T12:35:08.772812639Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestOutputTemplateFuncsTruncateRegression/preserve_resets"}
+{"Time":"2026-12-03T12:35:08.772821129Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestOutputTemplateFuncsTruncateRegression/preserve_resets","Output":"=== RUN   TestOutputTemplateFuncsTruncateRegression/preserve_resets\n"}
+{"Time":"2026-12-03T12:35:08.772832809Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestOutputTemplateFuncsTruncateRegression/preserve_resets","Output":"--- PASS: TestOutputTemplateFuncsTruncateRegression/preserve_resets (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77283946Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestOutputTemplateFuncsTruncateRegression/preserve_resets","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.7728455Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestOutputTemplateFuncsTruncateRegression/plain"}
+{"Time":"2026-12-03T12:35:08.77285113Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestOutputTemplateFuncsTruncateRegression/plain","Output":"=== RUN   TestOutputTemplateFuncsTruncateRegression/plain\n"}
+{"Time":"2026-12-03T12:35:08.772861401Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestOutputTemplateFuncsTruncateRegression/plain","Output":"--- PASS: TestOutputTemplateFuncsTruncateRegression/plain (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772867661Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestOutputTemplateFuncsTruncateRegression/plain","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772874331Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestOutputTemplateFuncsTruncateRegression","Output":"--- PASS: TestOutputTemplateFuncsTruncateRegression (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772880252Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestOutputTemplateFuncsTruncateRegression","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772888322Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestXTermColor"}
+{"Time":"2026-12-03T12:35:08.772894652Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor","Output":"=== RUN   TestXTermColor\n"}
+{"Time":"2026-12-03T12:35:08.772909903Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#00"}
+{"Time":"2026-12-03T12:35:08.772915674Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#00","Output":"=== RUN   TestXTermColor/#00\n"}
+{"Time":"2026-12-03T12:35:08.772923204Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#00","Output":"--- PASS: TestXTermColor/#00 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772929214Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#00","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772935054Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#01"}
+{"Time":"2026-12-03T12:35:08.772939855Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#01","Output":"=== RUN   TestXTermColor/#01\n"}
+{"Time":"2026-12-03T12:35:08.772948765Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#01","Output":"--- PASS: TestXTermColor/#01 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.772986147Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#01","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.772991837Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#02"}
+{"Time":"2026-12-03T12:35:08.772997018Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#02","Output":"=== RUN   TestXTermColor/#02\n"}
+{"Time":"2026-12-03T12:35:08.773006448Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#02","Output":"--- PASS: TestXTermColor/#02 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773014438Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#02","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773029309Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#03"}
+{"Time":"2026-12-03T12:35:08.77303655Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#03","Output":"=== RUN   TestXTermColor/#03\n"}
+{"Time":"2026-12-03T12:35:08.77304712Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#03","Output":"--- PASS: TestXTermColor/#03 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773057111Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#03","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773065491Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#04"}
+{"Time":"2026-12-03T12:35:08.773073272Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#04","Output":"=== RUN   TestXTermColor/#04\n"}
+{"Time":"2026-12-03T12:35:08.773085082Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#04","Output":"--- PASS: TestXTermColor/#04 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773094293Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#04","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773102023Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#05"}
+{"Time":"2026-12-03T12:35:08.773108453Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#05","Output":"=== RUN   TestXTermColor/#05\n"}
+{"Time":"2026-12-03T12:35:08.773119964Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#05","Output":"--- PASS: TestXTermColor/#05 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773132264Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#05","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773141045Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#06"}
+{"Time":"2026-12-03T12:35:08.773148505Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#06","Output":"=== RUN   TestXTermColor/#06\n"}
+{"Time":"2026-12-03T12:35:08.773158886Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#06","Output":"--- PASS: TestXTermColor/#06 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773167806Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestXTermColor/#06","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773174286Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestXTermColor","Output":"--- PASS: TestXTermColor (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773181097Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestXTermColor","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773186727Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestReset"}
+{"Time":"2026-12-03T12:35:08.773192527Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestReset","Output":"=== RUN   TestReset\n"}
+{"Time":"2026-12-03T12:35:08.773199028Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestReset","Output":"--- PASS: TestReset (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773212668Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestReset","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773219599Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestSetForegroundColor"}
+{"Time":"2026-12-03T12:35:08.773225669Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestSetForegroundColor","Output":"=== RUN   TestSetForegroundColor\n"}
+{"Time":"2026-12-03T12:35:08.77324649Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression"}
+{"Time":"2026-12-03T12:35:08.77325519Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression","Output":"=== RUN   TestTokenizeRegression\n"}
+{"Time":"2026-12-03T12:35:08.773285122Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/empty"}
+{"Time":"2026-12-03T12:35:08.773290272Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/empty","Output":"=== RUN   TestTokenizeRegression/empty\n"}
+{"Time":"2026-12-03T12:35:08.773300483Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/empty","Output":"--- PASS: TestTokenizeRegression/empty (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773309393Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/empty","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773315204Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/text"}
+{"Time":"2026-12-03T12:35:08.773320994Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/text","Output":"=== RUN   TestTokenizeRegression/text\n"}
+{"Time":"2026-12-03T12:35:08.773327674Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/text","Output":"--- PASS: TestTokenizeRegression/text (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773334385Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/text","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773339975Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/sgr_and_reset"}
+{"Time":"2026-12-03T12:35:08.773347505Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/sgr_and_reset","Output":"=== RUN   TestTokenizeRegression/sgr_and_reset\n"}
+{"Time":"2026-12-03T12:35:08.773360186Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/sgr_and_reset","Output":"--- PASS: TestTokenizeRegression/sgr_and_reset (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773371246Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/sgr_and_reset","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773382867Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/reset_variants"}
+{"Time":"2026-12-03T12:35:08.773405768Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/reset_variants","Output":"=== RUN   TestTokenizeRegression/reset_variants\n"}
+{"Time":"2026-12-03T12:35:08.773417029Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/reset_variants","Output":"--- PASS: TestTokenizeRegression/reset_variants (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773427069Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/reset_variants","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773432859Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/non_reset_sgr"}
+{"Time":"2026-12-03T12:35:08.7734385Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/non_reset_sgr","Output":"=== RUN   TestTokenizeRegression/non_reset_sgr\n"}
+{"Time":"2026-12-03T12:35:08.77344557Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/non_reset_sgr","Output":"--- PASS: TestTokenizeRegression/non_reset_sgr (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77345258Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/non_reset_sgr","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773458211Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/hyperlink"}
+{"Time":"2026-12-03T12:35:08.773463981Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/hyperlink","Output":"=== RUN   TestTokenizeRegression/hyperlink\n"}
+{"Time":"2026-12-03T12:35:08.773470561Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/hyperlink","Output":"--- PASS: TestTokenizeRegression/hyperlink (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773477592Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/hyperlink","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773483112Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/hyperlink_bel"}
+{"Time":"2026-12-03T12:35:08.773488802Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/hyperlink_bel","Output":"=== RUN   TestTokenizeRegression/hyperlink_bel\n"}
+{"Time":"2026-12-03T12:35:08.773495562Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/hyperlink_bel","Output":"--- PASS: TestTokenizeRegression/hyperlink_bel (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773502493Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/hyperlink_bel","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773508133Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/stray_escape"}
+{"Time":"2026-12-03T12:35:08.773514133Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/stray_escape","Output":"=== RUN   TestTokenizeRegression/stray_escape\n"}
+{"Time":"2026-12-03T12:35:08.773520764Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/stray_escape","Output":"--- PASS: TestTokenizeRegression/stray_escape (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773527074Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/stray_escape","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773539355Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/incomplete_csi"}
+{"Time":"2026-12-03T12:35:08.773546675Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/incomplete_csi","Output":"=== RUN   TestTokenizeRegression/incomplete_csi\n"}
+{"Time":"2026-12-03T12:35:08.773557405Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/incomplete_csi","Output":"--- PASS: TestTokenizeRegression/incomplete_csi (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773566616Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/incomplete_csi","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773574606Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/escape_before_rune"}
+{"Time":"2026-12-03T12:35:08.773582427Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/escape_before_rune","Output":"=== RUN   TestTokenizeRegression/escape_before_rune\n"}
+{"Time":"2026-12-03T12:35:08.773591387Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/escape_before_rune","Output":"--- PASS: TestTokenizeRegression/escape_before_rune (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773598387Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/escape_before_rune","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773604498Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/other_escapes"}
+{"Time":"2026-12-03T12:35:08.773610268Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/other_escapes","Output":"=== RUN   TestTokenizeRegression/other_escapes\n"}
+{"Time":"2026-12-03T12:35:08.773617108Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/other_escapes","Output":"--- PASS: TestTokenizeRegression/other_escapes (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773624049Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression/other_escapes","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773630449Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression","Output":"--- PASS: TestTokenizeRegression (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773637Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTokenizeRegression","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77364278Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestIsResetSequenceRegression"}
+{"Time":"2026-12-03T12:35:08.77365026Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestIsResetSequenceRegression","Output":"=== RUN   TestIsResetSequenceRegression\n"}
+{"Time":"2026-12-03T12:35:08.773656841Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestIsResetSequenceRegression","Output":"--- PASS: TestIsResetSequenceRegression (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773663401Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestIsResetSequenceRegression","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773669031Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestStripANSIRegression"}
+{"Time":"2026-12-03T12:35:08.773674861Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestStripANSIRegression","Output":"=== RUN   TestStripANSIRegression\n"}
+{"Time":"2026-12-03T12:35:08.773683462Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestStripANSIRegression","Output":"--- PASS: TestStripANSIRegression (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773690262Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestStripANSIRegression","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773700703Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestANSIWidthRegression"}
+{"Time":"2026-12-03T12:35:08.773710023Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestANSIWidthRegression","Output":"=== RUN   TestANSIWidthRegression\n"}
+{"Time":"2026-12-03T12:35:08.773719484Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestANSIWidthRegression","Output":"--- PASS: TestANSIWidthRegression (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773728804Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestANSIWidthRegression","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773736665Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestHasANSIRegression"}
+{"Time":"2026-12-03T12:35:08.773744385Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestHasANSIRegression","Output":"=== RUN   TestHasANSIRegression\n"}
+{"Time":"2026-12-03T12:35:08.773753515Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestHasANSIRegression","Output":"--- PASS: TestHasANSIRegression (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773760256Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestHasANSIRegression","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773765936Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression"}
+{"Time":"2026-12-03T12:35:08.773771116Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression","Output":"=== RUN   TestTruncateANSIRegression\n"}
+{"Time":"2026-12-03T12:35:08.773777736Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/fits"}
+{"Time":"2026-12-03T12:35:08.773782667Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/fits","Output":"=== RUN   TestTruncateANSIRegression/fits\n"}
+{"Time":"2026-12-03T12:35:08.773790307Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/fits","Output":"--- PASS: TestTruncateANSIRegression/fits (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773796448Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/fits","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773802868Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/plain"}
+{"Time":"2026-12-03T12:35:08.773807708Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/plain","Output":"=== RUN   TestTruncateANSIRegression/plain\n"}
+{"Time":"2026-12-03T12:35:08.773816149Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/plain","Output":"--- PASS: TestTruncateANSIRegression/plain (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773822359Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/plain","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773828939Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/tail"}
+{"Time":"2026-12-03T12:35:08.773833759Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/tail","Output":"=== RUN   TestTruncateANSIRegression/tail\n"}
+{"Time":"2026-12-03T12:35:08.77384108Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/tail","Output":"--- PASS: TestTruncateANSIRegression/tail (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77384695Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/tail","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77385329Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/zero_width"}
+{"Time":"2026-12-03T12:35:08.773860701Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/zero_width","Output":"=== RUN   TestTruncateANSIRegression/zero_width\n"}
+{"Time":"2026-12-03T12:35:08.773867611Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/zero_width","Output":"--- PASS: TestTruncateANSIRegression/zero_width (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773877281Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/zero_width","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773885502Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/sgr"}
+{"Time":"2026-12-03T12:35:08.773893652Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/sgr","Output":"=== RUN   TestTruncateANSIRegression/sgr\n"}
+{"Time":"2026-12-03T12:35:08.773911633Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/sgr","Output":"--- PASS: TestTruncateANSIRegression/sgr (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773921004Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/sgr","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773926944Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/sgr_tail"}
+{"Time":"2026-12-03T12:35:08.773934434Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/sgr_tail","Output":"=== RUN   TestTruncateANSIRegression/sgr_tail\n"}
+{"Time":"2026-12-03T12:35:08.773941305Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/sgr_tail","Output":"--- PASS: TestTruncateANSIRegression/sgr_tail (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773948045Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/sgr_tail","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773953825Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/unterminated_style"}
+{"Time":"2026-12-03T12:35:08.773959776Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/unterminated_style","Output":"=== RUN   TestTruncateANSIRegression/unterminated_style\n"}
+{"Time":"2026-12-03T12:35:08.773966636Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/unterminated_style","Output":"--- PASS: TestTruncateANSIRegression/unterminated_style (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.773973336Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/unterminated_style","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.773979117Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/wide_runes"}
+{"Time":"2026-12-03T12:35:08.773986607Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/wide_runes","Output":"=== RUN   TestTruncateANSIRegression/wide_runes\n"}
+{"Time":"2026-12-03T12:35:08.773993377Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/wide_runes","Output":"--- PASS: TestTruncateANSIRegression/wide_runes (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774000007Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/wide_runes","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774005608Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/zero_width_space"}
+{"Time":"2026-12-03T12:35:08.774011478Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/zero_width_space","Output":"=== RUN   TestTruncateANSIRegression/zero_width_space\n"}
+{"Time":"2026-12-03T12:35:08.774018239Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/zero_width_space","Output":"--- PASS: TestTruncateANSIRegression/zero_width_space (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774024929Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/zero_width_space","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774030629Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/open_hyperlink"}
+{"Time":"2026-12-03T12:35:08.774035709Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/open_hyperlink","Output":"=== RUN   TestTruncateANSIRegression/open_hyperlink\n"}
+{"Time":"2026-12-03T12:35:08.77404752Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/open_hyperlink","Output":"--- PASS: TestTruncateANSIRegression/open_hyperlink (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774070221Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/open_hyperlink","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774088262Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/preserve_resets"}
+{"Time":"2026-12-03T12:35:08.774095502Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/preserve_resets","Output":"=== RUN   TestTruncateANSIRegression/preserve_resets\n"}
+{"Time":"2026-12-03T12:35:08.774103463Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/preserve_resets","Output":"--- PASS: TestTruncateANSIRegression/preserve_resets (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774110483Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/preserve_resets","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774117373Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/preserve_resets_run"}
+{"Time":"2026-12-03T12:35:08.774123254Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/preserve_resets_run","Output":"=== RUN   TestTruncateANSIRegression/preserve_resets_run\n"}
+{"Time":"2026-12-03T12:35:08.774131534Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/preserve_resets_run","Output":"--- PASS: TestTruncateANSIRegression/preserve_resets_run (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774138465Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/preserve_resets_run","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774144935Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/preserve_disabled"}
+{"Time":"2026-12-03T12:35:08.774150805Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/preserve_disabled","Output":"=== RUN   TestTruncateANSIRegression/preserve_disabled\n"}
+{"Time":"2026-12-03T12:35:08.774158366Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/preserve_disabled","Output":"--- PASS: TestTruncateANSIRegression/preserve_disabled (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774165316Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/preserve_disabled","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774171936Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/truncated_without_styles"}
+{"Time":"2026-12-03T12:35:08.774178247Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/truncated_without_styles","Output":"=== RUN   TestTruncateANSIRegression/truncated_without_styles\n"}
+{"Time":"2026-12-03T12:35:08.774186277Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/truncated_without_styles","Output":"--- PASS: TestTruncateANSIRegression/truncated_without_styles (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774193267Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/truncated_without_styles","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774199868Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/tail_wider_than_width"}
+{"Time":"2026-12-03T12:35:08.774206078Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/tail_wider_than_width","Output":"=== RUN   TestTruncateANSIRegression/tail_wider_than_width\n"}
+{"Time":"2026-12-03T12:35:08.774216148Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/tail_wider_than_width","Output":"--- PASS: TestTruncateANSIRegression/tail_wider_than_width (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774226059Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression/tail_wider_than_width","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774236239Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression","Output":"--- PASS: TestTruncateANSIRegression (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.7742451Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIRegression","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77425398Z","Action":"run","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIWidthInvariantRegression"}
+{"Time":"2026-12-03T12:35:08.77425994Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIWidthInvariantRegression","Output":"=== RUN   TestTruncateANSIWidthInvariantRegression\n"}
+{"Time":"2026-12-03T12:35:08.774280641Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestSetForegroundColor","Output":"--- PASS: TestSetForegroundColor (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774287562Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestSetForegroundColor","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774294382Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestSetBackgroundColor"}
+{"Time":"2026-12-03T12:35:08.774300222Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestSetBackgroundColor","Output":"=== RUN   TestSetBackgroundColor\n"}
+{"Time":"2026-12-03T12:35:08.774307753Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestSetBackgroundColor","Output":"--- PASS: TestSetBackgroundColor (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774314353Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestSetBackgroundColor","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774320963Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestSetCursorColor"}
+{"Time":"2026-12-03T12:35:08.774326884Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestSetCursorColor","Output":"=== RUN   TestSetCursorColor\n"}
+{"Time":"2026-12-03T12:35:08.774334134Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestSetCursorColor","Output":"--- PASS: TestSetCursorColor (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774340875Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestSetCursorColor","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774348935Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestRestoreScreen"}
+{"Time":"2026-12-03T12:35:08.774354785Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestRestoreScreen","Output":"=== RUN   TestRestoreScreen\n"}
+{"Time":"2026-12-03T12:35:08.774362505Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestRestoreScreen","Output":"--- PASS: TestRestoreScreen (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774369216Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestRestoreScreen","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774375596Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestSaveScreen"}
+{"Time":"2026-12-03T12:35:08.774380597Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestSaveScreen","Output":"=== RUN   TestSaveScreen\n"}
+{"Time":"2026-12-03T12:35:08.774387927Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestSaveScreen","Output":"--- PASS: TestSaveScreen (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774413648Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestSaveScreen","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774422228Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestAltScreen"}
+{"Time":"2026-12-03T12:35:08.774429709Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestAltScreen","Output":"=== RUN   TestAltScreen\n"}
+{"Time":"2026-12-03T12:35:08.774440169Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestAltScreen","Output":"--- PASS: TestAltScreen (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77444898Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestAltScreen","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77445747Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestExitAltScreen"}
+{"Time":"2026-12-03T12:35:08.774465031Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestExitAltScreen","Output":"=== RUN   TestExitAltScreen\n"}
+{"Time":"2026-12-03T12:35:08.774474871Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestExitAltScreen","Output":"--- PASS: TestExitAltScreen (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774490982Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestExitAltScreen","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774497992Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestClearScreen"}
+{"Time":"2026-12-03T12:35:08.774506033Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestClearScreen","Output":"=== RUN   TestClearScreen\n"}
+{"Time":"2026-12-03T12:35:08.774513683Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestClearScreen","Output":"--- PASS: TestClearScreen (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774520344Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestClearScreen","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774528484Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestMoveCursor"}
+{"Time":"2026-12-03T12:35:08.774534374Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestMoveCursor","Output":"=== RUN   TestMoveCursor\n"}
+{"Time":"2026-12-03T12:35:08.774541885Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestMoveCursor","Output":"--- PASS: TestMoveCursor (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774548565Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestMoveCursor","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774555325Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestHideCursor"}
+{"Time":"2026-12-03T12:35:08.774561006Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestHideCursor","Output":"=== RUN   TestHideCursor\n"}
+{"Time":"2026-12-03T12:35:08.774568496Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestHideCursor","Output":"--- PASS: TestHideCursor (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774575096Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestHideCursor","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774582436Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestShowCursor"}
+{"Time":"2026-12-03T12:35:08.774588047Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestShowCursor","Output":"=== RUN   TestShowCursor\n"}
+{"Time":"2026-12-03T12:35:08.774596277Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestShowCursor","Output":"--- PASS: TestShowCursor (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774602877Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestShowCursor","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774609588Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestSaveCursorPosition"}
+{"Time":"2026-12-03T12:35:08.774615438Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestSaveCursorPosition","Output":"=== RUN   TestSaveCursorPosition\n"}
+{"Time":"2026-12-03T12:35:08.774626609Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestSaveCursorPosition","Output":"--- PASS: TestSaveCursorPosition (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774634099Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestSaveCursorPosition","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774641439Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestRestoreCursorPosition"}
+{"Time":"2026-12-03T12:35:08.7746491Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestRestoreCursorPosition","Output":"=== RUN   TestRestoreCursorPosition\n"}
+{"Time":"2026-12-03T12:35:08.77465926Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestRestoreCursorPosition","Output":"--- PASS: TestRestoreCursorPosition (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774668181Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestRestoreCursorPosition","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774676931Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestCursorUp"}
+{"Time":"2026-12-03T12:35:08.774684662Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCursorUp","Output":"=== RUN   TestCursorUp\n"}
+{"Time":"2026-12-03T12:35:08.774692932Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCursorUp","Output":"--- PASS: TestCursorUp (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774699592Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestCursorUp","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774705963Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestCursorDown"}
+{"Time":"2026-12-03T12:35:08.774711813Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCursorDown","Output":"=== RUN   TestCursorDown\n"}
+{"Time":"2026-12-03T12:35:08.774722274Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCursorDown","Output":"--- PASS: TestCursorDown (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774728884Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestCursorDown","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774735734Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestCursorForward"}
+{"Time":"2026-12-03T12:35:08.774741375Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCursorForward","Output":"=== RUN   TestCursorForward\n"}
+{"Time":"2026-12-03T12:35:08.774750815Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCursorForward","Output":"--- PASS: TestCursorForward (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774759635Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestCursorForward","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774768416Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestCursorBack"}
+{"Time":"2026-12-03T12:35:08.774774346Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCursorBack","Output":"=== RUN   TestCursorBack\n"}
+{"Time":"2026-12-03T12:35:08.774888332Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCursorBack","Output":"--- PASS: TestCursorBack (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774896422Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestCursorBack","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774903292Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestCursorNextLine"}
+{"Time":"2026-12-03T12:35:08.774909003Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCursorNextLine","Output":"=== RUN   TestCursorNextLine\n"}
+{"Time":"2026-12-03T12:35:08.774971616Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCursorNextLine","Output":"--- PASS: TestCursorNextLine (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.774978666Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestCursorNextLine","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.774985416Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestCursorPrevLine"}
+{"Time":"2026-12-03T12:35:08.774991637Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCursorPrevLine","Output":"=== RUN   TestCursorPrevLine\n"}
+{"Time":"2026-12-03T12:35:08.77506264Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCursorPrevLine","Output":"--- PASS: TestCursorPrevLine (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.775070311Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestCursorPrevLine","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.775078321Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestClearLine"}
+{"Time":"2026-12-03T12:35:08.775086052Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestClearLine","Output":"=== RUN   TestClearLine\n"}
+{"Time":"2026-12-03T12:35:08.775159025Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestClearLine","Output":"--- PASS: TestClearLine (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.775168136Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestClearLine","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.775175086Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestClearLineLeft"}
+{"Time":"2026-12-03T12:35:08.775180876Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestClearLineLeft","Output":"=== RUN   TestClearLineLeft\n"}
+{"Time":"2026-12-03T12:35:08.77524654Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestClearLineLeft","Output":"--- PASS: TestClearLineLeft (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.7752538Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestClearLineLeft","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77526049Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestClearLineRight"}
+{"Time":"2026-12-03T12:35:08.77526621Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestClearLineRight","Output":"=== RUN   TestClearLineRight\n"}
+{"Time":"2026-12-03T12:35:08.775335364Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestClearLineRight","Output":"--- PASS: TestClearLineRight (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.775342624Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestClearLineRight","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.775349105Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestClearLines"}
+{"Time":"2026-12-03T12:35:08.775354235Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestClearLines","Output":"=== RUN   TestClearLines\n"}
+{"Time":"2026-12-03T12:35:08.775443569Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestClearLines","Output":"--- PASS: TestClearLines (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77545098Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestClearLines","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77545915Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestChangeScrollingRegion"}
+{"Time":"2026-12-03T12:35:08.77546446Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestChangeScrollingRegion","Output":"=== RUN   TestChangeScrollingRegion\n"}
+{"Time":"2026-12-03T12:35:08.775553205Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestChangeScrollingRegion","Output":"--- PASS: TestChangeScrollingRegion (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.775560585Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestChangeScrollingRegion","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.775566305Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestInsertLines"}
+{"Time":"2026-12-03T12:35:08.775571156Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestInsertLines","Output":"=== RUN   TestInsertLines\n"}
+{"Time":"2026-12-03T12:35:08.775651Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestInsertLines","Output":"--- PASS: TestInsertLines (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.7756582Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestInsertLines","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.775666041Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestDeleteLines"}
+{"Time":"2026-12-03T12:35:08.775672121Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDeleteLines","Output":"=== RUN   TestDeleteLines\n"}
+{"Time":"2026-12-03T12:35:08.775766995Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDeleteLines","Output":"--- PASS: TestDeleteLines (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.775776206Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestDeleteLines","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.775784866Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnableMousePress"}
+{"Time":"2026-12-03T12:35:08.775791057Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMousePress","Output":"=== RUN   TestEnableMousePress\n"}
+{"Time":"2026-12-03T12:35:08.775872011Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMousePress","Output":"--- PASS: TestEnableMousePress (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.775879261Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnableMousePress","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.775885841Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestDisableMousePress"}
+{"Time":"2026-12-03T12:35:08.775891032Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMousePress","Output":"=== RUN   TestDisableMousePress\n"}
+{"Time":"2026-12-03T12:35:08.775962845Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMousePress","Output":"--- PASS: TestDisableMousePress (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.775970025Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestDisableMousePress","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.775976576Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnableMouse"}
+{"Time":"2026-12-03T12:35:08.775981576Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMouse","Output":"=== RUN   TestEnableMouse\n"}
+{"Time":"2026-12-03T12:35:08.77605317Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMouse","Output":"--- PASS: TestEnableMouse (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77606034Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnableMouse","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77606691Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestDisableMouse"}
+{"Time":"2026-12-03T12:35:08.776073441Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMouse","Output":"=== RUN   TestDisableMouse\n"}
+{"Time":"2026-12-03T12:35:08.776154695Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMouse","Output":"--- PASS: TestDisableMouse (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.776161795Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestDisableMouse","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.776170575Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnableMouseHilite"}
+{"Time":"2026-12-03T12:35:08.776176586Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMouseHilite","Output":"=== RUN   TestEnableMouseHilite\n"}
+{"Time":"2026-12-03T12:35:08.77625652Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMouseHilite","Output":"--- PASS: TestEnableMouseHilite (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77626373Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnableMouseHilite","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.776270491Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestDisableMouseHilite"}
+{"Time":"2026-12-03T12:35:08.776275641Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMouseHilite","Output":"=== RUN   TestDisableMouseHilite\n"}
+{"Time":"2026-12-03T12:35:08.776359855Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMouseHilite","Output":"--- PASS: TestDisableMouseHilite (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.776367295Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestDisableMouseHilite","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.776374586Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnableMouseCellMotion"}
+{"Time":"2026-12-03T12:35:08.776380796Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMouseCellMotion","Output":"=== RUN   TestEnableMouseCellMotion\n"}
+{"Time":"2026-12-03T12:35:08.77646432Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMouseCellMotion","Output":"--- PASS: TestEnableMouseCellMotion (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.776473861Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnableMouseCellMotion","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.776481321Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestDisableMouseCellMotion"}
+{"Time":"2026-12-03T12:35:08.776495182Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMouseCellMotion","Output":"=== RUN   TestDisableMouseCellMotion\n"}
+{"Time":"2026-12-03T12:35:08.776564305Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMouseCellMotion","Output":"--- PASS: TestDisableMouseCellMotion (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.776571966Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestDisableMouseCellMotion","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.776580196Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnableMouseAllMotion"}
+{"Time":"2026-12-03T12:35:08.776586066Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMouseAllMotion","Output":"=== RUN   TestEnableMouseAllMotion\n"}
+{"Time":"2026-12-03T12:35:08.77665149Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMouseAllMotion","Output":"--- PASS: TestEnableMouseAllMotion (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77665914Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnableMouseAllMotion","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77666729Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestDisableMouseAllMotion"}
+{"Time":"2026-12-03T12:35:08.776675311Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMouseAllMotion","Output":"=== RUN   TestDisableMouseAllMotion\n"}
+{"Time":"2026-12-03T12:35:08.776756555Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMouseAllMotion","Output":"--- PASS: TestDisableMouseAllMotion (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.776763775Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestDisableMouseAllMotion","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.776770575Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnableMouseExtendedMode"}
+{"Time":"2026-12-03T12:35:08.776776386Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMouseExtendedMode","Output":"=== RUN   TestEnableMouseExtendedMode\n"}
+{"Time":"2026-12-03T12:35:08.776847709Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMouseExtendedMode","Output":"--- PASS: TestEnableMouseExtendedMode (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77685518Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnableMouseExtendedMode","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77686573Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestDisableMouseExtendedMode"}
+{"Time":"2026-12-03T12:35:08.77687199Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMouseExtendedMode","Output":"=== RUN   TestDisableMouseExtendedMode\n"}
+{"Time":"2026-12-03T12:35:08.776956165Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMouseExtendedMode","Output":"--- PASS: TestDisableMouseExtendedMode (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.776963725Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestDisableMouseExtendedMode","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.776972055Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnableMousePixelsMode"}
+{"Time":"2026-12-03T12:35:08.776979256Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMousePixelsMode","Output":"=== RUN   TestEnableMousePixelsMode\n"}
+{"Time":"2026-12-03T12:35:08.77705249Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableMousePixelsMode","Output":"--- PASS: TestEnableMousePixelsMode (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77706298Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnableMousePixelsMode","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77707025Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestDisableMousePixelsMode"}
+{"Time":"2026-12-03T12:35:08.77707608Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMousePixelsMode","Output":"=== RUN   TestDisableMousePixelsMode\n"}
+{"Time":"2026-12-03T12:35:08.777148674Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestDisableMousePixelsMode","Output":"--- PASS: TestDisableMousePixelsMode (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.777156184Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestDisableMousePixelsMode","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.777162075Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestSetWindowTitle"}
+{"Time":"2026-12-03T12:35:08.777168155Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestSetWindowTitle","Output":"=== RUN   TestSetWindowTitle\n"}
+{"Time":"2026-12-03T12:35:08.777238559Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestSetWindowTitle","Output":"--- PASS: TestSetWindowTitle (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.777245819Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestSetWindowTitle","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77725642Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestCopyClipboard"}
+{"Time":"2026-12-03T12:35:08.77726258Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCopyClipboard","Output":"=== RUN   TestCopyClipboard\n"}
+{"Time":"2026-12-03T12:35:08.777346304Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCopyClipboard","Output":"--- PASS: TestCopyClipboard (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.777353464Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestCopyClipboard","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.777361655Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestCopyPrimary"}
+{"Time":"2026-12-03T12:35:08.777367665Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCopyPrimary","Output":"=== RUN   TestCopyPrimary\n"}
+{"Time":"2026-12-03T12:35:08.7774601Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCopyPrimary","Output":"--- PASS: TestCopyPrimary (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77746759Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestCopyPrimary","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.777474371Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestHyperlink"}
+{"Time":"2026-12-03T12:35:08.777480541Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestHyperlink","Output":"=== RUN   TestHyperlink\n"}
+{"Time":"2026-12-03T12:35:08.777548324Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestHyperlink","Output":"--- PASS: TestHyperlink (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.777555524Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestHyperlink","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.777564485Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStyleWidth"}
+{"Time":"2026-12-03T12:35:08.777570565Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleWidth","Output":"=== RUN   TestStyleWidth\n"}
+{"Time":"2026-12-03T12:35:08.777581206Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyleWidth","Output":"--- PASS: TestStyleWidth (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.777590426Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStyleWidth","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.777597277Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs"}
+{"Time":"2026-12-03T12:35:08.777602867Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs","Output":"=== RUN   TestTemplateFuncs\n"}
+{"Time":"2026-12-03T12:35:08.777611737Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/ascii"}
+{"Time":"2026-12-03T12:35:08.777617878Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/ascii","Output":"=== RUN   TestTemplateFuncs/ascii\n"}
+{"Time":"2026-12-03T12:35:08.777749344Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/ascii","Output":"--- PASS: TestTemplateFuncs/ascii (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.777758805Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/ascii","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.777765135Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/ansi"}
+{"Time":"2026-12-03T12:35:08.777771225Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/ansi","Output":"=== RUN   TestTemplateFuncs/ansi\n"}
+{"Time":"2026-12-03T12:35:08.777999907Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/ansi","Output":"--- PASS: TestTemplateFuncs/ansi (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778007817Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/ansi","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778014707Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/ansi256"}
+{"Time":"2026-12-03T12:35:08.778021158Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/ansi256","Output":"=== RUN   TestTemplateFuncs/ansi256\n"}
+{"Time":"2026-12-03T12:35:08.778158574Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/ansi256","Output":"--- PASS: TestTemplateFuncs/ansi256 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778166305Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/ansi256","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778174575Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/truecolor"}
+{"Time":"2026-12-03T12:35:08.778181646Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/truecolor","Output":"=== RUN   TestTemplateFuncs/truecolor\n"}
+{"Time":"2026-12-03T12:35:08.778345974Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/truecolor","Output":"--- PASS: TestTemplateFuncs/truecolor (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778363995Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs/truecolor","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778374125Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs","Output":"--- PASS: TestTemplateFuncs (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778382176Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTemplateFuncs","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778399437Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestLegacyTermEnv"}
+{"Time":"2026-12-03T12:35:08.778405907Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestLegacyTermEnv","Output":"=== RUN   TestLegacyTermEnv\n"}
+{"Time":"2026-12-03T12:35:08.778415517Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestLegacyTermEnv","Output":"--- PASS: TestLegacyTermEnv (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778422668Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestLegacyTermEnv","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778429488Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTermEnv"}
+{"Time":"2026-12-03T12:35:08.778435568Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTermEnv","Output":"=== RUN   TestTermEnv\n"}
+{"Time":"2026-12-03T12:35:08.778447689Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTermEnv","Output":"--- PASS: TestTermEnv (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778454599Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTermEnv","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77846158Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestRendering"}
+{"Time":"2026-12-03T12:35:08.77846794Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestRendering","Output":"=== RUN   TestRendering\n"}
+{"Time":"2026-12-03T12:35:08.77847847Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestRendering","Output":"--- PASS: TestRendering (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778487231Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestRendering","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778496061Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestColorConversion"}
+{"Time":"2026-12-03T12:35:08.778503792Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestColorConversion","Output":"=== RUN   TestColorConversion\n"}
+{"Time":"2026-12-03T12:35:08.778514462Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestColorConversion","Output":"--- PASS: TestColorConversion (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778523683Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestColorConversion","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778532713Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestFromColor"}
+{"Time":"2026-12-03T12:35:08.778540573Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestFromColor","Output":"=== RUN   TestFromColor\n"}
+{"Time":"2026-12-03T12:35:08.778550474Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestFromColor","Output":"--- PASS: TestFromColor (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778559014Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestFromColor","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778566105Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestAscii"}
+{"Time":"2026-12-03T12:35:08.778571875Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestAscii","Output":"=== RUN   TestAscii\n"}
+{"Time":"2026-12-03T12:35:08.778579546Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestAscii","Output":"--- PASS: TestAscii (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778586126Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestAscii","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778592756Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestANSIProfile"}
+{"Time":"2026-12-03T12:35:08.778598627Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestANSIProfile","Output":"=== RUN   TestANSIProfile\n"}
+{"Time":"2026-12-03T12:35:08.778608757Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestANSIProfile","Output":"--- PASS: TestANSIProfile (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778615457Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestANSIProfile","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778624398Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestANSI256Profile"}
+{"Time":"2026-12-03T12:35:08.778643729Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestANSI256Profile","Output":"=== RUN   TestANSI256Profile\n"}
+{"Time":"2026-12-03T12:35:08.778652159Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestANSI256Profile","Output":"--- PASS: TestANSI256Profile (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778659079Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestANSI256Profile","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77866818Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTrueColorProfile"}
+{"Time":"2026-12-03T12:35:08.7786743Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTrueColorProfile","Output":"=== RUN   TestTrueColorProfile\n"}
+{"Time":"2026-12-03T12:35:08.778681991Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTrueColorProfile","Output":"--- PASS: TestTrueColorProfile (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778688711Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTrueColorProfile","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778695481Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestStyles"}
+{"Time":"2026-12-03T12:35:08.778702852Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyles","Output":"=== RUN   TestStyles\n"}
+{"Time":"2026-12-03T12:35:08.778712242Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestStyles","Output":"--- PASS: TestStyles (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778721162Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestStyles","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778730703Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestTemplateHelpers"}
+{"Time":"2026-12-03T12:35:08.778738763Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateHelpers","Output":"=== RUN   TestTemplateHelpers\n"}
+{"Time":"2026-12-03T12:35:08.778812307Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestTemplateHelpers","Output":"--- PASS: TestTemplateHelpers (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778820427Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestTemplateHelpers","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778827338Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor"}
+{"Time":"2026-12-03T12:35:08.778834508Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor","Output":"=== RUN   TestEnvNoColor\n"}
+{"Time":"2026-12-03T12:35:08.778843589Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_env"}
+{"Time":"2026-12-03T12:35:08.778849729Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_env","Output":"=== RUN   TestEnvNoColor/no_env\n"}
+{"Time":"2026-12-03T12:35:08.778857499Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_env","Output":"--- PASS: TestEnvNoColor/no_env (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77886454Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_env","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77887119Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_color"}
+{"Time":"2026-12-03T12:35:08.77887727Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_color","Output":"=== RUN   TestEnvNoColor/no_color\n"}
+{"Time":"2026-12-03T12:35:08.778885761Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_color","Output":"--- PASS: TestEnvNoColor/no_color (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778892691Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_color","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778902042Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_color+clicolor=1"}
+{"Time":"2026-12-03T12:35:08.778908122Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_color+clicolor=1","Output":"=== RUN   TestEnvNoColor/no_color+clicolor=1\n"}
+{"Time":"2026-12-03T12:35:08.778916202Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_color+clicolor=1","Output":"--- PASS: TestEnvNoColor/no_color+clicolor=1 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778923163Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_color+clicolor=1","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778929943Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_color+clicolor_force=1"}
+{"Time":"2026-12-03T12:35:08.778936063Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_color+clicolor_force=1","Output":"=== RUN   TestEnvNoColor/no_color+clicolor_force=1\n"}
+{"Time":"2026-12-03T12:35:08.778943834Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_color+clicolor_force=1","Output":"--- PASS: TestEnvNoColor/no_color+clicolor_force=1 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778950764Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/no_color+clicolor_force=1","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778957394Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=0"}
+{"Time":"2026-12-03T12:35:08.778962485Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=0","Output":"=== RUN   TestEnvNoColor/clicolor=0\n"}
+{"Time":"2026-12-03T12:35:08.778973115Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=0","Output":"--- PASS: TestEnvNoColor/clicolor=0 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.778982715Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=0","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.778991776Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=1"}
+{"Time":"2026-12-03T12:35:08.778999536Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=1","Output":"=== RUN   TestEnvNoColor/clicolor=1\n"}
+{"Time":"2026-12-03T12:35:08.779012887Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=1","Output":"--- PASS: TestEnvNoColor/clicolor=1 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.779021677Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=1","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.779028608Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor_force=1"}
+{"Time":"2026-12-03T12:35:08.779034828Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor_force=1","Output":"=== RUN   TestEnvNoColor/clicolor_force=1\n"}
+{"Time":"2026-12-03T12:35:08.779045059Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor_force=1","Output":"--- PASS: TestEnvNoColor/clicolor_force=1 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.779052049Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor_force=1","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.779058699Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor_force=0"}
+{"Time":"2026-12-03T12:35:08.77906463Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor_force=0","Output":"=== RUN   TestEnvNoColor/clicolor_force=0\n"}
+{"Time":"2026-12-03T12:35:08.77907248Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor_force=0","Output":"--- PASS: TestEnvNoColor/clicolor_force=0 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.77907934Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor_force=0","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.779086191Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=0+clicolor_force=1"}
+{"Time":"2026-12-03T12:35:08.779092201Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=0+clicolor_force=1","Output":"=== RUN   TestEnvNoColor/clicolor=0+clicolor_force=1\n"}
+{"Time":"2026-12-03T12:35:08.779101161Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=0+clicolor_force=1","Output":"--- PASS: TestEnvNoColor/clicolor=0+clicolor_force=1 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.779108432Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=0+clicolor_force=1","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.779115282Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=1+clicolor_force=1"}
+{"Time":"2026-12-03T12:35:08.779121273Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=1+clicolor_force=1","Output":"=== RUN   TestEnvNoColor/clicolor=1+clicolor_force=1\n"}
+{"Time":"2026-12-03T12:35:08.779129043Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=1+clicolor_force=1","Output":"--- PASS: TestEnvNoColor/clicolor=1+clicolor_force=1 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.779136033Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=1+clicolor_force=1","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.779141843Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=0+clicolor_force=0"}
+{"Time":"2026-12-03T12:35:08.779150014Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=0+clicolor_force=0","Output":"=== RUN   TestEnvNoColor/clicolor=0+clicolor_force=0\n"}
+{"Time":"2026-12-03T12:35:08.779160464Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=0+clicolor_force=0","Output":"--- PASS: TestEnvNoColor/clicolor=0+clicolor_force=0 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.779181396Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=0+clicolor_force=0","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.779190376Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=1+clicolor_force=0"}
+{"Time":"2026-12-03T12:35:08.779197686Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=1+clicolor_force=0","Output":"=== RUN   TestEnvNoColor/clicolor=1+clicolor_force=0\n"}
+{"Time":"2026-12-03T12:35:08.779205717Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=1+clicolor_force=0","Output":"--- PASS: TestEnvNoColor/clicolor=1+clicolor_force=0 (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.779212727Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor/clicolor=1+clicolor_force=0","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.779223218Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor","Output":"--- PASS: TestEnvNoColor (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.779229928Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnvNoColor","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.779236598Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestPseudoTerm"}
+{"Time":"2026-12-03T12:35:08.779242679Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestPseudoTerm","Output":"=== RUN   TestPseudoTerm\n"}
+{"Time":"2026-12-03T12:35:08.779250159Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestPseudoTerm","Output":"--- PASS: TestPseudoTerm (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.779256819Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestPseudoTerm","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.77926356Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestCache"}
+{"Time":"2026-12-03T12:35:08.77926989Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCache","Output":"=== RUN   TestCache\n"}
+{"Time":"2026-12-03T12:35:08.77927762Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestCache","Output":"--- PASS: TestCache (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.779285601Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestCache","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.779292301Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestEnableVirtualTerminalProcessing"}
+{"Time":"2026-12-03T12:35:08.779298371Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableVirtualTerminalProcessing","Output":"=== RUN   TestEnableVirtualTerminalProcessing\n"}
+{"Time":"2026-12-03T12:35:08.779306012Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestEnableVirtualTerminalProcessing","Output":"--- PASS: TestEnableVirtualTerminalProcessing (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.779312742Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestEnableVirtualTerminalProcessing","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.779319372Z","Action":"run","Package":"github.com/muesli/termenv","Test":"TestWithTTY"}
+{"Time":"2026-12-03T12:35:08.779325183Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestWithTTY","Output":"=== RUN   TestWithTTY\n"}
+{"Time":"2026-12-03T12:35:08.779333043Z","Action":"output","Package":"github.com/muesli/termenv","Test":"TestWithTTY","Output":"--- PASS: TestWithTTY (0.00s)\n"}
+{"Time":"2026-12-03T12:35:08.779339603Z","Action":"pass","Package":"github.com/muesli/termenv","Test":"TestWithTTY","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.779346454Z","Action":"output","Package":"github.com/muesli/termenv","Output":"PASS\n"}
+{"Time":"2026-12-03T12:35:08.780958984Z","Action":"output","Package":"github.com/muesli/termenv","Output":"ok  \tgithub.com/muesli/termenv\t0.012s\n"}
+{"Time":"2026-12-03T12:35:08.780988595Z","Action":"pass","Package":"github.com/muesli/termenv","Elapsed":0.012}
+{"Time":"2026-12-03T12:35:08.829274868Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIWidthInvariantRegression","Output":"--- PASS: TestTruncateANSIWidthInvariantRegression (0.06s)\n"}
+{"Time":"2026-12-03T12:35:08.82930918Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Test":"TestTruncateANSIWidthInvariantRegression","Elapsed":0.06}
+{"Time":"2026-12-03T12:35:08.829319011Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Output":"PASS\n"}
+{"Time":"2026-12-03T12:35:08.830823875Z","Action":"output","Package":"github.com/muesli/termenv/ansi","Output":"ok  \tgithub.com/muesli/termenv/ansi\t0.061s\n"}
+{"Time":"2026-12-03T12:35:08.830858867Z","Action":"pass","Package":"github.com/muesli/termenv/ansi","Elapsed":0.062}
+{"Time":"2026-12-03T12:35:08.893187969Z","Action":"start","Package":"github.com/muesli/termenv/examples/color-chart"}
+{"Time":"2026-12-03T12:35:08.89321148Z","Action":"output","Package":"github.com/muesli/termenv/examples/color-chart","Output":"?   \tgithub.com/muesli/termenv/examples/color-chart\t[no test files]\n"}
+{"Time":"2026-12-03T12:35:08.893218651Z","Action":"skip","Package":"github.com/muesli/termenv/examples/color-chart","Elapsed":0}
+{"Time":"2026-12-03T12:35:08.904515223Z","Action":"start","Package":"github.com/muesli/termenv/examples/hello-world"}
+{"Time":"2026-12-03T12:35:08.904535744Z","Action":"output","Package":"github.com/muesli/termenv/examples/hello-world","Output":"?   \tgithub.com/muesli/termenv/examples/hello-world\t[no test files]\n"}
+{"Time":"2026-12-03T12:35:08.904545475Z","Action":"skip","Package":"github.com/muesli/termenv/examples/hello-world","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.191435917Z","Action":"start","Package":"github.com/muesli/termenv/_mars"}
+{"Time":"2026-12-03T12:35:12.195766992Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_ReappliesAfterReset"}
+{"Time":"2026-12-03T12:35:12.195826865Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_ReappliesAfterReset","Output":"=== RUN   TestMarsPreserveResets_ReappliesAfterReset\n"}
+{"Time":"2026-12-03T12:35:12.195844246Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_ReappliesAfterReset","Output":"--- PASS: TestMarsPreserveResets_ReappliesAfterReset (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.195852557Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_ReappliesAfterReset","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.195861157Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_AsciiIsNoop"}
+{"Time":"2026-12-03T12:35:12.195868207Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_AsciiIsNoop","Output":"=== RUN   TestMarsPreserveResets_AsciiIsNoop\n"}
+{"Time":"2026-12-03T12:35:12.195880678Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_AsciiIsNoop","Output":"--- PASS: TestMarsPreserveResets_AsciiIsNoop (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.195887088Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_AsciiIsNoop","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.195901779Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_OutputOptionAffectsOutputString"}
+{"Time":"2026-12-03T12:35:12.195907059Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_OutputOptionAffectsOutputString","Output":"=== RUN   TestMarsPreserveResets_OutputOptionAffectsOutputString\n"}
+{"Time":"2026-12-03T12:35:12.19592002Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_OutputOptionAffectsOutputString","Output":"--- PASS: TestMarsPreserveResets_OutputOptionAffectsOutputString (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.19592639Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_OutputOptionAffectsOutputString","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.195934691Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_DefaultBehaviorUnchanged"}
+{"Time":"2026-12-03T12:35:12.195939851Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_DefaultBehaviorUnchanged","Output":"=== RUN   TestMarsPreserveResets_DefaultBehaviorUnchanged\n"}
+{"Time":"2026-12-03T12:35:12.195947591Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_DefaultBehaviorUnchanged","Output":"--- PASS: TestMarsPreserveResets_DefaultBehaviorUnchanged (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.195953682Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_DefaultBehaviorUnchanged","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.195962732Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsStripANSI_RemovesCSIAndOSC"}
+{"Time":"2026-12-03T12:35:12.195968343Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsStripANSI_RemovesCSIAndOSC","Output":"=== RUN   TestMarsStripANSI_RemovesCSIAndOSC\n"}
+{"Time":"2026-12-03T12:35:12.195976143Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsStripANSI_RemovesCSIAndOSC","Output":"--- PASS: TestMarsStripANSI_RemovesCSIAndOSC (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.195983143Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsStripANSI_RemovesCSIAndOSC","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.195989973Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsANSIWidth_IgnoresEscapeSequences"}
+{"Time":"2026-12-03T12:35:12.195994974Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsANSIWidth_IgnoresEscapeSequences","Output":"=== RUN   TestMarsANSIWidth_IgnoresEscapeSequences\n"}
+{"Time":"2026-12-03T12:35:12.196009345Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsANSIWidth_IgnoresEscapeSequences","Output":"--- PASS: TestMarsANSIWidth_IgnoresEscapeSequences (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196015255Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsANSIWidth_IgnoresEscapeSequences","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196020775Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsHasANSI_DetectsEscapeSequences"}
+{"Time":"2026-12-03T12:35:12.196030695Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsHasANSI_DetectsEscapeSequences","Output":"=== RUN   TestMarsHasANSI_DetectsEscapeSequences\n"}
+{"Time":"2026-12-03T12:35:12.196041506Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsHasANSI_DetectsEscapeSequences","Output":"--- PASS: TestMarsHasANSI_DetectsEscapeSequences (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196049907Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsHasANSI_DetectsEscapeSequences","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196055767Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_AppendsResetIfSGRActive"}
+{"Time":"2026-12-03T12:35:12.196061027Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_AppendsResetIfSGRActive","Output":"=== RUN   TestMarsTruncateANSI_AppendsResetIfSGRActive\n"}
+{"Time":"2026-12-03T12:35:12.196068667Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_AppendsResetIfSGRActive","Output":"--- PASS: TestMarsTruncateANSI_AppendsResetIfSGRActive (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196074628Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_AppendsResetIfSGRActive","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196081118Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_DoesNotSplitControlSequences"}
+{"Time":"2026-12-03T12:35:12.196086158Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_DoesNotSplitControlSequences","Output":"=== RUN   TestMarsTruncateANSI_DoesNotSplitControlSequences\n"}
+{"Time":"2026-12-03T12:35:12.196093069Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_DoesNotSplitControlSequences","Output":"--- PASS: TestMarsTruncateANSI_DoesNotSplitControlSequences (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196100289Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_DoesNotSplitControlSequences","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196106139Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_TailInheritsActiveStyle"}
+{"Time":"2026-12-03T12:35:12.19611507Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_TailInheritsActiveStyle","Output":"=== RUN   TestMarsTruncateANSI_TailInheritsActiveStyle\n"}
+{"Time":"2026-12-03T12:35:12.19612305Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_TailInheritsActiveStyle","Output":"--- PASS: TestMarsTruncateANSI_TailInheritsActiveStyle (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196130031Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_TailInheritsActiveStyle","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196135831Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_ClosesHyperlink"}
+{"Time":"2026-12-03T12:35:12.196146321Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_ClosesHyperlink","Output":"=== RUN   TestMarsTruncateANSI_ClosesHyperlink\n"}
+{"Time":"2026-12-03T12:35:12.196152941Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_ClosesHyperlink","Output":"--- PASS: TestMarsTruncateANSI_ClosesHyperlink (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196161572Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTruncateANSI_ClosesHyperlink","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196167362Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsStyleTruncate_PreservesOuterStyleAndTruncates"}
+{"Time":"2026-12-03T12:35:12.196177183Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsStyleTruncate_PreservesOuterStyleAndTruncates","Output":"=== RUN   TestMarsStyleTruncate_PreservesOuterStyleAndTruncates\n"}
+{"Time":"2026-12-03T12:35:12.196184153Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsStyleTruncate_PreservesOuterStyleAndTruncates","Output":"--- PASS: TestMarsStyleTruncate_PreservesOuterStyleAndTruncates (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196193754Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsStyleTruncate_PreservesOuterStyleAndTruncates","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196199844Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsOutputTruncate_UsesPreserveResets"}
+{"Time":"2026-12-03T12:35:12.196209615Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsOutputTruncate_UsesPreserveResets","Output":"=== RUN   TestMarsOutputTruncate_UsesPreserveResets\n"}
+{"Time":"2026-12-03T12:35:12.196216635Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsOutputTruncate_UsesPreserveResets","Output":"--- PASS: TestMarsOutputTruncate_UsesPreserveResets (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196226205Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsOutputTruncate_UsesPreserveResets","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196232105Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsOutputTruncate_OptsOverridesDefault"}
+{"Time":"2026-12-03T12:35:12.196241926Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsOutputTruncate_OptsOverridesDefault","Output":"=== RUN   TestMarsOutputTruncate_OptsOverridesDefault\n"}
+{"Time":"2026-12-03T12:35:12.196248786Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsOutputTruncate_OptsOverridesDefault","Output":"--- PASS: TestMarsOutputTruncate_OptsOverridesDefault (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196262237Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsOutputTruncate_OptsOverridesDefault","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196268507Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_CompoundReset"}
+{"Time":"2026-12-03T12:35:12.196274488Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_CompoundReset","Output":"=== RUN   TestMarsPreserveResets_CompoundReset\n"}
+{"Time":"2026-12-03T12:35:12.196281268Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_CompoundReset","Output":"--- PASS: TestMarsPreserveResets_CompoundReset (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196292519Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_CompoundReset","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196298449Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_TemplateFuncsPreserveResets"}
+{"Time":"2026-12-03T12:35:12.196309399Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_TemplateFuncsPreserveResets","Output":"=== RUN   TestMarsPreserveResets_TemplateFuncsPreserveResets\n"}
+{"Time":"2026-12-03T12:35:12.19631656Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_TemplateFuncsPreserveResets","Output":"--- PASS: TestMarsPreserveResets_TemplateFuncsPreserveResets (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.19632657Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsPreserveResets_TemplateFuncsPreserveResets","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196332461Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTemplateTruncate_TruncatesANSIInput"}
+{"Time":"2026-12-03T12:35:12.196341581Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTemplateTruncate_TruncatesANSIInput","Output":"=== RUN   TestMarsTemplateTruncate_TruncatesANSIInput\n"}
+{"Time":"2026-12-03T12:35:12.196348491Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTemplateTruncate_TruncatesANSIInput","Output":"--- PASS: TestMarsTemplateTruncate_TruncatesANSIInput (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196358402Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTemplateTruncate_TruncatesANSIInput","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196364272Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsAscii_TruncateDoesNotEmitANSI"}
+{"Time":"2026-12-03T12:35:12.196375513Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsAscii_TruncateDoesNotEmitANSI","Output":"=== RUN   TestMarsAscii_TruncateDoesNotEmitANSI\n"}
+{"Time":"2026-12-03T12:35:12.196382233Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsAscii_TruncateDoesNotEmitANSI","Output":"--- PASS: TestMarsAscii_TruncateDoesNotEmitANSI (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196405304Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsAscii_TruncateDoesNotEmitANSI","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196412074Z","Action":"run","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTemplateTruncateLowercase"}
+{"Time":"2026-12-03T12:35:12.196418085Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTemplateTruncateLowercase","Output":"=== RUN   TestMarsTemplateTruncateLowercase\n"}
+{"Time":"2026-12-03T12:35:12.196428525Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTemplateTruncateLowercase","Output":"--- PASS: TestMarsTemplateTruncateLowercase (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.196438496Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Test":"TestMarsTemplateTruncateLowercase","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.196443976Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Output":"PASS\n"}
+{"Time":"2026-12-03T12:35:12.197018915Z","Action":"output","Package":"github.com/muesli/termenv/_mars","Output":"ok  \tgithub.com/muesli/termenv/_mars\t0.005s\n"}
+{"Time":"2026-12-03T12:35:12.197048026Z","Action":"pass","Package":"github.com/muesli/termenv/_mars","Elapsed":0.006}
+{"Time":"2026-12-03T12:35:12.47393785Z","Action":"start","Package":"github.com/muesli/termenv/ansi_new"}
+{"Time":"2026-12-03T12:35:12.476646695Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTokenize_PartialSequenceDoesNotPanic"}
+{"Time":"2026-12-03T12:35:12.476675436Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTokenize_PartialSequenceDoesNotPanic","Output":"=== RUN   TestTokenize_PartialSequenceDoesNotPanic\n"}
+{"Time":"2026-12-03T12:35:12.47674431Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTokenize_PartialSequenceDoesNotPanic","Output":"--- PASS: TestTokenize_PartialSequenceDoesNotPanic (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.47675665Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTokenize_PartialSequenceDoesNotPanic","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.476764391Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTokenize_ClassifiesTokenKinds"}
+{"Time":"2026-12-03T12:35:12.476770041Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTokenize_ClassifiesTokenKinds","Output":"=== RUN   TestTokenize_ClassifiesTokenKinds\n"}
+{"Time":"2026-12-03T12:35:12.476788902Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTokenize_ClassifiesTokenKinds","Output":"--- PASS: TestTokenize_ClassifiesTokenKinds (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.476794682Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTokenize_ClassifiesTokenKinds","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.476799972Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTokenize_CompoundResetClassifiedAsReset"}
+{"Time":"2026-12-03T12:35:12.476804593Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTokenize_CompoundResetClassifiedAsReset","Output":"=== RUN   TestTokenize_CompoundResetClassifiedAsReset\n"}
+{"Time":"2026-12-03T12:35:12.476818263Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTokenize_CompoundResetClassifiedAsReset","Output":"--- PASS: TestTokenize_CompoundResetClassifiedAsReset (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.476823703Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTokenize_CompoundResetClassifiedAsReset","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.476829724Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_CuttingThroughMultiParamSGR"}
+{"Time":"2026-12-03T12:35:12.476834114Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_CuttingThroughMultiParamSGR","Output":"=== RUN   TestTruncate_CuttingThroughMultiParamSGR\n"}
+{"Time":"2026-12-03T12:35:12.476840324Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_CuttingThroughMultiParamSGR","Output":"--- PASS: TestTruncate_CuttingThroughMultiParamSGR (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.476846704Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_CuttingThroughMultiParamSGR","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.476851975Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_WideUnicodeAtBoundary_WithinSGR"}
+{"Time":"2026-12-03T12:35:12.476857315Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_WideUnicodeAtBoundary_WithinSGR","Output":"=== RUN   TestTruncate_WideUnicodeAtBoundary_WithinSGR\n"}
+{"Time":"2026-12-03T12:35:12.476863365Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_WideUnicodeAtBoundary_WithinSGR","Output":"--- PASS: TestTruncate_WideUnicodeAtBoundary_WithinSGR (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.476870536Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_WideUnicodeAtBoundary_WithinSGR","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.476875876Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_HyperlinkCloseInsertedWhenMissingClose"}
+{"Time":"2026-12-03T12:35:12.476882876Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_HyperlinkCloseInsertedWhenMissingClose","Output":"=== RUN   TestTruncate_HyperlinkCloseInsertedWhenMissingClose\n"}
+{"Time":"2026-12-03T12:35:12.476889117Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_HyperlinkCloseInsertedWhenMissingClose","Output":"--- PASS: TestTruncate_HyperlinkCloseInsertedWhenMissingClose (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.476895857Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_HyperlinkCloseInsertedWhenMissingClose","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.476901447Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_TailFitsWithinWidthBudget_AndIsStyled"}
+{"Time":"2026-12-03T12:35:12.476906747Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_TailFitsWithinWidthBudget_AndIsStyled","Output":"=== RUN   TestTruncate_TailFitsWithinWidthBudget_AndIsStyled\n"}
+{"Time":"2026-12-03T12:35:12.476921048Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_TailFitsWithinWidthBudget_AndIsStyled","Output":"--- PASS: TestTruncate_TailFitsWithinWidthBudget_AndIsStyled (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.476927979Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_TailFitsWithinWidthBudget_AndIsStyled","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.476935819Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_TailInheritsActiveStyle"}
+{"Time":"2026-12-03T12:35:12.476941979Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_TailInheritsActiveStyle","Output":"=== RUN   TestTruncate_TailInheritsActiveStyle\n"}
+{"Time":"2026-12-03T12:35:12.476947869Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_TailInheritsActiveStyle","Output":"--- PASS: TestTruncate_TailInheritsActiveStyle (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.47695384Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_TailInheritsActiveStyle","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.47695904Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_StripANSI_RemovesOSCAndCSI_FromTruncatedOutput"}
+{"Time":"2026-12-03T12:35:12.476964441Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_StripANSI_RemovesOSCAndCSI_FromTruncatedOutput","Output":"=== RUN   TestTruncate_StripANSI_RemovesOSCAndCSI_FromTruncatedOutput\n"}
+{"Time":"2026-12-03T12:35:12.476972001Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_StripANSI_RemovesOSCAndCSI_FromTruncatedOutput","Output":"--- PASS: TestTruncate_StripANSI_RemovesOSCAndCSI_FromTruncatedOutput (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.476978281Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_StripANSI_RemovesOSCAndCSI_FromTruncatedOutput","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.476983471Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_HasANSI_DetectsOSC_InTruncatedOutput"}
+{"Time":"2026-12-03T12:35:12.476989872Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_HasANSI_DetectsOSC_InTruncatedOutput","Output":"=== RUN   TestTruncate_HasANSI_DetectsOSC_InTruncatedOutput\n"}
+{"Time":"2026-12-03T12:35:12.476996042Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_HasANSI_DetectsOSC_InTruncatedOutput","Output":"--- PASS: TestTruncate_HasANSI_DetectsOSC_InTruncatedOutput (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.477002072Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_HasANSI_DetectsOSC_InTruncatedOutput","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.477007183Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_PreserveResets_ReopensAfterShortReset"}
+{"Time":"2026-12-03T12:35:12.477014633Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_PreserveResets_ReopensAfterShortReset","Output":"=== RUN   TestTruncate_PreserveResets_ReopensAfterShortReset\n"}
+{"Time":"2026-12-03T12:35:12.477021193Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_PreserveResets_ReopensAfterShortReset","Output":"--- PASS: TestTruncate_PreserveResets_ReopensAfterShortReset (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.477027584Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_PreserveResets_ReopensAfterShortReset","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.477032844Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_OSC8InsideSGRStyling"}
+{"Time":"2026-12-03T12:35:12.477040124Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_OSC8InsideSGRStyling","Output":"=== RUN   TestTruncate_OSC8InsideSGRStyling\n"}
+{"Time":"2026-12-03T12:35:12.477045994Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_OSC8InsideSGRStyling","Output":"--- PASS: TestTruncate_OSC8InsideSGRStyling (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.477053115Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_OSC8InsideSGRStyling","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.477058445Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestANSIWidth_ZeroWidthSpaceIsZeroWidth"}
+{"Time":"2026-12-03T12:35:12.477064506Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestANSIWidth_ZeroWidthSpaceIsZeroWidth","Output":"=== RUN   TestANSIWidth_ZeroWidthSpaceIsZeroWidth\n"}
+{"Time":"2026-12-03T12:35:12.477070686Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestANSIWidth_ZeroWidthSpaceIsZeroWidth","Output":"--- PASS: TestANSIWidth_ZeroWidthSpaceIsZeroWidth (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.477076706Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestANSIWidth_ZeroWidthSpaceIsZeroWidth","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.477081836Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_ZeroWidthUnicodeAndControlSequences_DoNotCount"}
+{"Time":"2026-12-03T12:35:12.477088056Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_ZeroWidthUnicodeAndControlSequences_DoNotCount","Output":"=== RUN   TestTruncate_ZeroWidthUnicodeAndControlSequences_DoNotCount\n"}
+{"Time":"2026-12-03T12:35:12.477094277Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_ZeroWidthUnicodeAndControlSequences_DoNotCount","Output":"--- PASS: TestTruncate_ZeroWidthUnicodeAndControlSequences_DoNotCount (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.477100317Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_ZeroWidthUnicodeAndControlSequences_DoNotCount","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.477105568Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_DoesNotSplitOSCSequence_WhenWidthZero"}
+{"Time":"2026-12-03T12:35:12.477113188Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_DoesNotSplitOSCSequence_WhenWidthZero","Output":"=== RUN   TestTruncate_DoesNotSplitOSCSequence_WhenWidthZero\n"}
+{"Time":"2026-12-03T12:35:12.477126238Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_DoesNotSplitOSCSequence_WhenWidthZero","Output":"    truncate_test.go:213: want \"\\x1b]8;;https://example.com\\x1b\\\\\\x1b]8;;\\x1b\\\\\", got \"\"\n"}
+{"Time":"2026-12-03T12:35:12.477134909Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_DoesNotSplitOSCSequence_WhenWidthZero","Output":"--- FAIL: TestTruncate_DoesNotSplitOSCSequence_WhenWidthZero (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.477140209Z","Action":"fail","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_DoesNotSplitOSCSequence_WhenWidthZero","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.47714811Z","Action":"run","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_DoesNotSplitCSIOrOSC_WhenWidthZero"}
+{"Time":"2026-12-03T12:35:12.47715275Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_DoesNotSplitCSIOrOSC_WhenWidthZero","Output":"=== RUN   TestTruncate_DoesNotSplitCSIOrOSC_WhenWidthZero\n"}
+{"Time":"2026-12-03T12:35:12.47716116Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_DoesNotSplitCSIOrOSC_WhenWidthZero","Output":"--- PASS: TestTruncate_DoesNotSplitCSIOrOSC_WhenWidthZero (0.00s)\n"}
+{"Time":"2026-12-03T12:35:12.477166551Z","Action":"pass","Package":"github.com/muesli/termenv/ansi_new","Test":"TestTruncate_DoesNotSplitCSIOrOSC_WhenWidthZero","Elapsed":0}
+{"Time":"2026-12-03T12:35:12.477172431Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Output":"FAIL\n"}
+{"Time":"2026-12-03T12:35:12.477615423Z","Action":"output","Package":"github.com/muesli/termenv/ansi_new","Output":"FAIL\tgithub.com/muesli/termenv/ansi_new\t0.003s\n"}
+{"Time":"2026-12-03T12:35:12.477631804Z","Action":"fail","Package":"github.com/muesli/termenv/ansi_new","Elapsed":0.004}
+===== grade =====
+[verifier] ===== FAILURES (1) =====
+[verifier] ✗ [f2p] github.com/muesli/termenv/ansi_new.TestTruncate_DoesNotSplitOSCSequence_WhenWidthZero
+    === RUN   TestTruncate_DoesNotSplitOSCSequence_WhenWidthZero
+        truncate_test.go:213: want "\x1b]8;;https://example.com\x1b\\\x1b]8;;\x1b\\", got ""
+    --- FAIL: TestTruncate_DoesNotSplitOSCSequence_WhenWidthZero (0.00s)
+P2P 87/87 pass 0 fail; F2P 34/35 pass 1 fail; PARTIAL 0.9918032786885246; BINARY 0
+[verifier] reward.json={"reward": 0, "f2p_total": 35, "f2p_passed": 34, "p2p_total": 87, "p2p_passed": 87, "f2p": 0.9714285714285714, "p2p": 1.0, "partial": 0.9918032786885246}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="15" failures="0" errors="0" time="0.83">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-03T23:50:04.809Z" hostname="7e34082a6c84" tests="2" failures="0" errors="0" skipped="0" time="0.011780107">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.002078038">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.008608773">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/handlers/agentDelegation.test.ts" timestamp="2026-12-03T23:50:04.810Z" hostname="7e34082a6c84" tests="7" failures="0" errors="0" skipped="0" time="0.018164435">
+        <testcase classname="tests/handlers/agentDelegation.test.ts" name="recursive agent delegation &gt; runs the sub-agent and re-invokes the delegator with the tool_result" time="0.010161948">
+        </testcase>
+        <testcase classname="tests/handlers/agentDelegation.test.ts" name="recursive agent delegation &gt; emits a stream error and an error tool_result for an unknown agent" time="0.001351877">
+        </testcase>
+        <testcase classname="tests/handlers/agentDelegation.test.ts" name="recursive agent delegation &gt; only feeds back an error tool_result when the sub-agent fails" time="0.001080915">
+        </testcase>
+        <testcase classname="tests/handlers/agentDelegation.test.ts" name="recursive agent delegation &gt; treats a thrown sub-agent run as an error tool_result" time="0.000995872">
+        </testcase>
+        <testcase classname="tests/handlers/agentDelegation.test.ts" name="recursive agent delegation &gt; uses a placeholder when the sub-agent produces no text" time="0.000915178">
+        </testcase>
+        <testcase classname="tests/handlers/agentDelegation.test.ts" name="recursive agent delegation &gt; detects circular delegation" time="0.000800444">
+        </testcase>
+        <testcase classname="tests/handlers/agentDelegation.test.ts" name="recursive agent delegation &gt; supports nested delegation across multiple agents" time="0.001361797">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-03T23:50:04.811Z" hostname="7e34082a6c84" tests="6" failures="0" errors="0" skipped="0" time="0.009531752">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.001525674">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000327284">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.000186978">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.000613306">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000883247">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.005009901">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,16 @@
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Running command: apt-get update && apt-get install -y curl
+Command outputs captured
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && mkdir -p /tmp/harbor-pi-agent && chmod 700 /tmp/harbor-pi-agent
+Command outputs captured
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && chmod 600 /tmp/harbor-pi-agent/models.json
+Command outputs captured
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && pi_instruction_67bcda598e234bf19e6b8e7b76ce2bde="$PI_INSTRUCTION_67BCDA598E234BF19E6B8E7B76CE2BDE"; unset PI_INSTRUCTION_67BCDA598E234BF19E6B8E7B76CE2BDE; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && printf "%s" "$pi_instruction_67bcda598e234bf19e6b8e7b76ce2bde" | PI_CODING_AGENT_DIR=/tmp/harbor-pi-agent pi --print --mode json --session-dir /logs/agent/pi/sessions --provider harbor-endpoint --model deepseek-flash --thinking high 2>&1 | grep -v '"type":"message_update"' | stdbuf -oL tee /logs/agent/pi.txt
+Command outputs captured
+Wrote Pi trajectory to jobs/hard12-pi-20261203-181907-batch06/batched-eval-parity__ReHnBWn/agent/trajectory.json
+Collecting main service artifacts
+Run-specific allowlist host(s) ['api.deepseek.com'] are ignored because the effective network policy is public.

@@ -1,0 +1,67 @@
+# Use this repository
+
+## Repository layout
+
+```text
+adapter/             Harbor adapters and model/provider resolution.
+agents/
+  alarm/             Delayed notifications to your Bench run.
+  bench/             Benchmark operator.
+harness/             Skiller evaluation flow, instructions, profile, and providers.
+benchs/              Benchmark reports and selected evidence, grouped by evaluated agent.
+docs/                Execution guides and report formats.
+issues/              Incident reports and supporting evidence.
+scripts/             Evaluation launchers.
+tests/               Adapter and agent configuration tests.
+todo/                Planned improvements.
+
+Local, ignored directories:
+.venv/               Harbor Python environment.
+python/              Downloaded Python runtimes.
+datasets/hard12/      Downloaded Hard12 tasks.
+dist/                Downloaded Skiller wheels.
+jobs/                Full original Harbor jobs.
+logs/                Launcher logs.
+diagnostics/         Local diagnostic artifacts.
+```
+
+Keep downloaded data, environments, full jobs, and credentials out of Git. Ignoring a path does not untrack files already committed; do not delete or rewrite historical evidence as part of a benchmark run.
+
+## Benchmark files
+
+Keep each execution separate:
+
+```text
+benchs/<agent>/<execution-id>/
+  bench.md
+  inprogress.md
+  tasks/
+    <task-id>/
+      <task-id>.md
+      trials/
+        <trial-id>/
+          result.json
+          verifier/
+          exception.txt       Only if an error occurred.
+```
+
+Copy only the selected per-task artifacts described in [Run the full Hard12 benchmark]. Keep the full originals in local `jobs/`; do not copy job summaries into task directories. Selected verifier logs under this report structure are allowed by `.gitignore`, despite the general `*.log` exclusion. Review every selected artifact for sensitive data before committing it.
+
+## Execution guides
+
+- [Guide to running Hard12 with Harbor]: dataset, limits, and built-in-agent execution.
+- [Use an agent adapter with Harbor]: Skiller installation and configuration.
+- [Run the full Hard12 benchmark]: batches, progress checks, and results.
+- [Schedule an alarm]: notifications to resume your own Bench run.
+
+## Preflight checks
+
+Before launching a benchmark, complete [Preflight checks] and record the outcome in the execution's `inprogress.md`.
+
+# Repo Contributions
+
+- Work on a branch named `bench/<execution-id>` and submit changes through a pull request.
+- Commit only files relevant to the execution: reports, selected trial evidence, and related incident reports. Keep unrelated user changes out of your commits.
+- Do not commit full jobs, downloaded tasks, wheels, environments, credentials, or launcher logs. Do not force-add ignored artifacts to bypass this policy.
+- Review staged contents for sensitive data and run `git diff --check` before committing.
+- Describe results, incidents, and authorized replacements in the PR. Preserve original evidence and do not overwrite previous executions.

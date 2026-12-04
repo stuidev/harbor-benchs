@@ -1,0 +1,36 @@
+# Local environments and downloaded Python runtimes
+/.venv/
+/python/
+
+# Downloaded tasks and experiment data
+/datasets/
+/logs/
+/diagnostics/
+*.log
+
+# Build artifacts
+/dist/
+/build/
+*.egg-info/
+*.whl
+
+# Python and tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Full Harbor jobs stay local
+/jobs/
+
+# Preserve selected verifier logs in benchmark reports
+!/benchs/**/tasks/*/trials/*/verifier/**/*.log

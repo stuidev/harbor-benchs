@@ -1,0 +1,1083 @@
+diff --git a/ansi/ansi.go b/ansi/ansi.go
+new file mode 100644
+index 0000000..fa5252a
+--- /dev/null
++++ b/ansi/ansi.go
+@@ -0,0 +1,237 @@
++// Package ansi provides ANSI-aware tokenization, width calculation and
++// truncation of terminal strings.
++package ansi
++
++import (
++	"strconv"
++	"strings"
++
++	"github.com/rivo/uniseg"
++)
++
++const (
++	esc = '\x1b'
++	bel = '\x07'
++)
++
++// TokenType describes the kind of a token returned by Tokenize.
++type TokenType int
++
++const (
++	// TokenText is a run of printable text.
++	TokenText TokenType = iota
++	// TokenSGR is a Select Graphic Rendition sequence.
++	TokenSGR
++	// TokenReset is an SGR sequence that resets the active style.
++	TokenReset
++	// TokenHyperlinkOpen opens an OSC 8 hyperlink.
++	TokenHyperlinkOpen
++	// TokenHyperlinkClose closes an OSC 8 hyperlink.
++	TokenHyperlinkClose
++)
++
++// Token is a single unit of an ANSI string.
++type Token struct {
++	Type TokenType
++	// Raw is the original input this token was produced from. For text tokens
++	// this includes the literal text; for escape sequences it includes the
++	// complete sequence.
++	Raw string
++	// Text is the visible text of the token. It is empty for escape sequences.
++	Text string
++}
++
++type escapeKind int
++
++const (
++	escapeOther escapeKind = iota
++	escapeCSI
++	escapeOSC
++)
++
++// Tokenize splits s into printable text, SGR, reset and OSC 8 hyperlink
++// tokens. Unrecognized escape sequences are returned as zero-width text
++// tokens so that callers can still emit them verbatim.
++func Tokenize(s string) []Token {
++	var tokens []Token
++	for i := 0; i < len(s); {
++		if s[i] != esc {
++			j := strings.IndexByte(s[i:], esc)
++			if j < 0 {
++				j = len(s) - i
++			}
++			text := s[i : i+j]
++			tokens = append(tokens, Token{Type: TokenText, Raw: text, Text: text})
++			i += j
++			continue
++		}
++
++		raw, kind := scanEscape(s, i)
++		if raw == "" {
++			// Should not happen, but never loop forever.
++			i++
++			continue
++		}
++
++		tokens = append(tokens, classifyEscape(raw, kind))
++		i += len(raw)
++	}
++
++	return tokens
++}
++
++func classifyEscape(raw string, kind escapeKind) Token {
++	switch kind {
++	case escapeCSI:
++		if raw[len(raw)-1] == 'm' {
++			if isResetSGR(raw) {
++				return Token{Type: TokenReset, Raw: raw}
++			}
++			return Token{Type: TokenSGR, Raw: raw}
++		}
++	case escapeOSC:
++		if t, ok := hyperlinkTokenType(raw); ok {
++			return Token{Type: t, Raw: raw}
++		}
++	}
++
++	return Token{Type: TokenText, Raw: raw}
++}
++
++// scanEscape returns the complete escape sequence starting at position i and
++// its kind. The returned string is never empty.
++func scanEscape(s string, i int) (string, escapeKind) {
++	if i+1 >= len(s) {
++		return s[i:], escapeOther
++	}
++
++	switch s[i+1] {
++	case '[':
++		j := i + 2
++		for j < len(s) {
++			b := s[j]
++			j++
++			if b >= 0x40 && b <= 0x7e {
++				return s[i:j], escapeCSI
++			}
++		}
++		return s[i:], escapeOther
++	case ']':
++		j := i + 2
++		for j < len(s) {
++			if s[j] == bel {
++				return s[i : j+1], escapeOSC
++			}
++			if s[j] == esc && j+1 < len(s) && s[j+1] == '\\' {
++				return s[i : j+2], escapeOSC
++			}
++			j++
++		}
++		return s[i:], escapeOther
++	default:
++		j := i + 1
++		if s[j] >= 0x20 && s[j] <= 0x2f {
++			// Escape sequence with intermediate bytes, e.g. ESC ( B.
++			j++
++			for j < len(s) {
++				b := s[j]
++				j++
++				if b >= 0x30 && b <= 0x7e {
++					return s[i:j], escapeOther
++				}
++				if b < 0x20 || b > 0x2f {
++					return s[i:j], escapeOther
++				}
++			}
++			return s[i:], escapeOther
++		}
++		return s[i : j+1], escapeOther
++	}
++}
++
++// isResetSGR reports whether raw is an SGR sequence that resets the style.
++// Both ESC[m and any ESC[...m with a parameter parsing to zero are resets.
++func isResetSGR(raw string) bool {
++	if len(raw) < 3 || raw[len(raw)-1] != 'm' {
++		return false
++	}
++
++	params := raw[2 : len(raw)-1]
++	if params == "" {
++		return true
++	}
++
++	// Sub-parameters are separated by colons, e.g. 4:0.
++	params = strings.ReplaceAll(params, ":", ";")
++	for _, p := range strings.Split(params, ";") {
++		if p == "" {
++			// An empty parameter is treated as zero.
++			return true
++		}
++		n, err := strconv.Atoi(p)
++		if err == nil && n == 0 {
++			return true
++		}
++	}
++
++	return false
++}
++
++// hyperlinkTokenType returns the token type for an OSC 8 sequence, if raw is
++// one.
++func hyperlinkTokenType(raw string) (TokenType, bool) {
++	const oscPrefix = "\x1b]"
++	if !strings.HasPrefix(raw, oscPrefix) {
++		return TokenText, false
++	}
++
++	body := raw[len(oscPrefix):]
++	switch {
++	case strings.HasSuffix(body, "\x1b\\"):
++		body = body[:len(body)-2]
++	case strings.HasSuffix(body, string(bel)):
++		body = body[:len(body)-1]
++	default:
++		return TokenText, false
++	}
++
++	if !strings.HasPrefix(body, "8;") {
++		return TokenText, false
++	}
++
++	rest := body[2:]
++	idx := strings.IndexByte(rest, ';')
++	uri := ""
++	if idx >= 0 {
++		uri = rest[idx+1:]
++	}
++
++	if uri == "" {
++		return TokenHyperlinkClose, true
++	}
++	return TokenHyperlinkOpen, true
++}
++
++// StripANSI returns s with all escape sequences removed.
++func StripANSI(s string) string {
++	tokens := Tokenize(s)
++	var b strings.Builder
++	b.Grow(len(s))
++	for _, t := range tokens {
++		if t.Type == TokenText {
++			b.WriteString(t.Text)
++		}
++	}
++	return b.String()
++}
++
++// ANSIWidth returns the visible width of s. ANSI escape sequences have zero
++// width.
++func ANSIWidth(s string) int {
++	return uniseg.StringWidth(StripANSI(s))
++}
++
++// HasANSI reports whether s contains ANSI escape sequences.
++func HasANSI(s string) bool {
++	return StripANSI(s) != s
++}
+diff --git a/ansi/ansi_test.go b/ansi/ansi_test.go
+new file mode 100644
+index 0000000..b86c0d0
+--- /dev/null
++++ b/ansi/ansi_test.go
+@@ -0,0 +1,198 @@
++package ansi
++
++import (
++	"reflect"
++	"testing"
++)
++
++func TestTokenize(t *testing.T) {
++	tests := []struct {
++		name string
++		in   string
++		want []Token
++	}{
++		{
++			name: "text",
++			in:   "hello",
++			want: []Token{{Type: TokenText, Raw: "hello", Text: "hello"}},
++		},
++		{
++			name: "sgr and reset",
++			in:   "\x1b[31mred\x1b[0m",
++			want: []Token{
++				{Type: TokenSGR, Raw: "\x1b[31m"},
++				{Type: TokenText, Raw: "red", Text: "red"},
++				{Type: TokenReset, Raw: "\x1b[0m"},
++			},
++		},
++		{
++			name: "empty reset",
++			in:   "\x1b[m",
++			want: []Token{{Type: TokenReset, Raw: "\x1b[m"}},
++		},
++		{
++			name: "reset with zero parameter",
++			in:   "\x1b[1;0m",
++			want: []Token{{Type: TokenReset, Raw: "\x1b[1;0m"}},
++		},
++		{
++			name: "non reset",
++			in:   "\x1b[1;31m",
++			want: []Token{{Type: TokenSGR, Raw: "\x1b[1;31m"}},
++		},
++		{
++			name: "hyperlink open",
++			in:   "\x1b]8;;https://example.com\x1b\\",
++			want: []Token{{Type: TokenHyperlinkOpen, Raw: "\x1b]8;;https://example.com\x1b\\"}},
++		},
++		{
++			name: "hyperlink close",
++			in:   "\x1b]8;;\x1b\\",
++			want: []Token{{Type: TokenHyperlinkClose, Raw: "\x1b]8;;\x1b\\"}},
++		},
++		{
++			name: "hyperlink bel",
++			in:   "\x1b]8;;https://example.com\a",
++			want: []Token{{Type: TokenHyperlinkOpen, Raw: "\x1b]8;;https://example.com\a"}},
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if got := Tokenize(tt.in); !reflect.DeepEqual(got, tt.want) {
++				t.Fatalf("Tokenize(%q) = %#v, want %#v", tt.in, got, tt.want)
++			}
++		})
++	}
++}
++
++func TestStripANSIAndWidth(t *testing.T) {
++	tests := []struct {
++		in    string
++		strip string
++		width int
++		ansi  bool
++	}{
++		{"hello", "hello", 5, false},
++		{"\x1b[31mhello\x1b[0m", "hello", 5, true},
++		{"\x1b[31mhéllo\x1b[0m", "héllo", 5, true},
++		{"\x1b[31m日本\x1b[0m", "日本", 4, true},
++		{"a​b", "a​b", 2, false},
++		{"\x1b]8;;https://example.com\x1b\\link\x1b]8;;\x1b\\", "link", 4, true},
++		{"\x1b[2J", "", 0, true},
++	}
++
++	for _, tt := range tests {
++		if got := StripANSI(tt.in); got != tt.strip {
++			t.Errorf("StripANSI(%q) = %q, want %q", tt.in, got, tt.strip)
++		}
++		if got := ANSIWidth(tt.in); got != tt.width {
++			t.Errorf("ANSIWidth(%q) = %d, want %d", tt.in, got, tt.width)
++		}
++		if got := HasANSI(tt.in); got != tt.ansi {
++			t.Errorf("HasANSI(%q) = %v, want %v", tt.in, got, tt.ansi)
++		}
++	}
++}
++
++func TestTruncateANSI(t *testing.T) {
++	tests := []struct {
++		name  string
++		in    string
++		width int
++		opts  TruncateOptions
++		want  string
++	}{
++		{
++			name:  "no truncation",
++			in:    "\x1b[31mhello\x1b[0m",
++			width: 5,
++			want:  "\x1b[31mhello\x1b[0m",
++		},
++		{
++			name:  "plain truncation with tail",
++			in:    "hello world",
++			width: 8,
++			opts:  TruncateOptions{Tail: "..."},
++			want:  "hello...",
++		},
++		{
++			name:  "tail inherits style",
++			in:    "\x1b[31mhello world",
++			width: 8,
++			opts:  TruncateOptions{Tail: "..."},
++			want:  "\x1b[31mhello...\x1b[0m",
++		},
++		{
++			name:  "final reset",
++			in:    "\x1b[31mhello world",
++			width: 5,
++			want:  "\x1b[31mhello\x1b[0m",
++		},
++		{
++			name:  "preserve resets",
++			in:    "\x1b[31mhello\x1b[0m world",
++			width: 8,
++			opts:  TruncateOptions{PreserveResets: true},
++			want:  "\x1b[31mhello\x1b[0m\x1b[31m wo\x1b[0m",
++		},
++		{
++			name:  "preserve reset run",
++			in:    "\x1b[31mhello\x1b[0m\x1b[0m world",
++			width: 8,
++			opts:  TruncateOptions{PreserveResets: true},
++			want:  "\x1b[31mhello\x1b[0m\x1b[0m\x1b[31m wo\x1b[0m",
++		},
++		{
++			name:  "preserve resets at boundary",
++			in:    "\x1b[31mhello\x1b[0m world",
++			width: 5,
++			opts:  TruncateOptions{PreserveResets: true},
++			want:  "\x1b[31mhello\x1b[0m",
++		},
++		{
++			name:  "does not split escape sequences",
++			in:    "\x1b[38;5;196mhello",
++			width: 2,
++			want:  "\x1b[38;5;196mhe\x1b[0m",
++		},
++		{
++			name:  "non SGR CSI zero width",
++			in:    "ab\x1b[2Jcd",
++			width: 3,
++			want:  "ab\x1b[2Jc",
++		},
++		{
++			name:  "wide runes",
++			in:    "日本",
++			width: 3,
++			want:  "日",
++		},
++		{
++			name:  "zero width space",
++			in:    "a​b",
++			width: 1,
++			want:  "a​",
++		},
++		{
++			name:  "close hyperlink",
++			in:    "\x1b]8;;https://example.com\x1b\\hello",
++			width: 2,
++			want:  "\x1b]8;;https://example.com\x1b\\he\x1b]8;;\x1b\\",
++		},
++		{
++			name:  "hyperlink already closed",
++			in:    "\x1b]8;;https://example.com\x1b\\hello\x1b]8;;\x1b\\",
++			width: 2,
++			want:  "\x1b]8;;https://example.com\x1b\\he\x1b]8;;\x1b\\",
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if got := TruncateANSI(tt.in, tt.width, tt.opts); got != tt.want {
++				t.Fatalf("TruncateANSI(%q, %d, %#v) = %q, want %q", tt.in, tt.width, tt.opts, got, tt.want)
++			}
++		})
++	}
++}
+diff --git a/ansi/truncate.go b/ansi/truncate.go
+new file mode 100644
+index 0000000..d0f72b6
+--- /dev/null
++++ b/ansi/truncate.go
+@@ -0,0 +1,161 @@
++package ansi
++
++import (
++	"strings"
++
++	"github.com/rivo/uniseg"
++)
++
++const (
++	csiSeq = "\x1b["
++	oscSeq = "\x1b]"
++	stSeq  = "\x1b\\"
++	reset  = csiSeq + "0m"
++	linkST = oscSeq + "8;;" + stSeq
++)
++
++// TruncateOptions controls ANSI-aware truncation.
++type TruncateOptions struct {
++	// Tail is appended to truncated strings. It counts towards the requested
++	// width and inherits the styles active at the truncation point.
++	Tail string
++	// PreserveResets re-opens the enclosing style after every reset run.
++	PreserveResets bool
++}
++
++// TruncateANSI shortens s to the given visible width. ANSI escape sequences
++// are never split and do not count towards the width. If s needs to be
++// truncated, opts.Tail is appended, any active style is reset and open OSC 8
++// hyperlinks are closed.
++func TruncateANSI(s string, width int, opts TruncateOptions) string {
++	if width <= 0 {
++		return ""
++	}
++
++	if ANSIWidth(s) <= width {
++		return s
++	}
++
++	tailWidth := ANSIWidth(opts.Tail)
++	if tailWidth >= width {
++		return truncateTail(opts.Tail, width)
++	}
++
++	budget := width - tailWidth
++	tokens := Tokenize(s)
++
++	var b strings.Builder
++	b.Grow(len(s))
++
++	active := make([]string, 0, 4)
++	openHyperlink := false
++	styleOpen := false
++	pendingReopen := false
++	truncated := false
++	cur := 0
++
++	// reopen writes the enclosing style if a reset run was encountered but no
++	// output has followed it yet. This keeps the output free of redundant
++	// re-open/reset pairs at the truncation boundary.
++	reopen := func() {
++		if !pendingReopen {
++			return
++		}
++		b.WriteString(strings.Join(active, ""))
++		pendingReopen = false
++		styleOpen = true
++	}
++
++loop:
++	for i := 0; i < len(tokens); i++ {
++		tok := tokens[i]
++
++		switch tok.Type {
++		case TokenText:
++			if tok.Text == "" {
++				// Unrecognized escape sequence: zero visible width.
++				reopen()
++				b.WriteString(tok.Raw)
++				continue
++			}
++
++			g := uniseg.NewGraphemes(tok.Text)
++			for g.Next() {
++				w := g.Width()
++				if cur+w > budget {
++					truncated = true
++					break loop
++				}
++				reopen()
++				b.WriteString(g.Str())
++				cur += w
++			}
++
++		case TokenSGR:
++			reopen()
++			b.WriteString(tok.Raw)
++			active = append(active, tok.Raw)
++			styleOpen = true
++
++		case TokenReset:
++			// Consume the whole run of consecutive resets before deciding
++			// whether to re-open the enclosing style.
++			for ; i < len(tokens) && tokens[i].Type == TokenReset; i++ {
++				b.WriteString(tokens[i].Raw)
++			}
++			i--
++
++			styleOpen = false
++			if opts.PreserveResets && len(active) > 0 {
++				pendingReopen = true
++			} else {
++				active = active[:0]
++			}
++
++		case TokenHyperlinkOpen:
++			reopen()
++			b.WriteString(tok.Raw)
++			openHyperlink = true
++
++		case TokenHyperlinkClose:
++			reopen()
++			b.WriteString(tok.Raw)
++			openHyperlink = false
++		}
++	}
++
++	if truncated && opts.Tail != "" {
++		reopen()
++		b.WriteString(opts.Tail)
++	}
++
++	if styleOpen {
++		b.WriteString(reset)
++	}
++	if openHyperlink {
++		b.WriteString(linkST)
++	}
++
++	return b.String()
++}
++
++// truncateTail truncates a tail that is at least as wide as the requested
++// width.
++func truncateTail(tail string, width int) string {
++	if tail == "" {
++		return ""
++	}
++
++	var b strings.Builder
++	cur := 0
++	g := uniseg.NewGraphemes(StripANSI(tail))
++	for g.Next() {
++		w := g.Width()
++		if cur+w > width {
++			break
++		}
++		b.WriteString(g.Str())
++		cur += w
++	}
++	return b.String()
++}
+diff --git a/output.go b/output.go
+index e4434de..f3e392a 100644
+--- a/output.go
++++ b/output.go
+@@ -26,13 +26,14 @@ type Output struct {
+ 	w       io.Writer
+ 	environ Environ
+ 
+-	assumeTTY bool
+-	unsafe    bool
+-	cache     bool
+-	fgSync    *sync.Once
+-	fgColor   Color
+-	bgSync    *sync.Once
+-	bgColor   Color
++	assumeTTY      bool
++	unsafe         bool
++	cache          bool
++	preserveResets bool
++	fgSync         *sync.Once
++	fgColor        Color
++	bgSync         *sync.Once
++	bgColor        Color
+ }
+ 
+ // Environ is an interface for getting environment variables.
+@@ -100,6 +101,21 @@ func WithProfile(profile Profile) OutputOption {
+ 	}
+ }
+ 
++// WithPreserveResets returns a new OutputOption that sets the default for
++// preserving styles across reset sequences in strings created by this Output.
++func WithPreserveResets(v bool) OutputOption {
++	return func(o *Output) {
++		o.preserveResets = v
++	}
++}
++
++// String returns a new Style using the Output's profile and defaults.
++func (o Output) String(s ...string) Style {
++	st := o.Profile.String(s...)
++	st.preserveResets = o.preserveResets
++	return st
++}
++
+ // WithColorCache returns a new OutputOption with fore- and background color values
+ // pre-fetched and cached.
+ func WithColorCache(v bool) OutputOption {
+diff --git a/style.go b/style.go
+index dedc1f9..1ada9b5 100644
+--- a/style.go
++++ b/style.go
+@@ -4,6 +4,7 @@ import (
+ 	"fmt"
+ 	"strings"
+ 
++	"github.com/muesli/termenv/ansi"
+ 	"github.com/rivo/uniseg"
+ )
+ 
+@@ -24,7 +25,8 @@ const (
+ type Style struct {
+ 	profile Profile
+ 	string
+-	styles []string
++	styles         []string
++	preserveResets bool
+ }
+ 
+ // String returns a new Style.
+@@ -53,7 +55,47 @@ func (t Style) Styled(s string) string {
+ 		return s
+ 	}
+ 
+-	return fmt.Sprintf("%s%sm%s%sm", CSI, seq, s, CSI+ResetSeq)
++	prefix := CSI + seq + "m"
++	if t.preserveResets {
++		s = reopenResets(s, prefix)
++	}
++
++	return fmt.Sprintf("%s%s%sm", prefix, s, CSI+ResetSeq)
++}
++
++// reopenResets re-opens the given SGR style after each run of reset
++// sequences in s.
++func reopenResets(s, style string) string {
++	tokens := ansi.Tokenize(s)
++	var b strings.Builder
++	b.Grow(len(s))
++
++	pending := false
++	for i := 0; i < len(tokens); i++ {
++		if tokens[i].Type != ansi.TokenReset {
++			if pending {
++				b.WriteString(style)
++				pending = false
++			}
++			b.WriteString(tokens[i].Raw)
++			continue
++		}
++
++		for ; i < len(tokens) && tokens[i].Type == ansi.TokenReset; i++ {
++			b.WriteString(tokens[i].Raw)
++		}
++		i--
++		pending = true
++	}
++
++	return b.String()
++}
++
++// PreserveResets returns a copy of the Style that re-opens its style after
++// each reset sequence contained in the styled text.
++func (t Style) PreserveResets() Style {
++	t.preserveResets = true
++	return t
+ }
+ 
+ // Foreground sets a foreground color.
+diff --git a/templatehelper.go b/templatehelper.go
+index 4c7c80f..a0b19aa 100644
+--- a/templatehelper.go
++++ b/templatehelper.go
+@@ -2,11 +2,26 @@ package termenv
+ 
+ import (
+ 	"text/template"
++
++	"github.com/muesli/termenv/ansi"
+ )
+ 
+ // TemplateFuncs returns template helpers for the given output.
+ func (o Output) TemplateFuncs() template.FuncMap {
+-	return TemplateFuncs(o.Profile)
++	truncate := func(width int, tail, s string) string {
++		return o.Truncate(s, width, TruncateOptions{Tail: tail})
++	}
++
++	if o.Profile == Ascii {
++		fns := noopTemplateFuncs()
++		fns["Truncate"] = truncate
++		fns["truncate"] = func(width int, s string) string {
++			return o.Truncate(s, width, TruncateOptions{})
++		}
++		return fns
++	}
++
++	return templateFuncs(o.Profile, o.String, truncate)
+ }
+ 
+ // TemplateFuncs contains a few useful template helpers.
+@@ -14,12 +29,20 @@ func (o Output) TemplateFuncs() template.FuncMap {
+ //nolint:mnd
+ func TemplateFuncs(p Profile) template.FuncMap {
+ 	if p == Ascii {
+-		return noopTemplateFuncs
++		return noopTemplateFuncs()
++	}
++
++	truncate := func(width int, tail, s string) string {
++		return ansi.TruncateANSI(s, width, TruncateOptions{Tail: tail})
+ 	}
+ 
++	return templateFuncs(p, p.String, truncate)
++}
++
++func templateFuncs(p Profile, newStyle func(...string) Style, truncate func(int, string, string) string) template.FuncMap {
+ 	return template.FuncMap{
+ 		"Color": func(values ...interface{}) string {
+-			s := p.String(values[len(values)-1].(string))
++			s := newStyle(values[len(values)-1].(string))
+ 			switch len(values) {
+ 			case 2:
+ 				s = s.Foreground(p.Color(values[0].(string)))
+@@ -32,7 +55,7 @@ func TemplateFuncs(p Profile) template.FuncMap {
+ 			return s.String()
+ 		},
+ 		"Foreground": func(values ...interface{}) string {
+-			s := p.String(values[len(values)-1].(string))
++			s := newStyle(values[len(values)-1].(string))
+ 			if len(values) == 2 {
+ 				s = s.Foreground(p.Color(values[0].(string)))
+ 			}
+@@ -40,43 +63,55 @@ func TemplateFuncs(p Profile) template.FuncMap {
+ 			return s.String()
+ 		},
+ 		"Background": func(values ...interface{}) string {
+-			s := p.String(values[len(values)-1].(string))
++			s := newStyle(values[len(values)-1].(string))
+ 			if len(values) == 2 {
+ 				s = s.Background(p.Color(values[0].(string)))
+ 			}
+ 
+ 			return s.String()
+ 		},
+-		"Bold":      styleFunc(p, Style.Bold),
+-		"Faint":     styleFunc(p, Style.Faint),
+-		"Italic":    styleFunc(p, Style.Italic),
+-		"Underline": styleFunc(p, Style.Underline),
+-		"Overline":  styleFunc(p, Style.Overline),
+-		"Blink":     styleFunc(p, Style.Blink),
+-		"Reverse":   styleFunc(p, Style.Reverse),
+-		"CrossOut":  styleFunc(p, Style.CrossOut),
++		"Bold":      styleFunc(newStyle, Style.Bold),
++		"Faint":     styleFunc(newStyle, Style.Faint),
++		"Italic":    styleFunc(newStyle, Style.Italic),
++		"Underline": styleFunc(newStyle, Style.Underline),
++		"Overline":  styleFunc(newStyle, Style.Overline),
++		"Blink":     styleFunc(newStyle, Style.Blink),
++		"Reverse":   styleFunc(newStyle, Style.Reverse),
++		"CrossOut":  styleFunc(newStyle, Style.CrossOut),
++		"Truncate":  truncate,
++		"truncate": func(width int, s string) string {
++			return truncate(width, "", s)
++		},
+ 	}
+ }
+ 
+-func styleFunc(p Profile, f func(Style) Style) func(...interface{}) string {
++func styleFunc(newStyle func(...string) Style, f func(Style) Style) func(...interface{}) string {
+ 	return func(values ...interface{}) string {
+-		s := p.String(values[0].(string))
++		s := newStyle(values[0].(string))
+ 		return f(s).String()
+ 	}
+ }
+ 
+-var noopTemplateFuncs = template.FuncMap{
+-	"Color":      noColorFunc,
+-	"Foreground": noColorFunc,
+-	"Background": noColorFunc,
+-	"Bold":       noStyleFunc,
+-	"Faint":      noStyleFunc,
+-	"Italic":     noStyleFunc,
+-	"Underline":  noStyleFunc,
+-	"Overline":   noStyleFunc,
+-	"Blink":      noStyleFunc,
+-	"Reverse":    noStyleFunc,
+-	"CrossOut":   noStyleFunc,
++func noopTemplateFuncs() template.FuncMap {
++	return template.FuncMap{
++		"Color":      noColorFunc,
++		"Foreground": noColorFunc,
++		"Background": noColorFunc,
++		"Bold":       noStyleFunc,
++		"Faint":      noStyleFunc,
++		"Italic":     noStyleFunc,
++		"Underline":  noStyleFunc,
++		"Overline":   noStyleFunc,
++		"Blink":      noStyleFunc,
++		"Reverse":    noStyleFunc,
++		"CrossOut":   noStyleFunc,
++		"Truncate": func(width int, tail, s string) string {
++			return ansi.TruncateANSI(ansi.StripANSI(s), width, TruncateOptions{Tail: ansi.StripANSI(tail)})
++		},
++		"truncate": func(width int, s string) string {
++			return ansi.TruncateANSI(ansi.StripANSI(s), width, TruncateOptions{})
++		},
++	}
+ }
+ 
+ func noColorFunc(values ...interface{}) string {
+diff --git a/truncate.go b/truncate.go
+new file mode 100644
+index 0000000..32d0697
+--- /dev/null
++++ b/truncate.go
+@@ -0,0 +1,79 @@
++package termenv
++
++import (
++	"strings"
++
++	"github.com/muesli/termenv/ansi"
++)
++
++// TruncateOptions controls ANSI-aware truncation.
++//
++// It is an alias of ansi.TruncateOptions.
++type TruncateOptions = ansi.TruncateOptions
++
++// TruncateANSI shortens s to the given visible width without splitting ANSI
++// escape sequences. If s needs to be truncated, opts.Tail is appended, active
++// styles are reset and open OSC 8 hyperlinks are closed.
++func TruncateANSI(s string, width int, opts TruncateOptions) string {
++	return ansi.TruncateANSI(s, width, opts)
++}
++
++// StripANSI returns s with all ANSI escape sequences removed.
++func StripANSI(s string) string {
++	return ansi.StripANSI(s)
++}
++
++// ANSIWidth returns the visible width of s, ignoring ANSI escape sequences.
++func ANSIWidth(s string) int {
++	return ansi.ANSIWidth(s)
++}
++
++// HasANSI reports whether s contains ANSI escape sequences.
++func HasANSI(s string) bool {
++	return ansi.HasANSI(s)
++}
++
++// Truncate shortens the Style's text to the given visible width and renders
++// it with the Style's attributes applied.
++//
++// Under the Ascii profile the returned text is plain and opts.Tail is
++// ignored.
++func (t Style) Truncate(width int, opts TruncateOptions) string {
++	if t.profile == Ascii {
++		return ansi.TruncateANSI(ansi.StripANSI(t.string), width, TruncateOptions{})
++	}
++
++	if len(t.styles) == 0 {
++		return ansi.TruncateANSI(t.string, width, opts)
++	}
++
++	seq := strings.Join(t.styles, ";")
++	if seq == "" {
++		return ansi.TruncateANSI(t.string, width, opts)
++	}
++
++	if t.preserveResets {
++		opts.PreserveResets = true
++	}
++
++	s := CSI + seq + "m" + t.string + CSI + ResetSeq + "m"
++	return ansi.TruncateANSI(s, width, opts)
++}
++
++// Truncate shortens s to the given visible width.
++//
++// Under the Ascii profile the returned text is plain, opts.Tail is included
++// and no ANSI escape sequences are emitted.
++func (o Output) Truncate(s string, width int, opts TruncateOptions) string {
++	if o.preserveResets {
++		opts.PreserveResets = true
++	}
++
++	if o.Profile == Ascii {
++		opts.PreserveResets = false
++		opts.Tail = ansi.StripANSI(opts.Tail)
++		return ansi.TruncateANSI(ansi.StripANSI(s), width, opts)
++	}
++
++	return ansi.TruncateANSI(s, width, opts)
++}
+diff --git a/truncate_test.go b/truncate_test.go
+new file mode 100644
+index 0000000..d9b936a
+--- /dev/null
++++ b/truncate_test.go
+@@ -0,0 +1,116 @@
++package termenv
++
++import (
++	"bytes"
++	"strings"
++	"testing"
++	"text/template"
++)
++
++func TestTruncateWrappers(t *testing.T) {
++	if got := TruncateANSI("\x1b[31mhello\x1b[0m", 3, TruncateOptions{}); got != "\x1b[31mhel\x1b[0m" {
++		t.Errorf("unexpected truncation: %q", got)
++	}
++	if got := StripANSI("\x1b[31mhello\x1b[0m"); got != "hello" {
++		t.Errorf("unexpected stripped string: %q", got)
++	}
++	if got := ANSIWidth("\x1b[31m日本\x1b[0m"); got != 4 {
++		t.Errorf("unexpected width: %d", got)
++	}
++	if !HasANSI("\x1b[31mhello\x1b[0m") {
++		t.Error("expected ANSI to be detected")
++	}
++}
++
++func TestStyleTruncate(t *testing.T) {
++	t.Run("ascii ignores tail", func(t *testing.T) {
++		got := Ascii.String("hello world").Bold().Truncate(8, TruncateOptions{Tail: "..."})
++		if got != "hello wo" {
++			t.Fatalf("unexpected result: %q", got)
++		}
++	})
++
++	t.Run("styled", func(t *testing.T) {
++		got := ANSI.String("hello world").Bold().Truncate(8, TruncateOptions{Tail: "..."})
++		want := "\x1b[1mhello...\x1b[0m"
++		if got != want {
++			t.Fatalf("unexpected result: %q, want %q", got, want)
++		}
++	})
++
++	t.Run("preserve resets", func(t *testing.T) {
++		s := String("ab\x1b[0mcdef").Bold().PreserveResets()
++		got := s.Truncate(5, TruncateOptions{})
++		want := "\x1b[1mab\x1b[0m\x1b[1mcde\x1b[0m"
++		if got != want {
++			t.Fatalf("unexpected result: %q, want %q", got, want)
++		}
++	})
++}
++
++func TestOutputTruncate(t *testing.T) {
++	t.Run("output default", func(t *testing.T) {
++		o := NewOutput(&bytes.Buffer{}, WithProfile(ANSI), WithPreserveResets(true))
++		got := o.Truncate("\x1b[31mhello\x1b[0m world", 8, TruncateOptions{})
++		want := "\x1b[31mhello\x1b[0m\x1b[31m wo\x1b[0m"
++		if got != want {
++			t.Fatalf("unexpected result: %q, want %q", got, want)
++		}
++	})
++
++	t.Run("option", func(t *testing.T) {
++		o := NewOutput(&bytes.Buffer{}, WithProfile(ANSI))
++		got := o.Truncate("\x1b[31mhello\x1b[0m world", 8, TruncateOptions{PreserveResets: true})
++		want := "\x1b[31mhello\x1b[0m\x1b[31m wo\x1b[0m"
++		if got != want {
++			t.Fatalf("unexpected result: %q, want %q", got, want)
++		}
++	})
++
++	t.Run("ascii", func(t *testing.T) {
++		o := NewOutput(&bytes.Buffer{}, WithProfile(Ascii))
++		got := o.Truncate("\x1b[31mhello world\x1b[0m", 8, TruncateOptions{Tail: "..."})
++		if got != "hello..." {
++			t.Fatalf("unexpected result: %q", got)
++		}
++	})
++}
++
++func TestOutputStringInheritsPreserveResets(t *testing.T) {
++	o := NewOutput(&bytes.Buffer{}, WithProfile(ANSI), WithPreserveResets(true))
++	if !o.String("x").preserveResets {
++		t.Fatal("expected Output.String to inherit preserve-resets")
++	}
++	if o.String("x").profile != ANSI {
++		t.Fatal("expected Output.String to inherit the profile")
++	}
++}
++
++func TestTruncateTemplateHelpers(t *testing.T) {
++	o := NewOutput(&bytes.Buffer{}, WithProfile(ANSI), WithPreserveResets(true))
++
++	const tpl = `{{ Truncate 8 "..." "hello world" }}|{{ truncate 5 "hello world" }}|{{ Bold "ab\x1b[0mcd" }}`
++	tmpl, err := template.New("test").Funcs(o.TemplateFuncs()).Parse(tpl)
++	if err != nil {
++		t.Fatal(err)
++	}
++
++	var buf bytes.Buffer
++	if err := tmpl.Execute(&buf, nil); err != nil {
++		t.Fatal(err)
++	}
++
++	parts := strings.Split(buf.String(), "|")
++	if len(parts) != 3 {
++		t.Fatalf("unexpected output: %q", buf.String())
++	}
++	if parts[0] != "hello..." {
++		t.Errorf("Truncate helper = %q", parts[0])
++	}
++	if parts[1] != "hello" {
++		t.Errorf("truncate helper = %q", parts[1])
++	}
++	if parts[2] != "\x1b[1mab\x1b[0m\x1b[1mcd\x1b[0m" {
++		t.Errorf("Bold helper did not preserve resets: %q", parts[2])
++	}
++}

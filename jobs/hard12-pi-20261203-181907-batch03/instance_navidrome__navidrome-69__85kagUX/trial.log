@@ -1,0 +1,11 @@
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Agent 'pi' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && mkdir -p /tmp/harbor-pi-agent && chmod 700 /tmp/harbor-pi-agent
+Command outputs captured
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && chmod 600 /tmp/harbor-pi-agent/models.json
+Command outputs captured
+Running command: export NVM_DIR="$HOME/.nvm"; mkdir -p "$NVM_DIR" && pi_instruction_6e877a018aad4d0d86d5be039614f30c="$PI_INSTRUCTION_6E877A018AAD4D0D86D5BE039614F30C"; unset PI_INSTRUCTION_6E877A018AAD4D0D86D5BE039614F30C; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && printf "%s" "$pi_instruction_6e877a018aad4d0d86d5be039614f30c" | PI_CODING_AGENT_DIR=/tmp/harbor-pi-agent pi --print --mode json --session-dir /logs/agent/pi/sessions --provider harbor-endpoint --model deepseek-flash --thinking high 2>&1 | grep -v '"type":"message_update"' | stdbuf -oL tee /logs/agent/pi.txt
+Command outputs captured
+Wrote Pi trajectory to jobs/hard12-pi-20261203-181907-batch03/instance_navidrome__navidrome-69__85kagUX/agent/trajectory.json
+Collecting main service artifacts
