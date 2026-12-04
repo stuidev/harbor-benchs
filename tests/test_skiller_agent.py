@@ -87,3 +87,98 @@ def test_cli_rejects_nonzero_exit(tmp_path):
         assert (tmp_path / "status.stderr.txt").read_text() == "failure"
         return
     raise AssertionError("CLI failure was not rejected")
+
+
+def usage_response(usages):
+    return {
+        "run_id": "run-test", "ok": True, "status": "OK",
+        "usages": [{"sequence": i + 1, "usage": u} for i, u in enumerate(usages)],
+    }
+
+
+def test_usage_maps_tokens_without_adding_cache():
+    from harbor.models.agent.context import AgentContext
+    agent = object.__new__(SkillerAgent)
+    agent._run_id = "run-test"
+    agent._execute_cli = AsyncMock(return_value=usage_response([
+        {"prompt_tokens": 100, "cache_read_tokens": 80, "output_tokens": 12,
+         "cache_write_tokens": 10, "estimated_system_tokens": 20},
+        {"prompt_tokens": 200, "cache_read_tokens": 150, "output_tokens": 8},
+    ]))
+    context = AgentContext()
+    asyncio.run(agent._collect_usage(object(), context))
+    assert context.n_input_tokens == 300
+    assert context.n_cache_tokens == 230
+    assert context.n_output_tokens == 20
+    assert context.cost_usd is None
+    assert agent._execute_cli.await_args.args[1] == ["agent", "usage", "run-test"]
+
+
+def test_usage_missing_partial_and_zero():
+    from harbor.models.agent.context import AgentContext
+    agent = object.__new__(SkillerAgent)
+    agent._run_id = "run-test"
+    for usages, expected in (
+        ([], (None, None, None)),
+        ([{"prompt_tokens": 0, "cache_read_tokens": 0, "output_tokens": 0}], (0, 0, 0)),
+        ([{"prompt_tokens": 10, "output_tokens": 2},
+          {"prompt_tokens": 20, "cache_read_tokens": 5}], (30, None, None)),
+    ):
+        agent._execute_cli = AsyncMock(return_value=usage_response(usages))
+        context = AgentContext()
+        asyncio.run(agent._collect_usage(object(), context))
+        assert (context.n_input_tokens, context.n_cache_tokens, context.n_output_tokens) == expected
+
+
+def test_usage_rejects_malformed_without_partial_updates():
+    import pytest
+    from harbor.models.agent.context import AgentContext
+    agent = object.__new__(SkillerAgent)
+    agent._run_id = "run-test"
+    for response in (
+        {**usage_response([]), "ok": False},
+        {**usage_response([]), "run_id": "other"},
+        usage_response([{"prompt_tokens": -1}]),
+        usage_response([{"prompt_tokens": True}]),
+        {**usage_response([{}, {}]), "usages": [
+            {"sequence": 1, "usage": {}}, {"sequence": 1, "usage": {}}]},
+    ):
+        agent._execute_cli = AsyncMock(return_value=response)
+        context = AgentContext()
+        with pytest.raises(ValueError):
+            asyncio.run(agent._collect_usage(object(), context))
+        assert context.is_empty()
+
+
+def test_run_collects_usage_after_success_failure_and_cancellation(tmp_path):
+    import pytest
+    from harbor.models.agent.context import AgentContext
+    for failure in (None, RuntimeError("delivery failed"), asyncio.CancelledError()):
+        agent = object.__new__(SkillerAgent)
+        agent._run_id = "run-test"
+        agent._prompt_template_path = None
+        agent.logs_dir = tmp_path
+        agent._execute_cli = AsyncMock(side_effect=(
+            [{"accepted": True}, WAIT, usage_response([{"prompt_tokens": 15}])]
+            if failure is None else [failure, usage_response([{"prompt_tokens": 15}])]
+        ))
+        context = AgentContext()
+        if failure is None:
+            asyncio.run(agent.run("task", object(), context))
+        else:
+            with pytest.raises(type(failure)):
+                asyncio.run(agent.run("task", object(), context))
+        assert context.n_input_tokens == 15
+
+
+def test_usage_failure_does_not_mask_task_error(tmp_path):
+    import pytest
+    from harbor.models.agent.context import AgentContext
+    agent = object.__new__(SkillerAgent)
+    agent._run_id = "run-test"
+    agent._prompt_template_path = None
+    agent.logs_dir = tmp_path
+    agent._execute_cli = AsyncMock(side_effect=[RuntimeError("original"), ValueError("bad usage")])
+    with pytest.raises(RuntimeError, match="original"):
+        asyncio.run(agent.run("task", object(), AgentContext()))
+    assert "ValueError" in (tmp_path / "usage.error.txt").read_text()

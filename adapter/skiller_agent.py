@@ -1,5 +1,6 @@
 """Harbor installed-agent adapter for Skiller's conversational flow."""
 
+import asyncio
 import json
 import shlex
 from pathlib import Path
@@ -94,18 +95,76 @@ class SkillerAgent(BaseInstalledAgent):
     async def run(
         self, instruction: str, environment: BaseEnvironment, context: AgentContext
     ) -> None:
-        delivery = await self._execute_cli(
-            environment,
-            ["input", "receive", self._run_id, "--text", instruction, "--wait"],
-            "turn",
+        try:
+            delivery = await self._execute_cli(
+                environment,
+                ["input", "receive", self._run_id, "--text", instruction, "--wait"],
+                "turn",
+            )
+            if delivery.get("accepted") is not True:
+                raise RuntimeError("Skiller rejected the task instruction")
+            result = await self._execute_cli(environment, ["status", self._run_id], "status")
+            if result.get("status") != "WAITING" or result.get("wait_type") != "input":
+                raise RuntimeError("Skiller did not return to input wait after the task")
+            if result.get("prompt") != "Task instruction":
+                raise RuntimeError("Skiller returned to an unexpected input step")
+        finally:
+            # Harbor may cancel run() at the agent deadline. Preserve persisted
+            # usage even if delivery/status fails; telemetry must not mask that error.
+            if context is not None:
+                try:
+                    await asyncio.wait_for(self._collect_usage(environment, context), timeout=30)
+                except Exception as exc:
+                    self.logs_dir.mkdir(parents=True, exist_ok=True)
+                    (self.logs_dir / "usage.error.txt").write_text(
+                        f"Usage unavailable: {type(exc).__name__}\n"
+                    )
+
+    async def _collect_usage(
+        self, environment: BaseEnvironment, context: AgentContext
+    ) -> None:
+        response = await self._execute_cli(
+            environment, ["agent", "usage", self._run_id], "usage"
         )
-        if delivery.get("accepted") is not True:
-            raise RuntimeError("Skiller rejected the task instruction")
-        result = await self._execute_cli(environment, ["status", self._run_id], "status")
-        if result.get("status") != "WAITING" or result.get("wait_type") != "input":
-            raise RuntimeError("Skiller did not return to input wait after the task")
-        if result.get("prompt") != "Task instruction":
-            raise RuntimeError("Skiller returned to an unexpected input step")
+        if response.get("ok") is not True or response.get("status") != "OK":
+            raise ValueError("Skiller usage query did not succeed")
+        if response.get("run_id") != self._run_id:
+            raise ValueError("Usage belongs to another run")
+        items = response.get("usages")
+        if not isinstance(items, list):
+            raise ValueError("Invalid usage list")
+        seen = set()
+        usages = []
+        for item in items:
+            if not isinstance(item, dict):
+                raise ValueError("Invalid usage item")
+            sequence = item.get("sequence")
+            if type(sequence) is not int or sequence < 0 or sequence in seen:
+                raise ValueError("Invalid or duplicate usage sequence")
+            seen.add(sequence)
+            usage = item.get("usage")
+            if not isinstance(usage, dict):
+                raise ValueError("Invalid usage counters")
+            usages.append(usage)
+
+        totals = {}
+        for target, source in (
+            ("n_input_tokens", "prompt_tokens"),
+            ("n_cache_tokens", "cache_read_tokens"),
+            ("n_output_tokens", "output_tokens"),
+        ):
+            values = [usage.get(source) for usage in usages]
+            if any(v is not None and (type(v) is not int or v < 0) for v in values):
+                raise ValueError("Invalid token count")
+            # A missing counter in any call means the full total is unknown.
+            totals[target] = (
+                sum(values) if values and all(v is not None for v in values) else None
+            )
+        for key, value in totals.items():
+            setattr(context, key, value)
+        # prompt_tokens already includes cache. Do not add cache_read/write or
+        # estimated_system_tokens. Skiller LLMUsage does not report USD costs.
+
 
     async def _execute_cli(
         self, environment: BaseEnvironment, arguments: list[str], log_name: str

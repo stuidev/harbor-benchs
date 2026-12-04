@@ -97,6 +97,8 @@ Open http://localhost:8090 and select `termenv-skiller-deepseek-01`.
 - **Files:** summary in `jobs/termenv-skiller-deepseek-01/result.json`; each trial has its own result and verifier logs.
 - **Skiller logs:** startup, turn, and final status query outputs in the trial's `agent/` directory.
 
-**Reward 1 = passed; reward 0 = not passed.** Exceptions are reported separately. The current adapter does not report tokens or cost to Harbor; empty fields do not mean zero cost.
+**Reward 1 = passed; reward 0 = not passed.** Exceptions are reported separately. The adapter collects persisted tokens with `skiller agent usage <run_id>` (supported by Skiller 0.1.0b58), including a best-effort query after errors or cancellation. Raw usage and CLI errors are stored in the trial’s `agent/usage.json` and `agent/usage.stderr.txt`; collection failures are noted in `agent/usage.error.txt` without replacing the original task error. It maps `prompt_tokens` to Harbor input tokens (already including cache), `cache_read_tokens` to cache tokens, and `output_tokens` to output tokens. It does not add cache writes or estimated system tokens. Empty usage or a missing counter in any call leaves that total unavailable, not zero. USD cost is not reported or estimated.
+
+The usage command covers the first agent in this single-agent flow, not arbitrary delegated subagents. Older wheels without this command leave usage unavailable. Collection after a hard process/container termination is not guaranteed. This change does not backfill historical benchmark results.
 
 As a reference, Termenv with Skiller and DeepSeek V4.1 Flash 1017 passed in two of three trials: successful trials passed 35/35 functional tests and 87/87 regression tests. Average time per trial: 0:47 setup, 6:30 solution, and 0:35 evaluation (min:sec). Results and timings may vary.
