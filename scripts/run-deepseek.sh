@@ -11,7 +11,7 @@ fi
 exec .venv/bin/harbor run \
   -p datasets/hard12 \
   -i batched-eval-parity \
-  -a adapter.skiller_agent:SkillerAgent \
+  -a adapter.skiller.agent:SkillerAgent \
   -m deepseek-flash \
   --ak "wheel=$SKILLER_WHEEL" \
   --ak profile=harness/sk-harbor/profile.json \

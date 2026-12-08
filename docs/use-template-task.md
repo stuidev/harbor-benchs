@@ -39,4 +39,4 @@ Task summary: **1/3 trials passed**. All three have valid rewards and no recorde
 - Leave the Exception cell blank when there is no exception.
 - Show only the trial suffix in the Trial column; keep the full path in the evidence link.
 - Read values from the original trial `result.json`. Functional and regression counts in this example use `f2p_passed` / `f2p_total` and `p2p_passed` / `p2p_total`; adapt these columns to the fields reported by each task's verifier.
-- In a new execution, link to the copied `trials/<trial-id>/result.json` beside the task report, as specified in [Run the full Hard12 benchmark]. The example links above point to existing original artifacts. Record every source job ID if replacements use another job.
+- In a new execution, link to the copied `trials/<trial-id>/result.json` beside the task report, as specified in [use-run-hard12]. The example links above point to existing original artifacts. Record every source job ID if replacements use another job.

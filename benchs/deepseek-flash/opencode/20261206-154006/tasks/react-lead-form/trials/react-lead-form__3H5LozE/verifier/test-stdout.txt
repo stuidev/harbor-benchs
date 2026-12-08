@@ -1,0 +1,83 @@
+===== npm test log =====
+
+> react-lead-form@1.0.0 test
+> vitest run
+
+
+ RUN  v1.3.0 /app
+
+ ✓ tests/lead-form.test.tsx  (3 tests) 111ms
+ ✓ tests/lead-form-verifier.test.tsx  (8 tests) 125ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  16:01:37
+   Duration  16.16s (transform 1.39s, setup 0ms, collect 1.59s, tests 236ms, environment 916ms, prepare 17.81s)
+
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+===== verifier-pinned vitest log =====
+
+ RUN  v1.3.0 /app
+
+ ✓ tests/lead-form.test.tsx  (3 tests) 179ms
+ ✓ tests/lead-form-verifier.test.tsx  (8 tests) 239ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  16:01:55
+   Duration  15.00s (transform 4.82s, setup 0ms, collect 1.29s, tests 418ms, environment 2.70s, prepare 17.21s)
+
+===== npm build log =====
+
+> react-lead-form@1.0.0 build
+> vite build
+
+vite v5.0.0 building for production...
+transforming...
+[plugin:vite:resolve] [plugin vite:resolve] Module "node:fs" has been externalized for browser compatibility, imported by "/app/src/lib/ledgerIO.ts". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin:vite:resolve] [plugin vite:resolve] Module "node:path" has been externalized for browser compatibility, imported by "/app/src/lib/ledgerIO.ts". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+src/lib/ledgerIO.ts (14:0): "resolve" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (14:0): "resolve" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (18:0): "join" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (27:14): "statSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (29:11): "readFileSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (40:20): "statSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (41:2): "unlinkSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (55:2): "writeFileSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (58:4): "unlinkSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (70:2): "mkdirSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (73:16): "statSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (77:48): "readFileSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (92:21): "join" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (93:12): "dirname" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (93:77): "basename" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (96:6): "writeFileSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (102:6): "unlinkSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (114:13): "unlinkSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (118:8): "renameSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (133:6): "unlinkSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+src/lib/ledgerIO.ts (143:4): "unlinkSync" is not exported by "__vite-browser-external", imported by "src/lib/ledgerIO.ts".
+✓ 40 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.39 kB │ gzip:  0.29 kB
+dist/assets/ledgerIO-CjKLSsHB.js    1.75 kB │ gzip:  0.69 kB
+dist/assets/index-HqwbC_Ii.js     157.21 kB │ gzip: 50.76 kB
+✓ built in 1.26s
+===== npm submit first run log =====
+
+> react-lead-form@1.0.0 submit
+> tsx src/scripts/submit.ts
+
+Lead accepted
+===== npm submit second run log =====
+
+> react-lead-form@1.0.0 submit
+> tsx src/scripts/submit.ts
+
+Lead accepted
+PASS - all checks passed
