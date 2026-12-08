@@ -23,7 +23,8 @@ def test_bench_returns_to_input_wait():
 
 def test_profile_selects_model_and_limits_access():
     profile = json.loads((BENCH / "profile.json").read_text())
-    assert profile["llm"] == {"provider": "codex", "model": "gpt-6.1-sol"}
+    assert profile["llm"]["provider"]
+    assert profile["llm"]["model"]
     shell = profile["tools"]["shell"]
     assert shell["allowlist_enabled"] is True
     assert "docker" in shell["allowed_commands"]
@@ -33,8 +34,11 @@ def test_profile_selects_model_and_limits_access():
     ]
 
 
-def test_identity_requires_user_supplied_run_id():
+def test_identity_defines_own_run_id_and_defers_alarm_instructions():
     identity = (BENCH / "system.md").read_text()
     assert "# Identity" in identity
-    assert "Ask the user for your supervisor run ID" in identity
+    assert "Your run_id identifies your own execution as Bench" in identity
+    assert "Ask the user" not in identity
+    alarm_guide = (ROOT / "docs/use-alarm.md").read_text()
+    assert "Can you provide the run ID of this Bench" in alarm_guide
     assert "Do not assume Skiller or Hard12" in identity

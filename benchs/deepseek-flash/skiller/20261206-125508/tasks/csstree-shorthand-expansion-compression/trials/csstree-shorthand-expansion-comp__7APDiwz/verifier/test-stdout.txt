@@ -1,0 +1,23 @@
+[verifier] model.patch applied (41947 bytes)
+[verifier] Resetting files touched by test.patch
+[verifier] Applying test.patch
+[verifier] base mocha rc=0
+[verifier] new mocha rc=1
+===== raw suite output: base-mocha.log =====
+mocha-ctrf-json-reporter: successfully written ctrf json to /logs/verifier/base_ctrf.json
+===== raw suite output: new-mocha.log =====
+mocha-ctrf-json-reporter: successfully written ctrf json to /logs/verifier/new_ctrf.json
+===== grade =====
+[verifier] ===== FAILURES (1) =====
+[verifier] ✗ [f2p] Lexer#expandShorthand() component shorthands list-style: inside square (reordered)
+    AssertionError Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + null
+    - {
+    -   'list-style-image': 'none',
+    -   'list-style-position': 'inside',
+    -   'list-style-type': 'square'
+    - }
+P2P 16715/16715 pass 0 fail; F2P 78/79 pass 1 fail; PARTIAL 0.9999404549243778; BINARY 0
+[verifier] reward.json={"reward": 0, "f2p_total": 79, "f2p_passed": 78, "p2p_total": 16715, "p2p_passed": 16715, "f2p": 0.9873417721518988, "p2p": 1.0, "partial": 0.9999404549243778}

@@ -5,7 +5,12 @@ As an agent, you can delegate notification delivery to the `agents/alarm/alarm.y
 ## Requirements
 
 - Run the alarm with the same Runtime and database as the receiving agent.
-- As the  superviser agent you must provide your own `run_id` as the notification recipient.
+- The notification recipient must be the `run_id` of your own execution as Bench.
+  The user can provide this ID, but it identifies you, not the user. It is not a
+  Harbor job ID, an evaluated agent's run ID, or an alarm run ID.
+- If you do not already know it, ask: “Can you provide the run ID of this Bench
+  execution? I need it so alarms can resume me.” Reuse it once provided; do not
+  ask again unless the Bench execution changes. Do not schedule alarms without it.
 
 ## Scheduling
 

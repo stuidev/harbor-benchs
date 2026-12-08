@@ -1,6 +1,6 @@
 # Trial report template
 
-Use this template only when an individual Harbor trial report is requested. The full benchmark procedure reports trials inside each task report, following [Task report example], without separate trial report files. Read values from `jobs/<job>/<trial>/result.json`. Use readable labels below; keep identifiers and reported values unchanged.
+Use this template only when an individual Harbor trial report is requested. The full benchmark procedure reports trials inside each task report, following [use-template-task], without separate trial report files. Read values from `jobs/<job>/<trial>/result.json`. Use readable labels below; keep identifiers and reported values unchanged.
 
 Use `pending` for results not yet available and `not reported` for missing optional fields. Do not treat either as zero. Status labels describe the observed execution state; they are not a field in `result.json`.
 

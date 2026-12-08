@@ -1,6 +1,6 @@
 # Guide to running Hard12 with Harbor
 
-This document explains how to prepare, run, and review a harness + LLM evaluation using the Hard12 benchmark through Harbor.
+Use this skill to prepare and review a Hard12 evaluation through Harbor. Follow the requested configuration; treat example commands and observed timings as examples, not mandatory settings.
 
 **Harbor** is an agent evaluation framework: it prepares isolated environments, runs the selected agent, launches verifiers, and collects results and logs. This setup uses Docker, with a separate environment for each trial. See the [official Harbor documentation](https://docs.harborframework.com/core-concepts).
 

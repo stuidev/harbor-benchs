@@ -1,20 +1,10 @@
 {
     "providers": {
+        "codex": {
+            "credentials_file": "/installed-agent/skiller/secrets/openai-codex.json"
+        },
         "deepseek": {
-            "enabled": true,
-            "base_url": "https://api.deepseek.com",
-            "api_key_env": "SKILLER_DEEPSEEK_API_KEY",
-            "timeout_seconds": 600,
-            "temperature": 1,
-            "top_p": 1,
-            "parallel_tool_calls": true,
-            "tool_choice": "auto",
-            "models": [
-                {
-                    "model": "deepseek-flash",
-                    "context_window_tokens": 1000000
-                }
-            ]
+            "api_key_env": "SKILLER_DEEPSEEK_API_KEY"
         }
     }
 }
