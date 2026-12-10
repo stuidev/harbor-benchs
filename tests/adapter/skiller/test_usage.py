@@ -70,8 +70,8 @@ def test_repeated_run_calls_use_wait_boundaries(tmp_path):
     second = response({"prompt_tokens": 200})
     second["usages"][0]["sequence"] = 21
     agent._execute_cli = AsyncMock(side_effect=[
-        delivery(10, 20), wait, response({"prompt_tokens": 100}),
-        delivery(20, 30), wait, second,
+        {"last_event_sequence": 10}, delivery(10, 20), wait, response({"prompt_tokens": 100}),
+        {"last_event_sequence": 20}, delivery(20, 30), wait, second,
     ])
     first_context, second_context = AgentContext(), AgentContext()
     asyncio.run(agent.run("first", object(), first_context))
@@ -79,8 +79,8 @@ def test_repeated_run_calls_use_wait_boundaries(tmp_path):
     assert first_context.n_input_tokens == 100
     assert second_context.n_input_tokens == 200
     calls = agent._execute_cli.await_args_list
-    assert calls[2].args[1] == ["agent", "usage", "r", "--after", "10", "--until", "20"]
-    assert calls[5].args[1] == ["agent", "usage", "r", "--after", "20", "--until", "30"]
+    assert calls[3].args[1] == ["agent", "usage", "r", "--after", "10", "--until", "20"]
+    assert calls[7].args[1] == ["agent", "usage", "r", "--after", "20", "--until", "30"]
 
 
 def test_status_error_preserved_and_usage_collected(tmp_path):
@@ -89,8 +89,9 @@ def test_status_error_preserved_and_usage_collected(tmp_path):
     agent._prompt_template_path = None
     agent.logs_dir = tmp_path
     agent._execute_cli = AsyncMock(side_effect=[
-        delivery(), RuntimeError("original"), response({"prompt_tokens": 7}),
+        {"last_event_sequence": 10}, delivery(), RuntimeError("original"), response({"prompt_tokens": 7}),
     ])
+    agent._stop_sandbox_processes = AsyncMock()
     context = AgentContext()
     with pytest.raises(RuntimeError, match="original"):
         asyncio.run(agent.run("task", object(), context))
@@ -103,10 +104,10 @@ def test_missing_wait_interval_never_queries_cumulative_usage(tmp_path):
     agent._prompt_template_path = None
     agent.logs_dir = tmp_path
     agent._execute_cli = AsyncMock(side_effect=[
-        {"accepted": True}, {"status": "WAITING", "wait_type": "input", "prompt": "Task instruction"},
+        {"last_event_sequence": 10}, {"accepted": True}, {"status": "WAITING", "wait_type": "input", "prompt": "Task instruction"},
     ])
     context = AgentContext()
     asyncio.run(agent.run("task", object(), context))
     assert context.is_empty()
-    assert agent._execute_cli.await_count == 2
+    assert agent._execute_cli.await_count == 3
     assert (tmp_path / "usage.error.txt").exists()

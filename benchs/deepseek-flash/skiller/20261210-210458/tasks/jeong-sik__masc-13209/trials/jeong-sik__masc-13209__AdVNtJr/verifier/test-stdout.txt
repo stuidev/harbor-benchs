@@ -1,0 +1,42 @@
+test command exit code: 1
+  [OK]          source_path               7   one usable row among pathless r...
+  [OK]          source_path               8   trimmed source path without lin...
+  [OK]          source_path               9   unblocked run carries no comple...
+  [FAIL]        source_path              10   window assesses each blocked run.
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ [FAIL]        source_path               0   missing artifact fails proje...  │
+└──────────────────────────────────────────────────────────────────────────────┘
+ASSERT missing referenced effects artifact fails the projection
+FAIL missing referenced effects artifact fails the projection
+
+   Expected: `true'
+   Received: `false'
+
+Raised at Alcotest_engine__Test.check in file "src/alcotest-engine/test.ml", lines 216-226, characters 4-19
+Called from Alcotest_engine__Core.Make.protect_test.(fun) in file "src/alcotest-engine/core.ml", line 186, characters 17-23
+Called from Alcotest_engine__Monad.Identity.catch in file "src/alcotest-engine/monad.ml", line 24, characters 31-35
+
+Logs saved to `/masc/_build/_tests/effect_evidence_source_path/source_path.000.output'.
+ ──────────────────────────────────────────────────────────────────────────────
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ [FAIL]        source_path              10   window assesses each blocked...  │
+└──────────────────────────────────────────────────────────────────────────────┘
+ASSERT a blocked run without source evidence fails the window
+FAIL a blocked run without source evidence fails the window
+
+   Expected: `true'
+   Received: `false'
+
+Raised at Alcotest_engine__Test.check in file "src/alcotest-engine/test.ml", lines 216-226, characters 4-19
+Called from Alcotest_engine__Core.Make.protect_test.(fun) in file "src/alcotest-engine/core.ml", line 186, characters 17-23
+Called from Alcotest_engine__Monad.Identity.catch in file "src/alcotest-engine/monad.ml", line 24, characters 31-35
+
+Logs saved to `/masc/_build/_tests/effect_evidence_source_path/source_path.010.output'.
+ ──────────────────────────────────────────────────────────────────────────────
+
+Full test results in `/masc/_build/_tests/effect_evidence_source_path'.
+2 failures! in 0.008s. 13 tests run.
+{"reward": 0, "f2p_passed": 7, "f2p_total": 28, "p2p_passed": 4, "p2p_total": 4, "parsed_counts": {"PASSED": 11, "FAILED": 2}}

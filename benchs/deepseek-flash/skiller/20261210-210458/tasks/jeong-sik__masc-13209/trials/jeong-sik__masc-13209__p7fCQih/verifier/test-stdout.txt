@@ -1,0 +1,42 @@
+test command exit code: 0
+  [OK]          producer_version          1   canonical pin requires producer...
+  [OK]          source_path               0   missing artifact fails projection.
+  [OK]          source_path               1   unreadable artifact fails proje...
+  [OK]          source_path               2   non-row artifact fails projection.
+  [OK]          source_path               3   empty rows fail projection.
+  [OK]          source_path               4   rows without source path fail p...
+  [OK]          source_path               5   whitespace-only source path fai...
+  [OK]          source_path               6   populated source path satisfies...
+  [OK]          source_path               7   one usable row among pathless r...
+  [OK]          source_path               8   trimmed source path without lin...
+  [OK]          source_path               9   unblocked run carries no comple...
+  [OK]          source_path              10   window assesses each blocked run.
+
+Full test results in `/masc/_build/_tests/effect_evidence_source_path'.
+Test Successful in 0.007s. 13 tests run.
+Testing `Cdal_friction_projection'.
+This run has ID `DWY3JADO'.
+
+  [OK]          project_single_run          0   with violations.
+  [OK]          project_single_run          1   no violations returns None.
+  [OK]          project_single_run          2   missing file returns None.
+  [OK]          project_single_run          3   v1 fields only.
+  [OK]          project_single_run          4   deterministic output.
+  [OK]          project_single_run          5   multiple groups.
+  [OK]          phase1b                     0   blocked tool counts.
+  [OK]          phase1b                     1   evidence gap groups.
+  [OK]          phase1b                     2   review gap emits tripwire.
+  [OK]          phase1b                     3   tripwire fires.
+  [OK]          phase1b                     4   tripwire below threshold.
+  [OK]          phase1b                     5   path traversal rejected.
+  [OK]          cross_run                   0   single run via project_window.
+  [OK]          cross_run                   1   last_n_runs aggregation.
+  [OK]          cross_run                   2   cross-run tripwire.
+  [OK]          cross_run                   3   empty proofs.
+  [OK]          cross_run                   4   basis hash deterministic.
+  [OK]          cross_run                   5   basis hash changes with window.
+  [OK]          cross_run                   6   window_to_string.
+
+Full test results in `/masc/_build/_tests/Cdal_friction_projection'.
+Test Successful in 0.013s. 19 tests run.
+{"reward": 1, "f2p_passed": 28, "f2p_total": 28, "p2p_passed": 4, "p2p_total": 4, "parsed_counts": {"PASSED": 32}}
