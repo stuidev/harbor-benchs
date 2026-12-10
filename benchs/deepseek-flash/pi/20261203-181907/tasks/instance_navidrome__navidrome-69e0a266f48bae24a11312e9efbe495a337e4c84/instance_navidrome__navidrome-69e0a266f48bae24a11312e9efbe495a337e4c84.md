@@ -1,31 +1,33 @@
-# Tarea ibragim-badertdinov/instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84 — Completada
+# Task instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84 — Completed
 
-- **Ejecución:** `20261203-181907`
-- **Agente:** Pi `1.8.0`
-- **Modelo y proveedor:** `deepseek-flash`, DeepSeek
-- **Trials previstos:** 3
-- **Resultados válidos:** 3/3
-- **Jobs originales:**
+- **Benchmark execution:** `20261203-181907`
+- **Agent:** Pi `1.8.0`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
   - `hard12-pi-20261203-181907-batch03`
 
-| Trial | Estado | Recompensa | Tests funcionales | Tests regresión | Excepción | Evidencia |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
 |---|---|---:|---|---|---|---|
-| `85kagUX` | Completado | 0.0 | no informado | no informado |  | [result.json](trials/instance_navidrome__navidrome-69__85kagUX/result.json) · [verificador](trials/instance_navidrome__navidrome-69__85kagUX/verifier) |
-| `jEgbewA` | Completado | 0.0 | no informado | no informado |  | [result.json](trials/instance_navidrome__navidrome-69__jEgbewA/result.json) · [verificador](trials/instance_navidrome__navidrome-69__jEgbewA/verifier) |
-| `xN7zjnS` | Completado | 0.0 | no informado | no informado |  | [result.json](trials/instance_navidrome__navidrome-69__xN7zjnS/result.json) · [verificador](trials/instance_navidrome__navidrome-69__xN7zjnS/verifier) |
+| `jEgbewA` | Completed | 0 | not reported | not reported |  | [result.json](trials/instance_navidrome__navidrome-69__jEgbewA/result.json) · [verifier](trials/instance_navidrome__navidrome-69__jEgbewA/verifier/) |
+| `85kagUX` | Completed | 0 | not reported | not reported |  | [result.json](trials/instance_navidrome__navidrome-69__85kagUX/result.json) · [verifier](trials/instance_navidrome__navidrome-69__85kagUX/verifier/) |
+| `xN7zjnS` | Completed | 0 | not reported | not reported |  | [result.json](trials/instance_navidrome__navidrome-69__xN7zjnS/result.json) · [verifier](trials/instance_navidrome__navidrome-69__xN7zjnS/verifier/) |
 
-## Uso
+## Usage
 
-| Trial | Tiempo total | Tiempo agente | Tokens entrada | Tokens caché | Tokens salida | Tokens totales | Coste Harbor (USD) |
-|---|---|---|---:|---:|---:|---:|---:|
-| `85kagUX` | 7:25 | 5:05 | 650,402 | 620,928 | 16,053 | 666,455 | no informado |
-| `jEgbewA` | 5:33 | 3:18 | 701,247 | 665,344 | 15,733 | 716,980 | no informado |
-| `xN7zjnS` | 6:09 | 3:50 | 830,036 | 802,176 | 15,637 | 845,673 | no informado |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `jEgbewA` | 5:33 | 701,247 | 665,344 | 15,733 | 716,980 | not reported |
+| `85kagUX` | 7:25 | 650,402 | 620,928 | 16,053 | 666,455 | not reported |
+| `xN7zjnS` | 6:09 | 830,036 | 802,176 | 15,637 | 845,673 | not reported |
 
-Tiempo total = `finished_at - started_at`, redondeado al segundo. Tokens totales = entrada + salida; la caché ya está incluida en entrada. Harbor no informa coste (no equivale a cero). La atribución de facturación externa histórica se describe en [bench.md](../../bench.md); no se ha vuelto a verificar en esta migración.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
 
-**Resultado: 0/3 aprobados.**
+Task summary: **0/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
 
-Los nombres completos de trial se conservan en los enlaces y en los JSON. `config.job_id` conserva el UUID original del job; `id` conserva el UUID del trial. Las rutas `trial_uri` corresponden al equipo original y no se han reescrito.
+## Incidents and provenance
 
-El histórico documenta que TestArtwork sí se ejecutó: 20 specs, 19 aprobadas y una fallida por tipo PNG. El mensaje Missing tests del resumen no debe interpretarse como ausencia de ejecución.
+The historical record states that TestArtwork executed 20 specs: 19 passed and one failed due to PNG type. The summary message “Missing tests” must not be interpreted as no tests having run.
+
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

@@ -1,29 +1,29 @@
-# Tarea ibragim-badertdinov/claude-code-by-agents-recursive-delegation — Completada
+# Task claude-code-by-agents-recursive-delegation — Completed
 
-- **Ejecución:** `20261203-181907`
-- **Agente:** Pi `1.8.0`
-- **Modelo y proveedor:** `deepseek-flash`, DeepSeek
-- **Trials previstos:** 3
-- **Resultados válidos:** 3/3
-- **Jobs originales:**
+- **Benchmark execution:** `20261203-181907`
+- **Agent:** Pi `1.8.0`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
   - `hard12-pi-20261203-181907-batch01`
 
-| Trial | Estado | Recompensa | Tests funcionales | Tests regresión | Excepción | Evidencia |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
 |---|---|---:|---|---|---|---|
-| `B44iRmC` | Completado | 1 | 7/7 | 31/31 |  | [result.json](trials/claude-code-by-agents-recursive__B44iRmC/result.json) · [verificador](trials/claude-code-by-agents-recursive__B44iRmC/verifier) |
-| `Hw4Bg4F` | Completado | 1 | 7/7 | 31/31 |  | [result.json](trials/claude-code-by-agents-recursive__Hw4Bg4F/result.json) · [verificador](trials/claude-code-by-agents-recursive__Hw4Bg4F/verifier) |
-| `kuogCTT` | Completado | 1 | 7/7 | 31/31 |  | [result.json](trials/claude-code-by-agents-recursive__kuogCTT/result.json) · [verificador](trials/claude-code-by-agents-recursive__kuogCTT/verifier) |
+| `kuogCTT` | Completed | 1 | 7/7 | 31/31 |  | [result.json](trials/claude-code-by-agents-recursive__kuogCTT/result.json) · [verifier](trials/claude-code-by-agents-recursive__kuogCTT/verifier/) |
+| `Hw4Bg4F` | Completed | 1 | 7/7 | 31/31 |  | [result.json](trials/claude-code-by-agents-recursive__Hw4Bg4F/result.json) · [verifier](trials/claude-code-by-agents-recursive__Hw4Bg4F/verifier/) |
+| `B44iRmC` | Completed | 1 | 7/7 | 31/31 |  | [result.json](trials/claude-code-by-agents-recursive__B44iRmC/result.json) · [verifier](trials/claude-code-by-agents-recursive__B44iRmC/verifier/) |
 
-## Uso
+## Usage
 
-| Trial | Tiempo total | Tiempo agente | Tokens entrada | Tokens caché | Tokens salida | Tokens totales | Coste Harbor (USD) |
-|---|---|---|---:|---:|---:|---:|---:|
-| `B44iRmC` | 6:07 | 4:38 | 1,855,837 | 1,789,056 | 36,342 | 1,892,179 | no informado |
-| `Hw4Bg4F` | 6:07 | 3:59 | 1,951,857 | 1,901,312 | 39,799 | 1,991,656 | no informado |
-| `kuogCTT` | 5:44 | 4:15 | 2,463,792 | 2,404,992 | 43,042 | 2,506,834 | no informado |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `kuogCTT` | 5:44 | 2,463,792 | 2,404,992 | 43,042 | 2,506,834 | not reported |
+| `Hw4Bg4F` | 6:07 | 1,951,857 | 1,901,312 | 39,799 | 1,991,656 | not reported |
+| `B44iRmC` | 6:07 | 1,855,837 | 1,789,056 | 36,342 | 1,892,179 | not reported |
 
-Tiempo total = `finished_at - started_at`, redondeado al segundo. Tokens totales = entrada + salida; la caché ya está incluida en entrada. Harbor no informa coste (no equivale a cero). La atribución de facturación externa histórica se describe en [bench.md](../../bench.md); no se ha vuelto a verificar en esta migración.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
 
-**Resultado: 3/3 aprobados.**
+Task summary: **3/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
 
-Los nombres completos de trial se conservan en los enlaces y en los JSON. `config.job_id` conserva el UUID original del job; `id` conserva el UUID del trial. Las rutas `trial_uri` corresponden al equipo original y no se han reescrito.
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

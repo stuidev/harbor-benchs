@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="18" failures="0" errors="0" time="0.746">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-08T20:30:21.401Z" hostname="add6a0e964ea" tests="2" failures="0" errors="0" skipped="0" time="0.013741589">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.002350393">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.009890484">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/handlers/delegation.test.ts" timestamp="2026-12-08T20:30:21.403Z" hostname="add6a0e964ea" tests="10" failures="0" errors="0" skipped="0" time="0.017121511">
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; accumulates nested output, resumes with JSON history, and preserves IDs" time="0.008221734">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; handles unknown delegation and continues" time="0.00146634">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; handles error delegation and continues" time="0.00104741">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; handles throw delegation and continues" time="0.000873212">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; handles empty delegation and continues" time="0.000767027">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; handles invalid delegation and continues" time="0.000669883">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; rejects circular delegation (self: true)" time="0.000639531">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; rejects circular delegation (self: false)" time="0.00063036">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; allows repeated sibling agents and multiple delegations in one turn" time="0.000868322">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; supports delegation from the orchestrator" time="0.000733185">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-08T20:30:21.406Z" hostname="add6a0e964ea" tests="6" failures="0" errors="0" skipped="0" time="0.011827667">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.001488231">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000298285">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.000181789">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.000598808">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000928204">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.007273668">
+        </testcase>
+    </testsuite>
+</testsuites>

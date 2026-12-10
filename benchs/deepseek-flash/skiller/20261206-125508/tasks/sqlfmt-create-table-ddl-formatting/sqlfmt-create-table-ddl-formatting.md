@@ -1,19 +1,33 @@
-# sqlfmt-create-table-ddl-formatting — Completado
+# Task sqlfmt-create-table-ddl-formatting — Completed
 
-Ejecución20261206-125508;job hard12-skiller-20261206-125508-batch06;Skiller0.1.0b58/deepseek-flash. 3/3resultados,3/3aprobados.
+- **Benchmark execution:** `20261206-125508`
+- **Agent:** Skiller `0.1.0b58`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
+  - `hard12-skiller-20261206-125508-batch06`
 
-| Trial | Reward | Funcionales/tests | Regresión | Excepción | Evidencia |
-|---|---:|---:|---:|---|---|
-| sqlfmt-create-table-ddl-formatti__gRQ7ACr | 1 | 32/32 | 1272/1272 | AgentTimeoutError | [resultado](trials/sqlfmt-create-table-ddl-formatti__gRQ7ACr/result.json) · [verificador](trials/sqlfmt-create-table-ddl-formatti__gRQ7ACr/verifier) · [excepción](trials/sqlfmt-create-table-ddl-formatti__gRQ7ACr/exception.txt) |
-| sqlfmt-create-table-ddl-formatti__AiW9sEG | 1 | 32/32 | 1272/1272 |  | [resultado](trials/sqlfmt-create-table-ddl-formatti__AiW9sEG/result.json) · [verificador](trials/sqlfmt-create-table-ddl-formatti__AiW9sEG/verifier) |
-| sqlfmt-create-table-ddl-formatti__bGipfju | 1 | 32/32 | 1272/1272 |  | [resultado](trials/sqlfmt-create-table-ddl-formatti__bGipfju/result.json) · [verificador](trials/sqlfmt-create-table-ddl-formatti__bGipfju/verifier) |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
+|---|---|---:|---|---|---|---|
+| `gRQ7ACr` | Completed | 1 | 32/32 | 1272/1272 | AgentTimeoutError | [result.json](trials/sqlfmt-create-table-ddl-formatti__gRQ7ACr/result.json) · [verifier](trials/sqlfmt-create-table-ddl-formatti__gRQ7ACr/verifier/) · [exception](trials/sqlfmt-create-table-ddl-formatti__gRQ7ACr/exception.txt) |
+| `AiW9sEG` | Completed | 1 | 32/32 | 1272/1272 |  | [result.json](trials/sqlfmt-create-table-ddl-formatti__AiW9sEG/result.json) · [verifier](trials/sqlfmt-create-table-ddl-formatti__AiW9sEG/verifier/) |
+| `bGipfju` | Completed | 1 | 32/32 | 1272/1272 |  | [result.json](trials/sqlfmt-create-table-ddl-formatti__bGipfju/result.json) · [verifier](trials/sqlfmt-create-table-ddl-formatti__bGipfju/verifier/) |
 
-## Uso y tiempos
+## Usage
 
-| Trial | Total | Agente | Verificador | Entrada | Caché incluida | Salida |
-|---|---:|---:|---:|---:|---:|---:|
-| sqlfmt-create-table-ddl-formatti__gRQ7ACr | 1527 s | 1352 s | 96 s | No disponible | No disponible | No disponible |
-| sqlfmt-create-table-ddl-formatti__AiW9sEG | 1099 s | 952 s | 93 s | 11999757 | 11916928 | 100736 |
-| sqlfmt-create-table-ddl-formatti__bGipfju | 1483 s | 1332 s | 96 s | 12530602 | 12430080 | 107676 |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `gRQ7ACr` | 25:27 | not reported | not reported | not reported | not reported | not reported |
+| `AiW9sEG` | 18:19 | 11,999,757 | 11,916,928 | 100,736 | 12,100,493 | not reported |
+| `bGipfju` | 24:43 | 12,530,602 | 12,430,080 | 107,676 | 12,638,278 | not reported |
 
-Caché incluida en entrada;coste no disponible,no cero. SQLfmtgRQ7ACr agotó1350s de agente pero pasó todos los tests en verificador separado;sin evidencia de fallo de setup,sin repetición.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
+
+Task summary: **3/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
+
+## Incidents and provenance
+
+gRQ7ACr reached the 1350 s agent limit but passed verification in a separate verifier environment. There was no evidence of setup failure and no replacement.
+
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

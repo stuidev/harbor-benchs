@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="9" failures="0" errors="0" time="0.718">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-09T05:24:36.809Z" hostname="b9bec3230227" tests="2" failures="0" errors="0" skipped="0" time="0.01408399">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.00193188">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.011149392">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/providers/claude-code.test.ts" timestamp="2026-12-09T05:24:36.811Z" hostname="b9bec3230227" tests="1" failures="0" errors="0" skipped="0" time="0.003652281">
+        <testcase classname="tests/providers/claude-code.test.ts" name="ClaudeCodeProvider delegation &gt; preserves tool IDs and includes delegation feedback in the resumed prompt" time="0.002751329">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-09T05:24:36.812Z" hostname="b9bec3230227" tests="6" failures="0" errors="0" skipped="0" time="0.009565637">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.001477729">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000286843">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.000167677">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.00064038">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000965825">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.005013414">
+        </testcase>
+    </testsuite>
+</testsuites>

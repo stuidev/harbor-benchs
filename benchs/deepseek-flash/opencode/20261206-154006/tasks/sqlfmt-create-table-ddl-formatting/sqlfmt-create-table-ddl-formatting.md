@@ -1,19 +1,29 @@
-# sqlfmt-create-table-ddl-formatting — Completado
+# Task sqlfmt-create-table-ddl-formatting — Completed
 
-Job: hard12-opencode-20261206-154006-batch03;OpenCode1.19.6,adaptadorlocalNVM+XDG,deepseek/deepseek-flash.3/3resultados,2/3aprobados. Sin excepciones/reintentos.
+- **Benchmark execution:** `20261206-154006`
+- **Agent:** OpenCode `1.19.6`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
+  - `hard12-opencode-20261206-154006-batch03`
 
-| Trial | Reward | Funcionales | Regresión | Evidencia |
-|---|---:|---:|---:|---|
-| sqlfmt-create-table-ddl-formatti__bnTXiJx | 0 | 28/32 | 1272/1272 | [resultado](trials/sqlfmt-create-table-ddl-formatti__bnTXiJx/result.json) · [verificador](trials/sqlfmt-create-table-ddl-formatti__bnTXiJx/verifier) |
-| sqlfmt-create-table-ddl-formatti__LPqDgeF | 1 | 32/32 | 1272/1272 | [resultado](trials/sqlfmt-create-table-ddl-formatti__LPqDgeF/result.json) · [verificador](trials/sqlfmt-create-table-ddl-formatti__LPqDgeF/verifier) |
-| sqlfmt-create-table-ddl-formatti__YDhUgWk | 1 | 32/32 | 1272/1272 | [resultado](trials/sqlfmt-create-table-ddl-formatti__YDhUgWk/result.json) · [verificador](trials/sqlfmt-create-table-ddl-formatti__YDhUgWk/verifier) |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
+|---|---|---:|---|---|---|---|
+| `LPqDgeF` | Completed | 1 | 32/32 | 1272/1272 |  | [result.json](trials/sqlfmt-create-table-ddl-formatti__LPqDgeF/result.json) · [verifier](trials/sqlfmt-create-table-ddl-formatti__LPqDgeF/verifier/) |
+| `YDhUgWk` | Completed | 1 | 32/32 | 1272/1272 |  | [result.json](trials/sqlfmt-create-table-ddl-formatti__YDhUgWk/result.json) · [verifier](trials/sqlfmt-create-table-ddl-formatti__YDhUgWk/verifier/) |
+| `bnTXiJx` | Completed | 0 | 28/32 | 1272/1272 |  | [result.json](trials/sqlfmt-create-table-ddl-formatti__bnTXiJx/result.json) · [verifier](trials/sqlfmt-create-table-ddl-formatti__bnTXiJx/verifier/) |
 
-## Uso
+## Usage
 
-| Trial | Total s | Agente s | Verificador s | Entrada | Caché incluida | Salida | Coste registrado USD |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| sqlfmt-create-table-ddl-formatti__bnTXiJx | 824 | 663 | 102 | 6436568 | 6366976 | 18759 | 0.07828792799999998 |
-| sqlfmt-create-table-ddl-formatti__LPqDgeF | 557 | 411 | 92 | 4204825 | 4138752 | 15316 | 0.06169740600000002 |
-| sqlfmt-create-table-ddl-formatti__YDhUgWk | 628 | 474 | 96 | 3691430 | 3628544 | 13777 | 0.054973332 |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `LPqDgeF` | 9:17 | 4,204,825 | 4,138,752 | 15,316 | 4,220,141 | 0.06169740600000002 |
+| `YDhUgWk` | 10:28 | 3,691,430 | 3,628,544 | 13,777 | 3,705,207 | 0.054973332 |
+| `bnTXiJx` | 13:44 | 6,436,568 | 6,366,976 | 18,759 | 6,455,327 | 0.07828792799999998 |
 
-Entrada incluye caché;coste registrado,no facturación reconciliada.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
+
+Task summary: **2/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
+
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

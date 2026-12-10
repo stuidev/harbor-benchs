@@ -1,29 +1,29 @@
-# Tarea ibragim-badertdinov/react-lead-form — Completada
+# Task react-lead-form — Completed
 
-- **Ejecución:** `20261204-000551`
-- **Agente:** Claude Code `2.1.336`
-- **Modelo y proveedor:** `deepseek-flash`, DeepSeek
-- **Trials previstos:** 3
-- **Resultados válidos:** 3/3
-- **Jobs originales:**
+- **Benchmark execution:** `20261204-000551`
+- **Agent:** Claude Code `2.1.336`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
   - `hard12-claude-code-20261204-000551-batch03`
 
-| Trial | Estado | Recompensa | Tests funcionales | Tests regresión | Excepción | Evidencia |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
 |---|---|---:|---|---|---|---|
-| `VwmeoXa` | Completado | 1.0 | no informado | no informado |  | [result.json](trials/react-lead-form__VwmeoXa/result.json) · [verificador](trials/react-lead-form__VwmeoXa/verifier) |
-| `cp2Qmaz` | Completado | 0.0 | no informado | no informado |  | [result.json](trials/react-lead-form__cp2Qmaz/result.json) · [verificador](trials/react-lead-form__cp2Qmaz/verifier) |
-| `e53CbNk` | Completado | 1.0 | no informado | no informado |  | [result.json](trials/react-lead-form__e53CbNk/result.json) · [verificador](trials/react-lead-form__e53CbNk/verifier) |
+| `e53CbNk` | Completed | 1 | not reported | not reported |  | [result.json](trials/react-lead-form__e53CbNk/result.json) · [verifier](trials/react-lead-form__e53CbNk/verifier/) |
+| `cp2Qmaz` | Completed | 0 | not reported | not reported |  | [result.json](trials/react-lead-form__cp2Qmaz/result.json) · [verifier](trials/react-lead-form__cp2Qmaz/verifier/) |
+| `VwmeoXa` | Completed | 1 | not reported | not reported |  | [result.json](trials/react-lead-form__VwmeoXa/result.json) · [verifier](trials/react-lead-form__VwmeoXa/verifier/) |
 
-## Uso
+## Usage
 
-| Trial | Tiempo total | Tiempo agente | Tokens entrada | Tokens caché | Tokens salida | Tokens totales | Coste Harbor (USD) |
-|---|---|---|---:|---:|---:|---:|---:|
-| `VwmeoXa` | 12:29 | 8:29 | 2,870,844 | 2,833,536 | 78,984 | 2,949,828 | 3.577908 |
-| `cp2Qmaz` | 16:07 | 12:06 | 5,663,565 | 5,620,992 | 104,861 | 5,768,426 | 5.644886 |
-| `e53CbNk` | 15:21 | 11:21 | 4,435,594 | 4,398,592 | 118,342 | 4,553,936 | 5.342856000000001 |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `e53CbNk` | 15:21 | 4,435,594 | 4,398,592 | 118,342 | 4,553,936 | 5.342856000000001 |
+| `cp2Qmaz` | 16:07 | 5,663,565 | 5,620,992 | 104,861 | 5,768,426 | 5.644886 |
+| `VwmeoXa` | 12:29 | 2,870,844 | 2,833,536 | 78,984 | 2,949,828 | 3.577908 |
 
-Tiempo total = `finished_at - started_at`, redondeado al segundo. Tokens totales = entrada + salida; la caché ya está incluida en entrada. Costes registrados por Harbor, no reconciliados con facturación DeepSeek.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
 
-**Resultado: 2/3 aprobados.**
+Task summary: **2/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
 
-Los nombres completos de trial se conservan en los enlaces y en los JSON. `config.job_id` conserva el UUID original del job; `id` conserva el UUID del trial. Las rutas `trial_uri` corresponden al equipo original y no se han reescrito.
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

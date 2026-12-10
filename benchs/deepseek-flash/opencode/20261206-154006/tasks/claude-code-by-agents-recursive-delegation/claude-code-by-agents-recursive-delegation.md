@@ -1,19 +1,29 @@
-# claude-code-by-agents-recursive-delegation — Completado
+# Task claude-code-by-agents-recursive-delegation — Completed
 
-Ejecución20261206-154006;OpenCode1.19.6,deepseek/deepseek-flash;job hard12-opencode-20261206-154006-batch01. Resultados 3/3,aprobados 3/3. Sin excepciones en resultados actuales.
+- **Benchmark execution:** `20261206-154006`
+- **Agent:** OpenCode `1.19.6`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
+  - `hard12-opencode-20261206-154006-batch01`
 
-| Trial | Reward | Funcionales | Regresión | Excepción | Evidencia |
-|---|---:|---:|---:|---|---|
-| claude-code-by-agents-recursive__7adrncR | 1 | 7/7 | 31/31 |  | [resultado](trials/claude-code-by-agents-recursive__7adrncR/result.json) · [verificador](trials/claude-code-by-agents-recursive__7adrncR/verifier) |
-| claude-code-by-agents-recursive__r6qyWao | 1 | 7/7 | 31/31 |  | [resultado](trials/claude-code-by-agents-recursive__r6qyWao/result.json) · [verificador](trials/claude-code-by-agents-recursive__r6qyWao/verifier) |
-| claude-code-by-agents-recursive__ESSAYue | 1 | 7/7 | 31/31 |  | [resultado](trials/claude-code-by-agents-recursive__ESSAYue/result.json) · [verificador](trials/claude-code-by-agents-recursive__ESSAYue/verifier) |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
+|---|---|---:|---|---|---|---|
+| `ESSAYue` | Completed | 1 | 7/7 | 31/31 |  | [result.json](trials/claude-code-by-agents-recursive__ESSAYue/result.json) · [verifier](trials/claude-code-by-agents-recursive__ESSAYue/verifier/) |
+| `7adrncR` | Completed | 1 | 7/7 | 31/31 |  | [result.json](trials/claude-code-by-agents-recursive__7adrncR/result.json) · [verifier](trials/claude-code-by-agents-recursive__7adrncR/verifier/) |
+| `r6qyWao` | Completed | 1 | 7/7 | 31/31 |  | [result.json](trials/claude-code-by-agents-recursive__r6qyWao/result.json) · [verifier](trials/claude-code-by-agents-recursive__r6qyWao/verifier/) |
 
-## Uso
+## Usage
 
-| Trial | Total | Agente | Verificador | Entrada | Caché incluida | Salida | Coste Harbor USD |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| claude-code-by-agents-recursive__7adrncR | 450 s | 320 s | 69 s | 3977353 | 3922560 | 13765 | 0.046216830000000014 |
-| claude-code-by-agents-recursive__r6qyWao | 356 s | 272 s | 22 s | 5304798 | 5233664 | 14584 | 0.05208529200000002 |
-| claude-code-by-agents-recursive__ESSAYue | 378 s | 262 s | 60 s | 3202313 | 3147136 | 11776 | 0.04123735800000001 |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `ESSAYue` | 6:18 | 3,202,313 | 3,147,136 | 11,776 | 3,214,089 | 0.04123735800000001 |
+| `7adrncR` | 7:30 | 3,977,353 | 3,922,560 | 13,765 | 3,991,118 | 0.046216830000000014 |
+| `r6qyWao` | 5:56 | 5,304,798 | 5,233,664 | 14,584 | 5,319,382 | 0.05208529200000002 |
 
-Entrada incluye caché;coste registrado,no facturación proveedor reconciliada.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
+
+Task summary: **3/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
+
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

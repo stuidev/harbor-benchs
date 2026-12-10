@@ -47,9 +47,9 @@ Benchmark summary: **8/36 completed results; 5/36 trials passed so far**. Batch 
 - Passed means trials with reward 1, out of the planned trials. Keep the planned denominator while results are pending.
 - Installation failures and other errors without a valid result do not count as completed results or as reward 0. Describe incidents and link to their evidence.
 - Preserve all attempts, including errors and replacements, in the corresponding task reports. Identify replacements and their authorization; do not select the best rewards retrospectively.
-- Link each task row to its task report, following [use-template-task]. Keep batch summaries in this table; do not create separate batch report files.
+- Link each task row to its task report, following [Task report example]. Keep batch summaries in this table; do not create separate batch report files.
 - Mark the benchmark as In progress or Paused while required results are missing. Mark it Completed only when every task has its planned number of valid completed results.
 - Exclude warm-up runs and diagnostics from the benchmark totals and identify them explicitly.
 - These totals are your aggregation of trial results, not additional fields supplied by Harbor.
 
-The links above point to existing original jobs for this example. In a new execution, link to `tasks/<task-id>/<task-id>.md` as specified in [use-run-hard12].
+The links above point to existing original jobs for this example. In a new execution, link to `tasks/<task-id>/<task-id>.md` as specified in [Run the full Hard12 benchmark].
