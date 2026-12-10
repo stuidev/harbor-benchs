@@ -1,0 +1,151 @@
+{
+    "schema_version": 1,
+    "id": "0235dca7-3761-4840-ba4c-28db018b614e",
+    "task_name": "ibragim-badertdinov/helm-array-merge-strategies",
+    "trial_name": "helm-array-merge-strategies__toBTLkP",
+    "trial_uri": "file:///home/max/develop/harbor-benchs/jobs/hard12-codex-sol-20261209-054636-batch06/helm-array-merge-strategies__toBTLkP",
+    "task_id": {
+        "path": "diagnostics/hard12-codex-pinned/hard12/helm-array-merge-strategies"
+    },
+    "source": null,
+    "task_checksum": "363de790d78dbc1ea45317c26169b39570379cd3445cd8d49c735c5973bfb245",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "diagnostics/hard12-codex-pinned/hard12/helm-array-merge-strategies",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "helm-array-merge-strategies__toBTLkP",
+        "trials_dir": "jobs/hard12-codex-sol-20261209-054636-batch06",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 0.25,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "codex",
+            "import_path": null,
+            "model_name": "openai/gpt-6.1-sol",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "chatgpt.com",
+                "auth.openai.com"
+            ],
+            "kwargs": {
+                "version": "0.174.0",
+                "reasoning_effort": "medium"
+            },
+            "env": {
+                "NVM_DIR": "/root/.nvm",
+                "XDG_CONFIG_HOME": ""
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "ac2cff9f-2c02-461d-88cc-0243b89617ff",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "codex",
+        "version": "0.174.0",
+        "model_info": {
+            "name": "gpt-6.1-sol",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1754687,
+        "n_cache_tokens": 1642752,
+        "n_output_tokens": 22110,
+        "cost_usd": 0.6092451999999999,
+        "model_usage": {
+            "gpt-6.1-sol": {
+                "n_input_tokens": 1754687,
+                "n_cache_tokens": 1642752,
+                "n_output_tokens": 22110,
+                "cost_usd": 0.6092451999999999
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0,
+            "f2p_total": 47,
+            "f2p_passed": 0,
+            "p2p_total": 12,
+            "p2p_passed": 12,
+            "f2p": 0.0,
+            "p2p": 1.0,
+            "partial": 0.2033898305084746
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-09T05:56:16.452515Z",
+    "finished_at": "2026-12-09T06:10:18.941616Z",
+    "environment_setup": {
+        "started_at": "2026-12-09T05:56:16.530576Z",
+        "finished_at": "2026-12-09T05:56:19.564204Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-09T05:56:19.564219Z",
+        "finished_at": "2026-12-09T05:56:43.497693Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-09T05:56:43.497956Z",
+        "finished_at": "2026-12-09T06:07:18.675223Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-09T06:07:32.308740Z",
+        "finished_at": "2026-12-09T06:10:18.941598Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

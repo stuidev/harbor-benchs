@@ -1,21 +1,29 @@
-# csstree-shorthand-expansion-compression — Completado
+# Task csstree-shorthand-expansion-compression — Completed
 
-Ejecución20261206-154006;OpenCode1.19.6,deepseek/deepseek-flash;job hard12-opencode-20261206-154006-batch01. Resultados 3/3,aprobados 3/3. Sin excepciones en resultados actuales.
+- **Benchmark execution:** `20261206-154006`
+- **Agent:** OpenCode `1.19.6`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
+  - `hard12-opencode-20261206-154006-batch01`
 
-| Trial | Reward | Funcionales | Regresión | Excepción | Evidencia |
-|---|---:|---:|---:|---|---|
-| csstree-shorthand-expansion-comp__FgZciVc | 1 | 79/79 | 16715/16715 |  | [resultado](trials/csstree-shorthand-expansion-comp__FgZciVc/result.json) · [verificador](trials/csstree-shorthand-expansion-comp__FgZciVc/verifier) |
-| csstree-shorthand-expansion-comp__nSmtPk9 | 1 | 79/79 | 16715/16715 |  | [resultado](trials/csstree-shorthand-expansion-comp__nSmtPk9/result.json) · [verificador](trials/csstree-shorthand-expansion-comp__nSmtPk9/verifier) |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
+|---|---|---:|---|---|---|---|
+| `FgZciVc` | Completed | 1 | 79/79 | 16715/16715 |  | [result.json](trials/csstree-shorthand-expansion-comp__FgZciVc/result.json) · [verifier](trials/csstree-shorthand-expansion-comp__FgZciVc/verifier/) |
+| `RiFpZAX` | Completed | 1 | 79/79 | 16715/16715 |  | [result.json](trials/csstree-shorthand-expansion-comp__RiFpZAX/result.json) · [verifier](trials/csstree-shorthand-expansion-comp__RiFpZAX/verifier/) |
+| `nSmtPk9` | Completed | 1 | 79/79 | 16715/16715 |  | [result.json](trials/csstree-shorthand-expansion-comp__nSmtPk9/result.json) · [verifier](trials/csstree-shorthand-expansion-comp__nSmtPk9/verifier/) |
 
-| csstree-shorthand-expansion-comp__RiFpZAX | 1 | 79/79 | 16715/16715 | | [resultado](trials/csstree-shorthand-expansion-comp__RiFpZAX/result.json) · [verificador](trials/csstree-shorthand-expansion-comp__RiFpZAX/verifier) |
+## Usage
 
-## Uso
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `FgZciVc` | 8:00 | 1,673,599 | 1,650,304 | 14,466 | 1,688,065 | 0.03855136199999999 |
+| `RiFpZAX` | 8:58 | 7,010,408 | 6,935,296 | 27,490 | 7,037,898 | 0.07752508799999999 |
+| `nSmtPk9` | 7:26 | 3,434,716 | 3,383,808 | 18,027 | 3,452,743 | 0.05564582399999999 |
 
-| Trial | Total | Agente | Verificador | Entrada | Caché incluida | Salida | Coste Harbor USD |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| csstree-shorthand-expansion-comp__FgZciVc | 480 s | 409 s | 22 s | 1673599 | 1650304 | 14466 | 0.03855136199999999 |
-| csstree-shorthand-expansion-comp__nSmtPk9 | 446 s | 381 s | 22 s | 3434716 | 3383808 | 18027 | 0.05564582399999999 |
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
 
-Entrada incluye caché;coste registrado,no facturación proveedor reconciliada.
+Task summary: **3/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
 
-| csstree-shorthand-expansion-comp__RiFpZAX | 538 s | 451 s | 23 s | 7010408 | 6935296 | 27490 | 0.07752508799999999 |
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

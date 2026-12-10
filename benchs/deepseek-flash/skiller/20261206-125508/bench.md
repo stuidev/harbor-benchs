@@ -1,65 +1,77 @@
-# Hard12 — Skiller — Completado con incidencias
+# Benchmark Hard12 — Completed
 
-Ejecución: 20261206-125508
+- **Benchmark execution:** `20261206-125508`
+- **Dataset:** Hard12 `v1.0.3`
+- **Harbor:** `0.27.0`
+- **Agent:** Skiller `0.1.0b58`
+- **Model and provider:** `deepseek-flash` / `deepseek/deepseek-flash`, DeepSeek
+- **Configuration:** adapter.skiller_agent:SkillerAgent; Python 3.14.4; repository profile, provider, and harness at ac052f5ff24a50088bb1b72e2b312ebef8acf48a. Historical b56 → b58 change; b58 reports usage. Endpoint: https://api.deepseek.com.
+- **Limits:** agent timeout multiplier ×0.25; original instructions and verifiers; CPU/RAM limits enforced without overrides; zero automatic retries.
+- **Execution mode:** Two tasks × three trials, up to six concurrent trials; MASC and req_llm ran together in batch 05 following authorization during batch 03.
+- **Planned tasks:** 12
+- **Planned trials:** 36
+- **Completed results:** 36/36
+- **Preserved attempts:** 36; attempts without valid rewards do not count.
 
-Skiller 0.1.0b58; adapter.skiller_agent:SkillerAgent; deepseek-flash, DeepSeek https://api.deepseek.com; Harbor 0.27.0; Python 3.14.4; Hard12 v1.0.3. Perfil/proveedor/harness del repositorio (HEAD ac052f5ff24a50088bb1b72e2b312ebef8acf48a). Agente ×0.25, verificadores e instrucciones originales; CPU/RAM limitadas sin overrides; cero reintentos automáticos.
-
-Plan: 12 tareas ×3 trials independientes =36; hasta6 simultáneos. Esperar todos los verificadores antes del siguiente lote. MASC y req_llm juntos en lote05 (cambio autorizado durante lote03). Pausar ante incidentes; reemplazos solo autorizados, sin selección retrospectiva. Calentamiento excluido: informe (evidencia excluida del benchmark; conservada solo localmente). Cambio histórico: b56 → b58, adaptador actual recoge uso; concurrencia/grupos según Pi/Claude Code.
-
-Resultados: 36/36 recompensas válidas según Harbor; aprobados 19/36 (52,8 %). Dos ceros MASC con verificador abortado, no tests efectivos.
-
-| Tarea | Completados | Aprobados | Evidencia |
+| Task | Completed results | Passed | Evidence |
 |---|---|---|---|
-| **Lote 01** | | | |
-| claude-code-by-agents-recursive-delegation | 3/3 | 3/3 | [Informe](tasks/claude-code-by-agents-recursive-delegation/claude-code-by-agents-recursive-delegation.md) |
-| termenv-preserve-ansi-resets | 3/3 | 0/3 | [Informe](tasks/termenv-preserve-ansi-resets/termenv-preserve-ansi-resets.md) |
-| **Lote 02** | | | |
-| csstree-shorthand-expansion-compression | 3/3 | 1/3 | [Informe](tasks/csstree-shorthand-expansion-compression/csstree-shorthand-expansion-compression.md) |
-| marimo-team__marimo-9754-noleak | 3/3 | 0/3 | [Informe](tasks/marimo-team__marimo-9754-noleak/marimo-team__marimo-9754-noleak.md) |
-| **Lote 03** | | | |
-| react-lead-form | 3/3 | 2/3 | [Informe](tasks/react-lead-form/react-lead-form.md) |
-| instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84 | 3/3 | 3/3 | [Informe](tasks/instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84/instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84.md) |
-| **Lote 04** | | | |
-| helm-array-merge-strategies | 3/3 | 3/3 | [Informe](tasks/helm-array-merge-strategies/helm-array-merge-strategies.md) |
-| happy-dom-deterministic-intersectionobserver | 3/3 | 2/3 | [Informe](tasks/happy-dom-deterministic-intersectionobserver/happy-dom-deterministic-intersectionobserver.md) |
-| **Lote 05a** | | | |
-| jeong-sik__masc-13209 | 3/3 | 1/3 | [Informe](tasks/jeong-sik__masc-13209/jeong-sik__masc-13209.md) |
-| **Lote 05b** | | | |
-| agentjido__req_llm-908 | 3/3 | 0/3 | [Informe](tasks/agentjido__req_llm-908/agentjido__req_llm-908.md) |
-| **Lote 06** | | | |
-| batched-eval-parity | 3/3 | 1/3 | [Informe](tasks/batched-eval-parity/batched-eval-parity.md) |
-| sqlfmt-create-table-ddl-formatting | 3/3 | 3/3 | [Informe](tasks/sqlfmt-create-table-ddl-formatting/sqlfmt-create-table-ddl-formatting.md) |
+| **Batch 01 — Completed** | | | |
+| `claude-code-by-agents-recursive-delegation` | 3/3 | 3/3 | [Task report](tasks/claude-code-by-agents-recursive-delegation/claude-code-by-agents-recursive-delegation.md) |
+| `termenv-preserve-ansi-resets` | 3/3 | 0/3 | [Task report](tasks/termenv-preserve-ansi-resets/termenv-preserve-ansi-resets.md) |
+| **Batch 02 — Completed** | | | |
+| `csstree-shorthand-expansion-compression` | 3/3 | 1/3 | [Task report](tasks/csstree-shorthand-expansion-compression/csstree-shorthand-expansion-compression.md) |
+| `marimo-team__marimo-9754-noleak` | 3/3 | 0/3 | [Task report](tasks/marimo-team__marimo-9754-noleak/marimo-team__marimo-9754-noleak.md) |
+| **Batch 03 — Completed** | | | |
+| `instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84` | 3/3 | 3/3 | [Task report](tasks/instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84/instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84.md) |
+| `react-lead-form` | 3/3 | 2/3 | [Task report](tasks/react-lead-form/react-lead-form.md) |
+| **Batch 04 — Completed** | | | |
+| `happy-dom-deterministic-intersectionobserver` | 3/3 | 2/3 | [Task report](tasks/happy-dom-deterministic-intersectionobserver/happy-dom-deterministic-intersectionobserver.md) |
+| `helm-array-merge-strategies` | 3/3 | 3/3 | [Task report](tasks/helm-array-merge-strategies/helm-array-merge-strategies.md) |
+| **Batch 05 — Completed** | | | |
+| `agentjido__req_llm-908` | 3/3 | 0/3 | [Task report](tasks/agentjido__req_llm-908/agentjido__req_llm-908.md) |
+| `jeong-sik__masc-13209` | 3/3 | 1/3 | [Task report](tasks/jeong-sik__masc-13209/jeong-sik__masc-13209.md) |
+| **Batch 06 — Completed** | | | |
+| `batched-eval-parity` | 3/3 | 1/3 | [Task report](tasks/batched-eval-parity/batched-eval-parity.md) |
+| `sqlfmt-create-table-ddl-formatting` | 3/3 | 3/3 | [Task report](tasks/sqlfmt-create-table-ddl-formatting/sqlfmt-create-table-ddl-formatting.md) |
 
-Lote01 cerrado:6/6 resultados,3aprobados;Recursive3/3,Termenv0/3. Sin excepciones ni reintentos. Tokens entrada17.130.321 (caché16.879.616 incluida),salida317.309;coste no disponible.
+Benchmark summary: **36/36 completed results; 19/36 trials passed (52.8%)**. All tasks have three valid rewards; negative results are retained.
 
-Lote02 cerrado:6/6 resultados válidos,1aprobado. Marimo0/3, un AgentTimeoutError a750s. Pausa de revisión antes de lote03; sin sustituciones.
+## Timing and usage
 
-Revisión de lote02 cerrada: sin evidencia de fallo setup; timeout previsto y resultados negativos conservados. Lote03 iniciado.
+Means per counted attempt; replacement results included, excluded attempts omitted.
 
-Cambio autorizado: lote05A MASC×3 y05B req_llm×3 se ejecutarán juntos, concurrencia6, tras cierre04 y preflight de recursos.
-
-Lote03 cerrado6/6,5aprobados;React2/3,Navidrome3/3,sin excepciones ni reintentos.
-
-Lote04 cerrado6/6válidos,5aprobados;Helm3/3,HappyDOM2/3.Sin excepciones/reintentos.
-
-Incidencia05: MASC3ok3Cw8 timeout1350s yverificador abortado por Dune activo;reward0 válido registrado,pero sin tests efectivos. ÚltimoMASC en verificación;no lanzar06 hasta revisar.
-
-Lote05 cerrado:6/6recompensas válidas segúnHarbor,1aprobado;dos verificaciones MASC abortadas por Dune activo. Incidente pendiente de decisión antes06.
-
-Usuario autoriza continuar tras revisión Dune: se conservan resultados originales sin sustituciones ni cambios de setup. Incidente: [informe](../../../../issues/skiller/2026-12-06-masc-dune-after-timeout.md). Lote06 iniciado: Batched×3+SQLfmt×3,concurrencia6.
-
-## Cierre verificado
-
-Lote06:6/6resultados,4aprobados;Batched1/3,SQLfmt3/3. SQLfmtgRQ7ACr timeout1350s pero verificación completa aprobada. Sin repeticiones ni cambios de configuración.
-
-Tiempo desde primer trial hasta último: 2:21:28.968253. Excepciones registradas:7(AgentTimeoutError).
-
-Uso agregado disponible (no implica cobertura completa):
-
-| Contador | Tokens | Trials con contador |
+| Task | Mean agent time | Mean total time |
 |---|---:|---:|
-| n_input_tokens | 141952924 | 29/36 |
-| n_cache_tokens | 140401536 | 29/36 |
-| n_output_tokens | 1955672 | 29/36 |
+| `agentjido__req_llm-908` | 22:30 | 24:54 |
+| `batched-eval-parity` | 13:49 | 16:13 |
+| `claude-code-by-agents-recursive-delegation` | 4:39 | 5:55 |
+| `csstree-shorthand-expansion-compression` | 6:05 | 7:28 |
+| `happy-dom-deterministic-intersectionobserver` | 12:35 | 14:26 |
+| `helm-array-merge-strategies` | 14:58 | 19:07 |
+| `instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84` | 6:24 | 9:59 |
+| `jeong-sik__masc-13209` | 16:44 | 20:46 |
+| `marimo-team__marimo-9754-noleak` | 10:07 | 12:19 |
+| `react-lead-form` | 9:45 | 12:06 |
+| `sqlfmt-create-table-ddl-formatting` | 20:12 | 22:49 |
+| `termenv-preserve-ansi-resets` | 4:52 | 6:20 |
 
-Entrada incluye caché; no sumarla de nuevo. Coste no disponible,no cero. Dos MASC no ejecutaron tests por Dune activo;reward0 conservado según política Harbor y autorización de continuar,sin sustituciones. Ver [incidente](../../../../issues/skiller/2026-12-06-masc-dune-after-timeout.md). Calentamiento excluido. Sin publicación Git.
+| Counter | Total | Coverage |
+|---|---:|---|
+| `n_input_tokens` | 141,952,924 | 29/36 |
+| `n_cache_tokens` | 140,401,536 | 29/36 |
+| `n_output_tokens` | 1,955,672 | 29/36 |
+| `cost_usd` | not reported | 0/36 |
+
+Input includes cache; do not sum them. Missing counters or costs are not zero. Recorded costs are not reconciled provider billing.
+
+## Incidents and exclusions
+
+- Seven AgentTimeoutError exceptions among counted trials; no replacements or limit changes. Marimo reached 750 s; req_llm, two MASC attempts, and one SQLfmt attempt reached 1350 s.
+- Two MASC verifiers aborted due to active Dune processes, without effective tests. Recorded valid zeros were retained after user authorization to continue, without setup changes. See the [Dune incident](../../../../issues/skiller/2026-12-06-masc-dune-after-timeout.md).
+- SQLfmt gRQ7ACr timed out but passed complete verification. The batch-02 review found no evidence of setup failure; negative results were retained.
+- Batch 05 grouping changed with authorization: MASC and req_llm together, concurrency six.
+- Warm-up excluded. First-to-last trial window: 2:21:28.968253. Token and cost coverage remains pending; 29/36 attempts have counters.
+
+## Evidence provenance
+
+Documentation normalization only: no trials rerun and no selected result, verifier, or exception evidence changed. Full original jobs remain local under `jobs/`; original job and trial IDs remain in task reports and JSON evidence.

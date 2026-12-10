@@ -5,12 +5,12 @@ the repository root. Do not select an agent, model, or benchmark on the user's b
 
 ## Prepare
 
-1. Read [use-repo] and perform [use-preflight] for the requested execution.
+1. Read [Use this repository] and perform [Preflight checks] for the requested execution.
 2. Activate `.venv/` and verify `harbor --version` (repository baseline: 0.27.0).
 3. Confirm the task or dataset, agent and version, model, authentication, limits,
    trial count, concurrency, and retry policy. Ask for missing execution parameters.
-4. For Skiller, follow [use-adapter-skiller]. For Hard12, consult
-   [use-hard12-harbor] and follow [use-run-hard12] for a complete execution.
+4. For Skiller, follow [Run Skiller with Harbor]. For Hard12, consult
+   [Guide to running Hard12 with Harbor] and follow [Run the full Hard12 benchmark] for a complete execution.
 
 ## Run
 
@@ -33,8 +33,8 @@ alone do not restrict access when the policy is public.
 - Read `jobs/<job>/result.json` and each trial's result, verifier logs, and errors.
 - Distinguish valid rewards from infrastructure errors and unavailable usage from zero.
 - Keep warm-ups and diagnostics local. Preserve original attempts; do not silently retry.
-- For long-running monitoring, follow [use-alarm].
-- Use [use-template-bench], [use-template-task], and [use-template-batch] as needed.
+- For long-running monitoring, follow [Schedule an alarm].
+- Use [Benchmark report example], [Task report example], and [Batch report example] as needed.
 
 Optionally inspect jobs with `harbor view jobs --host 127.0.0.1 --port 8090`.
 

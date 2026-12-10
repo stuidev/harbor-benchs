@@ -1,0 +1,1399 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="79" time="0.754" timestamp="2026-12-08T23:37:27.227238+00:00" hostname="39c11cfb0cc7"><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_preformatted_fixture_is_unchanged[200]" time="0.005" /><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_preformatted_fixture_is_unchanged[201]" time="0.008"><failure message="sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 131 tokens; formatted query was 132 tokens. First mismatching token at position 116: raw: TokenType.NUMBER; result: TokenType.OPERATOR.">analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=746)
+raw_query = Query(source_string="create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku ...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku string not null,\n  ... (sku, warehouse_id),\n    check (quantity &gt; = 0)\n)\npartition by date(created_at)\ncluster by warehouse_id, sku\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+&gt;           assert filtered_raw_tokens == filtered_result_tokens
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/sqlfmt/api.py:350: AssertionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_create_table_functional.TestCreateTableFixtureRoundTrip object at 0x72e3d1438800&gt;
+fixture_id = 201
+default_mode = Mode(SQL_EXTENSIONS=['.sql', '.sql.jinja'], dialect_name='polyglot', line_length=88, check=False, diff=False, exclude=...jinjafmt=False, reset_cache=False, verbose=False, quiet=False, no_progressbar=False, no_color=False, force_color=False)
+
+    def test_preformatted_fixture_is_unchanged(
+        self, fixture_id: int, default_mode: Mode
+    ) -&gt; None:
+        """
+        The preformatted fixture must come through format_string byte-for-byte
+        unchanged (idempotency requirement).
+        At base commit: fixtures 202/203 don't exist → FAIL.
+        After solution: all pass.
+        """
+        path = _require_fixture("preformatted", fixture_id)
+        source = path.read_text(encoding="utf-8")
+&gt;       result = format_string(source, default_mode)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/functional_tests/test_create_table_functional.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/sqlfmt/api.py:52: in format_string
+    _perform_safety_check(analyzer, raw_query, result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=746)
+raw_query = Query(source_string="create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku ...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku string not null,\n  ... (sku, warehouse_id),\n    check (quantity &gt; = 0)\n)\npartition by date(created_at)\ncluster by warehouse_id, sku\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+            assert filtered_raw_tokens == filtered_result_tokens
+        except AssertionError as e:
+            raw_len = len(filtered_raw_tokens)
+            result_len = len(filtered_result_tokens)
+            mismatch_pos = 0
+            mismatch_raw = ""
+            mismatch_res = ""
+    
+            for i, (raw, res) in enumerate(
+                zip_longest(filtered_raw_tokens, filtered_result_tokens)
+            ):
+                if raw is not res:
+                    mismatch_pos = i
+                    mismatch_raw = str(raw)
+                    mismatch_res = str(res)
+                    break
+    
+&gt;           raise SqlfmtEquivalenceError(
+                "There was a problem formatting your query that "
+                "caused the safety check to fail. Please open an "
+                f"issue. Raw query was {raw_len} tokens; formatted "
+                f"query was {result_len} tokens. First mismatching "
+                f"token at position {mismatch_pos}: raw: {mismatch_raw}; "
+                f"result: {mismatch_res}."
+            ) from e
+E           sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 131 tokens; formatted query was 132 tokens. First mismatching token at position 116: raw: TokenType.NUMBER; result: TokenType.OPERATOR.
+
+src/sqlfmt/api.py:367: SqlfmtEquivalenceError</failure></testcase><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_preformatted_fixture_is_unchanged[202]" time="0.010"><failure message="sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 190 tokens; formatted query was 191 tokens. First mismatching token at position 175: raw: TokenType.NUMBER; result: TokenType.OPERATOR.">analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=986)
+raw_query = Query(source_string='create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    sel...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    seller_id int64,\n    s...(price &gt; 0),\n    check (discount_pct &gt; = 0)\n)\npartition by date(created_at)\ncluster by category_id, seller_id\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+&gt;           assert filtered_raw_tokens == filtered_result_tokens
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/sqlfmt/api.py:350: AssertionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_create_table_functional.TestCreateTableFixtureRoundTrip object at 0x72e3d1269040&gt;
+fixture_id = 202
+default_mode = Mode(SQL_EXTENSIONS=['.sql', '.sql.jinja'], dialect_name='polyglot', line_length=88, check=False, diff=False, exclude=...jinjafmt=False, reset_cache=False, verbose=False, quiet=False, no_progressbar=False, no_color=False, force_color=False)
+
+    def test_preformatted_fixture_is_unchanged(
+        self, fixture_id: int, default_mode: Mode
+    ) -&gt; None:
+        """
+        The preformatted fixture must come through format_string byte-for-byte
+        unchanged (idempotency requirement).
+        At base commit: fixtures 202/203 don't exist → FAIL.
+        After solution: all pass.
+        """
+        path = _require_fixture("preformatted", fixture_id)
+        source = path.read_text(encoding="utf-8")
+&gt;       result = format_string(source, default_mode)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/functional_tests/test_create_table_functional.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/sqlfmt/api.py:52: in format_string
+    _perform_safety_check(analyzer, raw_query, result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=986)
+raw_query = Query(source_string='create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    sel...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    seller_id int64,\n    s...(price &gt; 0),\n    check (discount_pct &gt; = 0)\n)\npartition by date(created_at)\ncluster by category_id, seller_id\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+            assert filtered_raw_tokens == filtered_result_tokens
+        except AssertionError as e:
+            raw_len = len(filtered_raw_tokens)
+            result_len = len(filtered_result_tokens)
+            mismatch_pos = 0
+            mismatch_raw = ""
+            mismatch_res = ""
+    
+            for i, (raw, res) in enumerate(
+                zip_longest(filtered_raw_tokens, filtered_result_tokens)
+            ):
+                if raw is not res:
+                    mismatch_pos = i
+                    mismatch_raw = str(raw)
+                    mismatch_res = str(res)
+                    break
+    
+&gt;           raise SqlfmtEquivalenceError(
+                "There was a problem formatting your query that "
+                "caused the safety check to fail. Please open an "
+                f"issue. Raw query was {raw_len} tokens; formatted "
+                f"query was {result_len} tokens. First mismatching "
+                f"token at position {mismatch_pos}: raw: {mismatch_raw}; "
+                f"result: {mismatch_res}."
+            ) from e
+E           sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 190 tokens; formatted query was 191 tokens. First mismatching token at position 175: raw: TokenType.NUMBER; result: TokenType.OPERATOR.
+
+src/sqlfmt/api.py:367: SqlfmtEquivalenceError</failure></testcase><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_preformatted_fixture_is_unchanged[203]" time="0.007"><failure message="sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 120 tokens; formatted query was 121 tokens. First mismatching token at position 93: raw: TokenType.QUOTED_NAME; result: TokenType.OPERATOR.">analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=790)
+raw_query = Query(source_string="create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_na...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = "create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_name string not null,\...),\n    primary key (log_id),\n    foreign key (actor_id) references users(id)\n)\npartition by date(occurred_at)\n;\n"
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+&gt;           assert filtered_raw_tokens == filtered_result_tokens
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/sqlfmt/api.py:350: AssertionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_create_table_functional.TestCreateTableFixtureRoundTrip object at 0x72e3d1269280&gt;
+fixture_id = 203
+default_mode = Mode(SQL_EXTENSIONS=['.sql', '.sql.jinja'], dialect_name='polyglot', line_length=88, check=False, diff=False, exclude=...jinjafmt=False, reset_cache=False, verbose=False, quiet=False, no_progressbar=False, no_color=False, force_color=False)
+
+    def test_preformatted_fixture_is_unchanged(
+        self, fixture_id: int, default_mode: Mode
+    ) -&gt; None:
+        """
+        The preformatted fixture must come through format_string byte-for-byte
+        unchanged (idempotency requirement).
+        At base commit: fixtures 202/203 don't exist → FAIL.
+        After solution: all pass.
+        """
+        path = _require_fixture("preformatted", fixture_id)
+        source = path.read_text(encoding="utf-8")
+&gt;       result = format_string(source, default_mode)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/functional_tests/test_create_table_functional.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/sqlfmt/api.py:52: in format_string
+    _perform_safety_check(analyzer, raw_query, result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=790)
+raw_query = Query(source_string="create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_na...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = "create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_name string not null,\...),\n    primary key (log_id),\n    foreign key (actor_id) references users(id)\n)\npartition by date(occurred_at)\n;\n"
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+            assert filtered_raw_tokens == filtered_result_tokens
+        except AssertionError as e:
+            raw_len = len(filtered_raw_tokens)
+            result_len = len(filtered_result_tokens)
+            mismatch_pos = 0
+            mismatch_raw = ""
+            mismatch_res = ""
+    
+            for i, (raw, res) in enumerate(
+                zip_longest(filtered_raw_tokens, filtered_result_tokens)
+            ):
+                if raw is not res:
+                    mismatch_pos = i
+                    mismatch_raw = str(raw)
+                    mismatch_res = str(res)
+                    break
+    
+&gt;           raise SqlfmtEquivalenceError(
+                "There was a problem formatting your query that "
+                "caused the safety check to fail. Please open an "
+                f"issue. Raw query was {raw_len} tokens; formatted "
+                f"query was {result_len} tokens. First mismatching "
+                f"token at position {mismatch_pos}: raw: {mismatch_raw}; "
+                f"result: {mismatch_res}."
+            ) from e
+E           sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 120 tokens; formatted query was 121 tokens. First mismatching token at position 93: raw: TokenType.QUOTED_NAME; result: TokenType.OPERATOR.
+
+src/sqlfmt/api.py:367: SqlfmtEquivalenceError</failure></testcase><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_unformatted_reaches_preformatted[200]" time="0.004" /><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_unformatted_reaches_preformatted[201]" time="0.007"><failure message="sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 131 tokens; formatted query was 132 tokens. First mismatching token at position 116: raw: TokenType.NUMBER; result: TokenType.OPERATOR.">analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=746)
+raw_query = Query(source_string="CREATE TABLE inventory (item_id INT64 NOT NULL, warehouse_id INT64 NOT NULL, sku STRING NOT NULL,...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku string not null,\n  ... (sku, warehouse_id),\n    check (quantity &gt; = 0)\n)\npartition by date(created_at)\ncluster by warehouse_id, sku\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+&gt;           assert filtered_raw_tokens == filtered_result_tokens
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/sqlfmt/api.py:350: AssertionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_create_table_functional.TestCreateTableFixtureRoundTrip object at 0x72e3d1269670&gt;
+fixture_id = 201
+default_mode = Mode(SQL_EXTENSIONS=['.sql', '.sql.jinja'], dialect_name='polyglot', line_length=88, check=False, diff=False, exclude=...jinjafmt=False, reset_cache=False, verbose=False, quiet=False, no_progressbar=False, no_color=False, force_color=False)
+
+    def test_unformatted_reaches_preformatted(
+        self, fixture_id: int, default_mode: Mode
+    ) -&gt; None:
+        """
+        Formatting the unformatted fixture must produce the preformatted fixture
+        exactly.
+        At base commit: FAILS (no DDL implementation).
+        """
+        pre_path = _require_fixture("preformatted", fixture_id)
+        unf_path = _require_fixture("unformatted", fixture_id)
+        expected = pre_path.read_text(encoding="utf-8")
+        source = unf_path.read_text(encoding="utf-8")
+&gt;       result = format_string(source, default_mode)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/functional_tests/test_create_table_functional.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/sqlfmt/api.py:52: in format_string
+    _perform_safety_check(analyzer, raw_query, result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=746)
+raw_query = Query(source_string="CREATE TABLE inventory (item_id INT64 NOT NULL, warehouse_id INT64 NOT NULL, sku STRING NOT NULL,...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku string not null,\n  ... (sku, warehouse_id),\n    check (quantity &gt; = 0)\n)\npartition by date(created_at)\ncluster by warehouse_id, sku\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+            assert filtered_raw_tokens == filtered_result_tokens
+        except AssertionError as e:
+            raw_len = len(filtered_raw_tokens)
+            result_len = len(filtered_result_tokens)
+            mismatch_pos = 0
+            mismatch_raw = ""
+            mismatch_res = ""
+    
+            for i, (raw, res) in enumerate(
+                zip_longest(filtered_raw_tokens, filtered_result_tokens)
+            ):
+                if raw is not res:
+                    mismatch_pos = i
+                    mismatch_raw = str(raw)
+                    mismatch_res = str(res)
+                    break
+    
+&gt;           raise SqlfmtEquivalenceError(
+                "There was a problem formatting your query that "
+                "caused the safety check to fail. Please open an "
+                f"issue. Raw query was {raw_len} tokens; formatted "
+                f"query was {result_len} tokens. First mismatching "
+                f"token at position {mismatch_pos}: raw: {mismatch_raw}; "
+                f"result: {mismatch_res}."
+            ) from e
+E           sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 131 tokens; formatted query was 132 tokens. First mismatching token at position 116: raw: TokenType.NUMBER; result: TokenType.OPERATOR.
+
+src/sqlfmt/api.py:367: SqlfmtEquivalenceError</failure></testcase><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_unformatted_reaches_preformatted[202]" time="0.009"><failure message="sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 190 tokens; formatted query was 191 tokens. First mismatching token at position 175: raw: TokenType.NUMBER; result: TokenType.OPERATOR.">analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=986)
+raw_query = Query(source_string='CREATE TABLE products (product_id INT64 NOT NULL, category_id INT64 NOT NULL, seller_id INT64, sk...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    seller_id int64,\n    s...(price &gt; 0),\n    check (discount_pct &gt; = 0)\n)\npartition by date(created_at)\ncluster by category_id, seller_id\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+&gt;           assert filtered_raw_tokens == filtered_result_tokens
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/sqlfmt/api.py:350: AssertionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_create_table_functional.TestCreateTableFixtureRoundTrip object at 0x72e3d12697c0&gt;
+fixture_id = 202
+default_mode = Mode(SQL_EXTENSIONS=['.sql', '.sql.jinja'], dialect_name='polyglot', line_length=88, check=False, diff=False, exclude=...jinjafmt=False, reset_cache=False, verbose=False, quiet=False, no_progressbar=False, no_color=False, force_color=False)
+
+    def test_unformatted_reaches_preformatted(
+        self, fixture_id: int, default_mode: Mode
+    ) -&gt; None:
+        """
+        Formatting the unformatted fixture must produce the preformatted fixture
+        exactly.
+        At base commit: FAILS (no DDL implementation).
+        """
+        pre_path = _require_fixture("preformatted", fixture_id)
+        unf_path = _require_fixture("unformatted", fixture_id)
+        expected = pre_path.read_text(encoding="utf-8")
+        source = unf_path.read_text(encoding="utf-8")
+&gt;       result = format_string(source, default_mode)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/functional_tests/test_create_table_functional.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/sqlfmt/api.py:52: in format_string
+    _perform_safety_check(analyzer, raw_query, result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=986)
+raw_query = Query(source_string='CREATE TABLE products (product_id INT64 NOT NULL, category_id INT64 NOT NULL, seller_id INT64, sk...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    seller_id int64,\n    s...(price &gt; 0),\n    check (discount_pct &gt; = 0)\n)\npartition by date(created_at)\ncluster by category_id, seller_id\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+            assert filtered_raw_tokens == filtered_result_tokens
+        except AssertionError as e:
+            raw_len = len(filtered_raw_tokens)
+            result_len = len(filtered_result_tokens)
+            mismatch_pos = 0
+            mismatch_raw = ""
+            mismatch_res = ""
+    
+            for i, (raw, res) in enumerate(
+                zip_longest(filtered_raw_tokens, filtered_result_tokens)
+            ):
+                if raw is not res:
+                    mismatch_pos = i
+                    mismatch_raw = str(raw)
+                    mismatch_res = str(res)
+                    break
+    
+&gt;           raise SqlfmtEquivalenceError(
+                "There was a problem formatting your query that "
+                "caused the safety check to fail. Please open an "
+                f"issue. Raw query was {raw_len} tokens; formatted "
+                f"query was {result_len} tokens. First mismatching "
+                f"token at position {mismatch_pos}: raw: {mismatch_raw}; "
+                f"result: {mismatch_res}."
+            ) from e
+E           sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 190 tokens; formatted query was 191 tokens. First mismatching token at position 175: raw: TokenType.NUMBER; result: TokenType.OPERATOR.
+
+src/sqlfmt/api.py:367: SqlfmtEquivalenceError</failure></testcase><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_unformatted_reaches_preformatted[203]" time="0.007"><failure message="sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 120 tokens; formatted query was 121 tokens. First mismatching token at position 93: raw: TokenType.QUOTED_NAME; result: TokenType.OPERATOR.">analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=790)
+raw_query = Query(source_string="CREATE TABLE audit_log (log_id INT64 NOT NULL, tenant_id INT64 NOT NULL, table_name STRING NOT NU...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = "create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_name string not null,\...),\n    primary key (log_id),\n    foreign key (actor_id) references users(id)\n)\npartition by date(occurred_at)\n;\n"
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+&gt;           assert filtered_raw_tokens == filtered_result_tokens
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/sqlfmt/api.py:350: AssertionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_create_table_functional.TestCreateTableFixtureRoundTrip object at 0x72e3d1269850&gt;
+fixture_id = 203
+default_mode = Mode(SQL_EXTENSIONS=['.sql', '.sql.jinja'], dialect_name='polyglot', line_length=88, check=False, diff=False, exclude=...jinjafmt=False, reset_cache=False, verbose=False, quiet=False, no_progressbar=False, no_color=False, force_color=False)
+
+    def test_unformatted_reaches_preformatted(
+        self, fixture_id: int, default_mode: Mode
+    ) -&gt; None:
+        """
+        Formatting the unformatted fixture must produce the preformatted fixture
+        exactly.
+        At base commit: FAILS (no DDL implementation).
+        """
+        pre_path = _require_fixture("preformatted", fixture_id)
+        unf_path = _require_fixture("unformatted", fixture_id)
+        expected = pre_path.read_text(encoding="utf-8")
+        source = unf_path.read_text(encoding="utf-8")
+&gt;       result = format_string(source, default_mode)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/functional_tests/test_create_table_functional.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/sqlfmt/api.py:52: in format_string
+    _perform_safety_check(analyzer, raw_query, result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=790)
+raw_query = Query(source_string="CREATE TABLE audit_log (log_id INT64 NOT NULL, tenant_id INT64 NOT NULL, table_name STRING NOT NU...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = "create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_name string not null,\...),\n    primary key (log_id),\n    foreign key (actor_id) references users(id)\n)\npartition by date(occurred_at)\n;\n"
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+            assert filtered_raw_tokens == filtered_result_tokens
+        except AssertionError as e:
+            raw_len = len(filtered_raw_tokens)
+            result_len = len(filtered_result_tokens)
+            mismatch_pos = 0
+            mismatch_raw = ""
+            mismatch_res = ""
+    
+            for i, (raw, res) in enumerate(
+                zip_longest(filtered_raw_tokens, filtered_result_tokens)
+            ):
+                if raw is not res:
+                    mismatch_pos = i
+                    mismatch_raw = str(raw)
+                    mismatch_res = str(res)
+                    break
+    
+&gt;           raise SqlfmtEquivalenceError(
+                "There was a problem formatting your query that "
+                "caused the safety check to fail. Please open an "
+                f"issue. Raw query was {raw_len} tokens; formatted "
+                f"query was {result_len} tokens. First mismatching "
+                f"token at position {mismatch_pos}: raw: {mismatch_raw}; "
+                f"result: {mismatch_res}."
+            ) from e
+E           sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 120 tokens; formatted query was 121 tokens. First mismatching token at position 93: raw: TokenType.QUOTED_NAME; result: TokenType.OPERATOR.
+
+src/sqlfmt/api.py:367: SqlfmtEquivalenceError</failure></testcase><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_fixture_is_idempotent[200]" time="0.007" /><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_fixture_is_idempotent[201]" time="0.007"><failure message="sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 131 tokens; formatted query was 132 tokens. First mismatching token at position 116: raw: TokenType.NUMBER; result: TokenType.OPERATOR.">analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=746)
+raw_query = Query(source_string="create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku ...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku string not null,\n  ... (sku, warehouse_id),\n    check (quantity &gt; = 0)\n)\npartition by date(created_at)\ncluster by warehouse_id, sku\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+&gt;           assert filtered_raw_tokens == filtered_result_tokens
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/sqlfmt/api.py:350: AssertionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_create_table_functional.TestCreateTableFixtureRoundTrip object at 0x72e3d1269c40&gt;
+fixture_id = 201
+default_mode = Mode(SQL_EXTENSIONS=['.sql', '.sql.jinja'], dialect_name='polyglot', line_length=88, check=False, diff=False, exclude=...jinjafmt=False, reset_cache=False, verbose=False, quiet=False, no_progressbar=False, no_color=False, force_color=False)
+
+    def test_fixture_is_idempotent(
+        self, fixture_id: int, default_mode: Mode
+    ) -&gt; None:
+        """
+        Formatting the preformatted fixture twice must give identical output.
+        At base commit: 202/203 fixtures missing → FAIL.
+        """
+        path = _require_fixture("preformatted", fixture_id)
+        source = path.read_text(encoding="utf-8")
+&gt;       first = format_string(source, default_mode)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/functional_tests/test_create_table_functional.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/sqlfmt/api.py:52: in format_string
+    _perform_safety_check(analyzer, raw_query, result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=746)
+raw_query = Query(source_string="create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku ...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku string not null,\n  ... (sku, warehouse_id),\n    check (quantity &gt; = 0)\n)\npartition by date(created_at)\ncluster by warehouse_id, sku\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+            assert filtered_raw_tokens == filtered_result_tokens
+        except AssertionError as e:
+            raw_len = len(filtered_raw_tokens)
+            result_len = len(filtered_result_tokens)
+            mismatch_pos = 0
+            mismatch_raw = ""
+            mismatch_res = ""
+    
+            for i, (raw, res) in enumerate(
+                zip_longest(filtered_raw_tokens, filtered_result_tokens)
+            ):
+                if raw is not res:
+                    mismatch_pos = i
+                    mismatch_raw = str(raw)
+                    mismatch_res = str(res)
+                    break
+    
+&gt;           raise SqlfmtEquivalenceError(
+                "There was a problem formatting your query that "
+                "caused the safety check to fail. Please open an "
+                f"issue. Raw query was {raw_len} tokens; formatted "
+                f"query was {result_len} tokens. First mismatching "
+                f"token at position {mismatch_pos}: raw: {mismatch_raw}; "
+                f"result: {mismatch_res}."
+            ) from e
+E           sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 131 tokens; formatted query was 132 tokens. First mismatching token at position 116: raw: TokenType.NUMBER; result: TokenType.OPERATOR.
+
+src/sqlfmt/api.py:367: SqlfmtEquivalenceError</failure></testcase><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_fixture_is_idempotent[202]" time="0.010"><failure message="sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 190 tokens; formatted query was 191 tokens. First mismatching token at position 175: raw: TokenType.NUMBER; result: TokenType.OPERATOR.">analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=986)
+raw_query = Query(source_string='create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    sel...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    seller_id int64,\n    s...(price &gt; 0),\n    check (discount_pct &gt; = 0)\n)\npartition by date(created_at)\ncluster by category_id, seller_id\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+&gt;           assert filtered_raw_tokens == filtered_result_tokens
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/sqlfmt/api.py:350: AssertionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_create_table_functional.TestCreateTableFixtureRoundTrip object at 0x72e3d1269d90&gt;
+fixture_id = 202
+default_mode = Mode(SQL_EXTENSIONS=['.sql', '.sql.jinja'], dialect_name='polyglot', line_length=88, check=False, diff=False, exclude=...jinjafmt=False, reset_cache=False, verbose=False, quiet=False, no_progressbar=False, no_color=False, force_color=False)
+
+    def test_fixture_is_idempotent(
+        self, fixture_id: int, default_mode: Mode
+    ) -&gt; None:
+        """
+        Formatting the preformatted fixture twice must give identical output.
+        At base commit: 202/203 fixtures missing → FAIL.
+        """
+        path = _require_fixture("preformatted", fixture_id)
+        source = path.read_text(encoding="utf-8")
+&gt;       first = format_string(source, default_mode)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/functional_tests/test_create_table_functional.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/sqlfmt/api.py:52: in format_string
+    _perform_safety_check(analyzer, raw_query, result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=986)
+raw_query = Query(source_string='create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    sel...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    seller_id int64,\n    s...(price &gt; 0),\n    check (discount_pct &gt; = 0)\n)\npartition by date(created_at)\ncluster by category_id, seller_id\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+            assert filtered_raw_tokens == filtered_result_tokens
+        except AssertionError as e:
+            raw_len = len(filtered_raw_tokens)
+            result_len = len(filtered_result_tokens)
+            mismatch_pos = 0
+            mismatch_raw = ""
+            mismatch_res = ""
+    
+            for i, (raw, res) in enumerate(
+                zip_longest(filtered_raw_tokens, filtered_result_tokens)
+            ):
+                if raw is not res:
+                    mismatch_pos = i
+                    mismatch_raw = str(raw)
+                    mismatch_res = str(res)
+                    break
+    
+&gt;           raise SqlfmtEquivalenceError(
+                "There was a problem formatting your query that "
+                "caused the safety check to fail. Please open an "
+                f"issue. Raw query was {raw_len} tokens; formatted "
+                f"query was {result_len} tokens. First mismatching "
+                f"token at position {mismatch_pos}: raw: {mismatch_raw}; "
+                f"result: {mismatch_res}."
+            ) from e
+E           sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 190 tokens; formatted query was 191 tokens. First mismatching token at position 175: raw: TokenType.NUMBER; result: TokenType.OPERATOR.
+
+src/sqlfmt/api.py:367: SqlfmtEquivalenceError</failure></testcase><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_fixture_is_idempotent[203]" time="0.007"><failure message="sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 120 tokens; formatted query was 121 tokens. First mismatching token at position 93: raw: TokenType.QUOTED_NAME; result: TokenType.OPERATOR.">analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=790)
+raw_query = Query(source_string="create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_na...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = "create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_name string not null,\...),\n    primary key (log_id),\n    foreign key (actor_id) references users(id)\n)\npartition by date(occurred_at)\n;\n"
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+&gt;           assert filtered_raw_tokens == filtered_result_tokens
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/sqlfmt/api.py:350: AssertionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_create_table_functional.TestCreateTableFixtureRoundTrip object at 0x72e3d1269e20&gt;
+fixture_id = 203
+default_mode = Mode(SQL_EXTENSIONS=['.sql', '.sql.jinja'], dialect_name='polyglot', line_length=88, check=False, diff=False, exclude=...jinjafmt=False, reset_cache=False, verbose=False, quiet=False, no_progressbar=False, no_color=False, force_color=False)
+
+    def test_fixture_is_idempotent(
+        self, fixture_id: int, default_mode: Mode
+    ) -&gt; None:
+        """
+        Formatting the preformatted fixture twice must give identical output.
+        At base commit: 202/203 fixtures missing → FAIL.
+        """
+        path = _require_fixture("preformatted", fixture_id)
+        source = path.read_text(encoding="utf-8")
+&gt;       first = format_string(source, default_mode)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/functional_tests/test_create_table_functional.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/sqlfmt/api.py:52: in format_string
+    _perform_safety_check(analyzer, raw_query, result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=790)
+raw_query = Query(source_string="create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_na...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = "create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_name string not null,\...),\n    primary key (log_id),\n    foreign key (actor_id) references users(id)\n)\npartition by date(occurred_at)\n;\n"
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+            assert filtered_raw_tokens == filtered_result_tokens
+        except AssertionError as e:
+            raw_len = len(filtered_raw_tokens)
+            result_len = len(filtered_result_tokens)
+            mismatch_pos = 0
+            mismatch_raw = ""
+            mismatch_res = ""
+    
+            for i, (raw, res) in enumerate(
+                zip_longest(filtered_raw_tokens, filtered_result_tokens)
+            ):
+                if raw is not res:
+                    mismatch_pos = i
+                    mismatch_raw = str(raw)
+                    mismatch_res = str(res)
+                    break
+    
+&gt;           raise SqlfmtEquivalenceError(
+                "There was a problem formatting your query that "
+                "caused the safety check to fail. Please open an "
+                f"issue. Raw query was {raw_len} tokens; formatted "
+                f"query was {result_len} tokens. First mismatching "
+                f"token at position {mismatch_pos}: raw: {mismatch_raw}; "
+                f"result: {mismatch_res}."
+            ) from e
+E           sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 120 tokens; formatted query was 121 tokens. First mismatching token at position 93: raw: TokenType.QUOTED_NAME; result: TokenType.OPERATOR.
+
+src/sqlfmt/api.py:367: SqlfmtEquivalenceError</failure></testcase><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_fixture_structure[200]" time="0.004" /><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_fixture_structure[201]" time="0.007"><failure message="sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 131 tokens; formatted query was 132 tokens. First mismatching token at position 116: raw: TokenType.NUMBER; result: TokenType.OPERATOR.">analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=746)
+raw_query = Query(source_string="create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku ...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku string not null,\n  ... (sku, warehouse_id),\n    check (quantity &gt; = 0)\n)\npartition by date(created_at)\ncluster by warehouse_id, sku\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+&gt;           assert filtered_raw_tokens == filtered_result_tokens
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/sqlfmt/api.py:350: AssertionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_create_table_functional.TestCreateTableFixtureRoundTrip object at 0x72e3d126a210&gt;
+fixture_id = 201
+default_mode = Mode(SQL_EXTENSIONS=['.sql', '.sql.jinja'], dialect_name='polyglot', line_length=88, check=False, diff=False, exclude=...jinjafmt=False, reset_cache=False, verbose=False, quiet=False, no_progressbar=False, no_color=False, force_color=False)
+
+    def test_fixture_structure(
+        self, fixture_id: int, default_mode: Mode
+    ) -&gt; None:
+        """
+        The preformatted fixture must have correctly indented column definitions
+        and a depth-0 closing ')'.
+        At base commit: fixtures 202/203 missing → FAIL.
+        """
+        path = _require_fixture("preformatted", fixture_id)
+        source = path.read_text(encoding="utf-8")
+&gt;       result = format_string(source, default_mode)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/functional_tests/test_create_table_functional.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/sqlfmt/api.py:52: in format_string
+    _perform_safety_check(analyzer, raw_query, result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=746)
+raw_query = Query(source_string="create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku ...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table inventory (\n    item_id int64 not null,\n    warehouse_id int64 not null,\n    sku string not null,\n  ... (sku, warehouse_id),\n    check (quantity &gt; = 0)\n)\npartition by date(created_at)\ncluster by warehouse_id, sku\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+            assert filtered_raw_tokens == filtered_result_tokens
+        except AssertionError as e:
+            raw_len = len(filtered_raw_tokens)
+            result_len = len(filtered_result_tokens)
+            mismatch_pos = 0
+            mismatch_raw = ""
+            mismatch_res = ""
+    
+            for i, (raw, res) in enumerate(
+                zip_longest(filtered_raw_tokens, filtered_result_tokens)
+            ):
+                if raw is not res:
+                    mismatch_pos = i
+                    mismatch_raw = str(raw)
+                    mismatch_res = str(res)
+                    break
+    
+&gt;           raise SqlfmtEquivalenceError(
+                "There was a problem formatting your query that "
+                "caused the safety check to fail. Please open an "
+                f"issue. Raw query was {raw_len} tokens; formatted "
+                f"query was {result_len} tokens. First mismatching "
+                f"token at position {mismatch_pos}: raw: {mismatch_raw}; "
+                f"result: {mismatch_res}."
+            ) from e
+E           sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 131 tokens; formatted query was 132 tokens. First mismatching token at position 116: raw: TokenType.NUMBER; result: TokenType.OPERATOR.
+
+src/sqlfmt/api.py:367: SqlfmtEquivalenceError</failure></testcase><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_fixture_structure[202]" time="0.010"><failure message="sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 190 tokens; formatted query was 191 tokens. First mismatching token at position 175: raw: TokenType.NUMBER; result: TokenType.OPERATOR.">analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=986)
+raw_query = Query(source_string='create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    sel...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    seller_id int64,\n    s...(price &gt; 0),\n    check (discount_pct &gt; = 0)\n)\npartition by date(created_at)\ncluster by category_id, seller_id\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+&gt;           assert filtered_raw_tokens == filtered_result_tokens
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/sqlfmt/api.py:350: AssertionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_create_table_functional.TestCreateTableFixtureRoundTrip object at 0x72e3d126a360&gt;
+fixture_id = 202
+default_mode = Mode(SQL_EXTENSIONS=['.sql', '.sql.jinja'], dialect_name='polyglot', line_length=88, check=False, diff=False, exclude=...jinjafmt=False, reset_cache=False, verbose=False, quiet=False, no_progressbar=False, no_color=False, force_color=False)
+
+    def test_fixture_structure(
+        self, fixture_id: int, default_mode: Mode
+    ) -&gt; None:
+        """
+        The preformatted fixture must have correctly indented column definitions
+        and a depth-0 closing ')'.
+        At base commit: fixtures 202/203 missing → FAIL.
+        """
+        path = _require_fixture("preformatted", fixture_id)
+        source = path.read_text(encoding="utf-8")
+&gt;       result = format_string(source, default_mode)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/functional_tests/test_create_table_functional.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/sqlfmt/api.py:52: in format_string
+    _perform_safety_check(analyzer, raw_query, result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=986)
+raw_query = Query(source_string='create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    sel...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = 'create table products (\n    product_id int64 not null,\n    category_id int64 not null,\n    seller_id int64,\n    s...(price &gt; 0),\n    check (discount_pct &gt; = 0)\n)\npartition by date(created_at)\ncluster by category_id, seller_id\n;\n'
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+            assert filtered_raw_tokens == filtered_result_tokens
+        except AssertionError as e:
+            raw_len = len(filtered_raw_tokens)
+            result_len = len(filtered_result_tokens)
+            mismatch_pos = 0
+            mismatch_raw = ""
+            mismatch_res = ""
+    
+            for i, (raw, res) in enumerate(
+                zip_longest(filtered_raw_tokens, filtered_result_tokens)
+            ):
+                if raw is not res:
+                    mismatch_pos = i
+                    mismatch_raw = str(raw)
+                    mismatch_res = str(res)
+                    break
+    
+&gt;           raise SqlfmtEquivalenceError(
+                "There was a problem formatting your query that "
+                "caused the safety check to fail. Please open an "
+                f"issue. Raw query was {raw_len} tokens; formatted "
+                f"query was {result_len} tokens. First mismatching "
+                f"token at position {mismatch_pos}: raw: {mismatch_raw}; "
+                f"result: {mismatch_res}."
+            ) from e
+E           sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 190 tokens; formatted query was 191 tokens. First mismatching token at position 175: raw: TokenType.NUMBER; result: TokenType.OPERATOR.
+
+src/sqlfmt/api.py:367: SqlfmtEquivalenceError</failure></testcase><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableFixtureRoundTrip" name="test_fixture_structure[203]" time="0.007"><failure message="sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 120 tokens; formatted query was 121 tokens. First mismatching token at position 93: raw: TokenType.QUOTED_NAME; result: TokenType.OPERATOR.">analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=790)
+raw_query = Query(source_string="create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_na...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = "create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_name string not null,\...),\n    primary key (log_id),\n    foreign key (actor_id) references users(id)\n)\npartition by date(occurred_at)\n;\n"
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+&gt;           assert filtered_raw_tokens == filtered_result_tokens
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError
+
+src/sqlfmt/api.py:350: AssertionError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test_create_table_functional.TestCreateTableFixtureRoundTrip object at 0x72e3d126a3f0&gt;
+fixture_id = 203
+default_mode = Mode(SQL_EXTENSIONS=['.sql', '.sql.jinja'], dialect_name='polyglot', line_length=88, check=False, diff=False, exclude=...jinjafmt=False, reset_cache=False, verbose=False, quiet=False, no_progressbar=False, no_color=False, force_color=False)
+
+    def test_fixture_structure(
+        self, fixture_id: int, default_mode: Mode
+    ) -&gt; None:
+        """
+        The preformatted fixture must have correctly indented column definitions
+        and a depth-0 closing ')'.
+        At base commit: fixtures 202/203 missing → FAIL.
+        """
+        path = _require_fixture("preformatted", fixture_id)
+        source = path.read_text(encoding="utf-8")
+&gt;       result = format_string(source, default_mode)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/functional_tests/test_create_table_functional.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/sqlfmt/api.py:52: in format_string
+    _perform_safety_check(analyzer, raw_query, result)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+analyzer = Analyzer(line_length=88, rules=[Rule(name='fmt_off', priority=0, pattern='((--|#) ?fmt: ?off ?)(\\r?\\n|$)', action=fu...s=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])], rule_stack=[], pos=790)
+raw_query = Query(source_string="create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_na...value='
+',
+	open_brackets=[],
+	open_jinja_blocks=[],
+	formatting_disabled=[]
+)], comments=[], formatting_disabled=[])])
+result = "create table audit_log (\n    log_id int64 not null,\n    tenant_id int64 not null,\n    table_name string not null,\...),\n    primary key (log_id),\n    foreign key (actor_id) references users(id)\n)\npartition by date(occurred_at)\n;\n"
+
+    def _perform_safety_check(analyzer: Analyzer, raw_query: Query, result: str) -&gt; None:
+        """
+        Raises a SqlfmtEquivalenceError if re-lexing
+        the result produces a different set of tokens than
+        the original.
+        """
+        result_query = analyzer.parse_query(source_string=result)
+        filtered_raw_tokens = [
+            token.type for token in raw_query.tokens if token.type.is_equivalent_in_output
+        ]
+        filtered_result_tokens = [
+            token.type
+            for token in result_query.tokens
+            if token.type.is_equivalent_in_output
+        ]
+    
+        try:
+            assert filtered_raw_tokens == filtered_result_tokens
+        except AssertionError as e:
+            raw_len = len(filtered_raw_tokens)
+            result_len = len(filtered_result_tokens)
+            mismatch_pos = 0
+            mismatch_raw = ""
+            mismatch_res = ""
+    
+            for i, (raw, res) in enumerate(
+                zip_longest(filtered_raw_tokens, filtered_result_tokens)
+            ):
+                if raw is not res:
+                    mismatch_pos = i
+                    mismatch_raw = str(raw)
+                    mismatch_res = str(res)
+                    break
+    
+&gt;           raise SqlfmtEquivalenceError(
+                "There was a problem formatting your query that "
+                "caused the safety check to fail. Please open an "
+                f"issue. Raw query was {raw_len} tokens; formatted "
+                f"query was {result_len} tokens. First mismatching "
+                f"token at position {mismatch_pos}: raw: {mismatch_raw}; "
+                f"result: {mismatch_res}."
+            ) from e
+E           sqlfmt.exception.SqlfmtEquivalenceError: sqlfmt encountered an error: There was a problem formatting your query that caused the safety check to fail. Please open an issue. Raw query was 120 tokens; formatted query was 121 tokens. First mismatching token at position 93: raw: TokenType.QUOTED_NAME; result: TokenType.OPERATOR.
+
+src/sqlfmt/api.py:367: SqlfmtEquivalenceError</failure></testcase><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableEdgeCases" name="test_nested_struct_type_preserved" time="0.001" /><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableEdgeCases" name="test_column_name_matching_keyword_not_misclassified" time="0.001" /><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableEdgeCases" name="test_if_not_exists_variant" time="0.001" /><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableEdgeCases" name="test_default_with_function_call" time="0.001" /><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableEdgeCases" name="test_multiple_columns_not_merged_onto_one_line" time="0.001" /><testcase classname="tests.functional_tests.test_create_table_functional.TestCreateTableEdgeCases" name="test_semicolon_on_own_line" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableStructure" name="test_create_table_not_a_noop" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableStructure" name="test_array_type_on_same_line_as_column" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableStructure" name="test_nested_array_struct_type_on_same_line" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableStructure" name="test_column_definitions_have_trailing_commas" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableStructure" name="test_normal_columns_within_line_length" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableStructure" name="test_column_definitions_indented" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableStructure" name="test_closing_paren_at_depth_0" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableStructure" name="test_semicolon_on_own_line_at_depth_0" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableStructure" name="test_opening_paren_on_same_line_as_table_name" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableInlineConstraints" name="test_not_null_on_same_line_as_column" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableInlineConstraints" name="test_default_expression_on_same_line" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableInlineConstraints" name="test_references_on_same_line_as_column" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableTableConstraints" name="test_primary_key_on_own_line" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableTableConstraints" name="test_unique_constraint_on_own_line" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableTableConstraints" name="test_check_constraint_on_own_line" time="0.002" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableTableConstraints" name="test_foreign_key_on_own_line" time="0.002" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableTableConstraints" name="test_bare_check_on_own_line_short_table" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableTableConstraints" name="test_named_constraint_on_own_line_short_table" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableTableOptions" name="test_partition_by_at_depth_0" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableTableOptions" name="test_options_clause_at_depth_0" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableTableOptions" name="test_options_with_partition_by_on_separate_lines" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableTableOptions" name="test_cluster_by_at_depth_0" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableEdgeCases" name="test_create_table_as_select_is_noop" time="0.066" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableEdgeCases" name="test_create_table_like_is_noop" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableEdgeCases" name="test_long_column_definition_not_truncated" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableEdgeCases" name="test_post_body_clause_args_exceeding_line_length" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableSafetyCheck" name="test_safety_check_passes_for_basic_create_table" time="0.002" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableSafetyCheck" name="test_safety_check_passes_for_nested_types" time="0.002" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableIdempotency" name="test_already_formatted_is_unchanged" time="0.007" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableIdempotency" name="test_unformatted_reaches_fixed_point_in_two_passes" time="0.003" /><testcase classname="tests.unit_tests.test_create_table.TestCreateTableIdempotency" name="test_keywords_lowercased" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDmlFormattingNotBroken" name="test_insert_is_idempotent" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDmlFormattingNotBroken" name="test_update_is_idempotent" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDmlFormattingNotBroken" name="test_delete_is_idempotent" time="0.002" /><testcase classname="tests.unit_tests.test_create_table.TestSelectFormattingNotBroken" name="test_simple_select_is_idempotent" time="0.003" /><testcase classname="tests.unit_tests.test_create_table.TestSelectFormattingNotBroken" name="test_cte_formatting_unchanged" time="0.002" /><testcase classname="tests.unit_tests.test_create_table.TestSelectFormattingNotBroken" name="test_comparison_operators_not_broken" time="0.002" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_returns_ddl_table" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_table_name" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_column_count" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_constraint_count" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_constraint_keywords" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_column_names" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_constrained_columns" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_unconstrained_columns" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_returns_none_for_select" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_ddl_column_str" time="0.000" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_ddl_table_constraint_count_zero" time="0.000" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_value_based_equality" time="0.000" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_ddl_column_type_name_excludes_constraint_tokens" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_parameterized_type_name" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_named_table_constraint" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_bare_check_constraint" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_equality_independent_of_source_position" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_type_name_preserves_original_spacing" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_parse_ddl_table_on_single_line_input" time="0.001" /><testcase classname="tests.unit_tests.test_create_table.TestDdlUtilities" name="test_type_name_lowercased_from_uppercase_source" time="0.001" /></testsuite></testsuites>

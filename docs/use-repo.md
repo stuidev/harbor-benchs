@@ -21,7 +21,7 @@ python/              Downloaded Python runtimes.
 datasets/hard12/      Downloaded Hard12 tasks.
 dist/                Downloaded Skiller wheels.
 jobs/                Full original Harbor jobs.
-logs/                Launcher logs.
+logs/                Launcher logs, work directory
 diagnostics/         Local diagnostic artifacts.
 ```
 
@@ -33,14 +33,13 @@ Exploratory test runs, smoke tests, warm-ups, and diagnostics—including their 
 
 ## Benchmark files
 
-Only complete Hard12 benchmark executions belong under `benchs/`. Organize by model, evaluated agent, and execution; maintain `benchs/<model>/leaderboard.md` for comparisons. Keep partial experiments, warm-ups, and diagnostics local. Preserve failed benchmark attempts and authorized replacements within their complete execution for traceability.
+Only complete Hard12 benchmark executions belong under `benchs/`. Organize by model, evaluated agent, and execution; maintain `benchs/<model>/leaderboard.md` for comparisons, following [Leaderboard report template]. Keep partial experiments, warm-ups, and diagnostics local. Preserve failed benchmark attempts and authorized replacements within their complete execution for traceability.
 
 Keep each execution separate:
 
 ```text
 benchs/<model>/<agent>/<execution-id>/
   bench.md
-  inprogress.md
   tasks/
     <task-id>/
       <task-id>.md
@@ -51,25 +50,24 @@ benchs/<model>/<agent>/<execution-id>/
           exception.txt       Only if an error occurred.
 ```
 
-Copy only the selected per-task artifacts described in [use-run-hard12]. Keep the full originals in local `jobs/`; do not copy job summaries into task directories. Selected verifier logs under this report structure are allowed by `.gitignore`, despite the general `*.log` exclusion. Review every selected artifact for sensitive data before committing it.
+Copy only the selected per-task artifacts described in [Run the full Hard12 benchmark]. Keep the full originals in local `jobs/`; do not copy job summaries into task directories. Selected verifier logs under this report structure are allowed by `.gitignore`, despite the general `*.log` exclusion. Review every selected artifact for sensitive data before committing it.
 
 ## Execution guides
 
-- [use-hard12-harbor]: dataset, limits, and built-in-agent execution.
-- [use-harbor]: Skiller installation and configuration.
-- [use-run-hard12]: batches, progress checks, and results.
-- [use-alarm]: notifications to resume your own Bench run.
+- [Guide to running Hard12 with Harbor]: dataset, limits, and built-in-agent execution.
+- [Use Harbor]: Skiller installation and configuration.
+- [Run the full Hard12 benchmark]: batches, progress checks, and results.
+- [Schedule an alarm]: notifications to resume your own Bench run.
+
+- [Check documentation]: report consistency, evidence, and guide references.
 
 ## Preflight checks
 
-Before launching a benchmark, complete [use-preflight] and record the outcome in the execution's `inprogress.md`.
+Before launching a benchmark, complete [Preflight checks] and record the outcome in the execution's `inprogress.md`.
 
 # Repo Contributions
 
-- Do not create or switch branches, create commits, push changes, or open pull requests without explicit user approval for the corresponding action. A request to implement, update, or migrate files is not approval for Git publication actions.
-- By default, edit and test files in the current branch, leaving changes uncommitted for user review. Ask before any branch, commit, push, or pull request action; approval for one action does not authorize the others.
-- Only when the user approves a new benchmark branch, name it `bench/<execution-id>`. Submit a pull request only if separately authorized.
+- Do not create commits, push changes, or open pull requests without explicit user approval for the corresponding action. A request to implement, update, or migrate files is not approval for Git publication actions.
+- to new benchs ask to work in a new branch, name it `bench/<execution-id>`.
 - Commit only files relevant to the execution: reports, selected trial evidence, and related incident reports. Keep unrelated user changes out of your commits.
-- Do not commit full jobs, downloaded tasks, wheels, environments, credentials, or launcher logs. Do not force-add ignored artifacts to bypass this policy.
-- Review staged contents for sensitive data and run `git diff --check` before committing.
-- Describe results, incidents, and authorized replacements in the PR. Preserve original evidence and do not overwrite previous executions.
+- Do not commit full jobs, inprogress.md files, downloaded tasks, wheels, environments, credentials, or launcher logs. Do not force-add ignored artifacts to bypass this policy.

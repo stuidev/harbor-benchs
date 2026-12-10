@@ -1,29 +1,29 @@
-# Tarea ibragim-badertdinov/helm-array-merge-strategies — Completada
+# Task helm-array-merge-strategies — Completed
 
-- **Ejecución:** `20261204-000551`
-- **Agente:** Claude Code `2.1.336`
-- **Modelo y proveedor:** `deepseek-flash`, DeepSeek
-- **Trials previstos:** 3
-- **Resultados válidos:** 3/3
-- **Jobs originales:**
+- **Benchmark execution:** `20261204-000551`
+- **Agent:** Claude Code `2.1.336`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
   - `hard12-claude-code-20261204-000551-batch04`
 
-| Trial | Estado | Recompensa | Tests funcionales | Tests regresión | Excepción | Evidencia |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
 |---|---|---:|---|---|---|---|
-| `CCLzKwy` | Completado | 1 | 47/47 | 12/12 |  | [result.json](trials/helm-array-merge-strategies__CCLzKwy/result.json) · [verificador](trials/helm-array-merge-strategies__CCLzKwy/verifier) |
-| `NpFVSHS` | Completado | 1 | 47/47 | 12/12 |  | [result.json](trials/helm-array-merge-strategies__NpFVSHS/result.json) · [verificador](trials/helm-array-merge-strategies__NpFVSHS/verifier) |
-| `w4dxXCD` | Completado | 1 | 47/47 | 12/12 |  | [result.json](trials/helm-array-merge-strategies__w4dxXCD/result.json) · [verificador](trials/helm-array-merge-strategies__w4dxXCD/verifier) |
+| `NpFVSHS` | Completed | 1 | 47/47 | 12/12 |  | [result.json](trials/helm-array-merge-strategies__NpFVSHS/result.json) · [verifier](trials/helm-array-merge-strategies__NpFVSHS/verifier/) |
+| `CCLzKwy` | Completed | 1 | 47/47 | 12/12 |  | [result.json](trials/helm-array-merge-strategies__CCLzKwy/result.json) · [verifier](trials/helm-array-merge-strategies__CCLzKwy/verifier/) |
+| `w4dxXCD` | Completed | 1 | 47/47 | 12/12 |  | [result.json](trials/helm-array-merge-strategies__w4dxXCD/result.json) · [verifier](trials/helm-array-merge-strategies__w4dxXCD/verifier/) |
 
-## Uso
+## Usage
 
-| Trial | Tiempo total | Tiempo agente | Tokens entrada | Tokens caché | Tokens salida | Tokens totales | Coste Harbor (USD) |
-|---|---|---|---:|---:|---:|---:|---:|
-| `CCLzKwy` | 15:55 | 10:20 | 7,015,782 | 6,932,736 | 67,097 | 7,082,879 | 5.559023 |
-| `NpFVSHS` | 18:47 | 12:59 | 6,392,614 | 6,314,624 | 75,445 | 6,468,059 | 5.433387000000001 |
-| `w4dxXCD` | 21:31 | 15:39 | 11,019,513 | 10,932,480 | 83,562 | 11,103,075 | 7.990455 |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `NpFVSHS` | 18:47 | 6,392,614 | 6,314,624 | 75,445 | 6,468,059 | 5.433387000000001 |
+| `CCLzKwy` | 15:55 | 7,015,782 | 6,932,736 | 67,097 | 7,082,879 | 5.559023 |
+| `w4dxXCD` | 21:31 | 11,019,513 | 10,932,480 | 83,562 | 11,103,075 | 7.990455 |
 
-Tiempo total = `finished_at - started_at`, redondeado al segundo. Tokens totales = entrada + salida; la caché ya está incluida en entrada. Costes registrados por Harbor, no reconciliados con facturación DeepSeek.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
 
-**Resultado: 3/3 aprobados.**
+Task summary: **3/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
 
-Los nombres completos de trial se conservan en los enlaces y en los JSON. `config.job_id` conserva el UUID original del job; `id` conserva el UUID del trial. Las rutas `trial_uri` corresponden al equipo original y no se han reescrito.
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

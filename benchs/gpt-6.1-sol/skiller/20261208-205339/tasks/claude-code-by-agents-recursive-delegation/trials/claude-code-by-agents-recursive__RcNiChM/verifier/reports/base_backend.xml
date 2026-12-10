@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="18" failures="0" errors="0" time="0.777">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-08T20:31:11.797Z" hostname="6abc4d7d0964" tests="2" failures="0" errors="0" skipped="0" time="0.012353782">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.002039517">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.009319826">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-08T20:31:11.799Z" hostname="6abc4d7d0964" tests="6" failures="0" errors="0" skipped="0" time="0.010490292">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.001513873">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000284204">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.000167948">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.00062782">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000962446">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.005962556">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/handlers/delegation.test.ts" timestamp="2026-12-08T20:31:11.801Z" hostname="6abc4d7d0964" tests="10" failures="0" errors="0" skipped="0" time="0.025829448">
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; accumulates text once and resumes with JSON feedback in history" time="0.013435305">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; supports nested delegation and sequential reuse" time="0.003057937">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; handles several delegations in one turn and empty successful results" time="0.00207607">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; reports unknown agents in the stream and tool feedback" time="0.001433299">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; returns sub-agent failures only as tool results (throws=false)" time="0.000822369">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; returns sub-agent failures only as tool results (throws=true)" time="0.000724914">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; detects circular delegation (self=true)" time="0.000790138">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; detects circular delegation (self=false)" time="0.000761806">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; validates malformed inputs" time="0.000633961">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="recursive delegation &gt; also delegates in orchestration mode" time="0.000856201">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,134 @@
+{
+    "schema_version": 1,
+    "id": "eca007ec-f5f7-4072-a3f8-079722c246d7",
+    "task_name": "ibragim-badertdinov/batched-eval-parity",
+    "trial_name": "batched-eval-parity__yM4Updu",
+    "trial_uri": "file:///home/max/develop/harbor-benchs/jobs/hard12-skiller-codex-20261208-205339-batch02/batched-eval-parity__yM4Updu",
+    "task_id": {
+        "path": "diagnostics/hard12-codex-pinned/hard12/batched-eval-parity"
+    },
+    "source": null,
+    "task_checksum": "669f6e62f6bb340639ef5028313aeebcca540eb8c0c905daf39989f4a9a8b332",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "diagnostics/hard12-codex-pinned/hard12/batched-eval-parity",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "batched-eval-parity__yM4Updu",
+        "trials_dir": "jobs/hard12-skiller-codex-20261208-205339-batch02",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 0.25,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "adapter.skiller.agent:SkillerAgent",
+            "import_path": null,
+            "model_name": "gpt-6.1-sol",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "chatgpt.com",
+                "auth.openai.com"
+            ],
+            "kwargs": {
+                "wheel": "dist/skiller-0.1.0b58-py3-none-any.whl",
+                "profile": "harness/sk-harbor/profile.json",
+                "providers": "harness/sk-harbor/providers.json"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "062ca2f2-aabb-429a-94b0-d6d93cde4be3",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "skiller",
+        "version": "0.1.0-beta.58",
+        "model_info": {
+            "name": "gpt-6.1-sol",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 304528,
+        "n_cache_tokens": 275328,
+        "n_output_tokens": 10010,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-08T20:18:35.032923Z",
+    "finished_at": "2026-12-08T20:25:08.582107Z",
+    "environment_setup": {
+        "started_at": "2026-12-08T20:18:35.171995Z",
+        "finished_at": "2026-12-08T20:18:36.327938Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-08T20:18:36.327991Z",
+        "finished_at": "2026-12-08T20:19:17.517735Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-08T20:19:17.517867Z",
+        "finished_at": "2026-12-08T20:23:27.648929Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-08T20:23:39.288115Z",
+        "finished_at": "2026-12-08T20:25:08.582091Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

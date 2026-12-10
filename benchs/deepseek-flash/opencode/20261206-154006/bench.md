@@ -1,57 +1,76 @@
-# Hard12 — OpenCode — Completado
+# Benchmark Hard12 — Completed
 
-Ejecución: **20261206-154006**. Resultado: **23/36 aprobados (63,9 %)**; 12 tareas con tres recompensas válidas cada una. Una recompensa 0 de MASC corresponde a verificación bloqueada, no a tests ejecutados.
+- **Benchmark execution:** `20261206-154006`
+- **Dataset:** Hard12 `v1.0.3`
+- **Harbor:** `0.27.0`
+- **Agent:** OpenCode `1.19.6`
+- **Model and provider:** `deepseek-flash` / `deepseek/deepseek-flash`, DeepSeek
+- **Configuration:** Native integration initially; adapter.opencode_agent:OpenCodeAgent from the Marimo replacements and in batches 3–4, aligning NVM and XDG_CONFIG_HOME. Change authorized. Reasoning effort was not specified by OpenCode; DeepSeek documents high by default, without an HTTP capture to verify individual requests. Endpoint: https://api.deepseek.com.
+- **Limits:** agent timeout multiplier ×0.25; original instructions and verifiers; CPU/RAM limits enforced without overrides; zero automatic retries.
+- **Execution mode:** Three tasks × three trials, up to nine concurrent trials; batches do not overlap.
+- **Planned tasks:** 12
+- **Planned trials:** 36
+- **Completed results:** 36/36
+- **Preserved attempts:** 46; attempts without valid rewards do not count.
 
-## Configuración
-OpenCode **1.19.6**, Harbor **0.27.0**, Hard12 **v1.0.3**, modelo deepseek/deepseek-flash, endpoint https://api.deepseek.com. Agente ×0,25; CPU/RAM y verificadores originales, sin overrides; cero reintentos automáticos. Hasta nueve trials concurrentes, sin solapar lotes. Credencial por variable de entorno, sin guardar secretos.
+| Task | Completed results | Passed | Evidence |
+|---|---|---|---|
+| **Batch 01 — Completed** | | | |
+| `claude-code-by-agents-recursive-delegation` | 3/3 | 3/3 | [Task report](tasks/claude-code-by-agents-recursive-delegation/claude-code-by-agents-recursive-delegation.md) |
+| `csstree-shorthand-expansion-compression` | 3/3 | 3/3 | [Task report](tasks/csstree-shorthand-expansion-compression/csstree-shorthand-expansion-compression.md) |
+| `termenv-preserve-ansi-resets` | 3/3 | 0/3 | [Task report](tasks/termenv-preserve-ansi-resets/termenv-preserve-ansi-resets.md) |
+| **Batch 02 — Completed** | | | |
+| `instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84` | 3/3 | 1/3 | [Task report](tasks/instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84/instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84.md) |
+| `marimo-team__marimo-9754-noleak` | 3/3 | 1/3 | [Task report](tasks/marimo-team__marimo-9754-noleak/marimo-team__marimo-9754-noleak.md) |
+| `react-lead-form` | 3/3 | 3/3 | [Task report](tasks/react-lead-form/react-lead-form.md) |
+| **Batch 03 — Completed** | | | |
+| `happy-dom-deterministic-intersectionobserver` | 3/3 | 3/3 | [Task report](tasks/happy-dom-deterministic-intersectionobserver/happy-dom-deterministic-intersectionobserver.md) |
+| `helm-array-merge-strategies` | 3/3 | 3/3 | [Task report](tasks/helm-array-merge-strategies/helm-array-merge-strategies.md) |
+| `sqlfmt-create-table-ddl-formatting` | 3/3 | 2/3 | [Task report](tasks/sqlfmt-create-table-ddl-formatting/sqlfmt-create-table-ddl-formatting.md) |
+| **Batch 04 — Completed** | | | |
+| `agentjido__req_llm-908` | 3/3 | 0/3 | [Task report](tasks/agentjido__req_llm-908/agentjido__req_llm-908.md) |
+| `batched-eval-parity` | 3/3 | 2/3 | [Task report](tasks/batched-eval-parity/batched-eval-parity.md) |
+| `jeong-sik__masc-13209` | 3/3 | 2/3 | [Task report](tasks/jeong-sik__masc-13209/jeong-sik__masc-13209.md) |
 
-Integración nativa inicial; adaptador local adapter.opencode_agent:OpenCodeAgent desde los reemplazos de Marimo y en lotes 3–4. Alinea NVM y XDG_CONFIG_HOME. Cambio documentado y autorizado. Effort no especificado por OpenCode; DeepSeek documenta high por defecto. Sin captura HTTP para verificar cada petición. Calentamiento excluido (evidencia excluida del benchmark; conservada solo localmente).
+Benchmark summary: **36/36 completed results; 23/36 trials passed (63.9%)**. All tasks have three valid rewards; negative results are retained.
 
-## Resultados
+## Timing and usage
 
-| Lote | Tarea | Completados | Aprobados | Evidencia |
-|---|---|---|---|---|
-| 1 | claude-code-by-agents-recursive-delegation | 3/3 | 3/3 | [Informe](tasks/claude-code-by-agents-recursive-delegation/claude-code-by-agents-recursive-delegation.md) |
-| 1 | termenv-preserve-ansi-resets | 3/3 | 0/3 | [Informe](tasks/termenv-preserve-ansi-resets/termenv-preserve-ansi-resets.md) |
-| 1 | csstree-shorthand-expansion-compression | 3/3 | 3/3 | [Informe](tasks/csstree-shorthand-expansion-compression/csstree-shorthand-expansion-compression.md) |
-| 2 | react-lead-form | 3/3 | 3/3 | [Informe](tasks/react-lead-form/react-lead-form.md) |
-| 2 | instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84 | 3/3 | 1/3 | [Informe](tasks/instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84/instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84.md) |
-| 2 | marimo-team__marimo-9754-noleak | 3/3 | 1/3 | [Informe](tasks/marimo-team__marimo-9754-noleak/marimo-team__marimo-9754-noleak.md) |
-| 3 | helm-array-merge-strategies | 3/3 | 3/3 | [Informe](tasks/helm-array-merge-strategies/helm-array-merge-strategies.md) |
-| 3 | happy-dom-deterministic-intersectionobserver | 3/3 | 3/3 | [Informe](tasks/happy-dom-deterministic-intersectionobserver/happy-dom-deterministic-intersectionobserver.md) |
-| 3 | sqlfmt-create-table-ddl-formatting | 3/3 | 2/3 | [Informe](tasks/sqlfmt-create-table-ddl-formatting/sqlfmt-create-table-ddl-formatting.md) |
-| 4 | jeong-sik__masc-13209 | 3/3 | 2/3 | [Informe](tasks/jeong-sik__masc-13209/jeong-sik__masc-13209.md) |
-| 4 | agentjido__req_llm-908 | 3/3 | 0/3 | [Informe](tasks/agentjido__req_llm-908/agentjido__req_llm-908.md) |
-| 4 | batched-eval-parity | 3/3 | 2/3 | [Informe](tasks/batched-eval-parity/batched-eval-parity.md) |
+Means per counted attempt; replacement results included, excluded attempts omitted.
 
-## Lotes
-| Lote | Resultados | Aprobados |
+| Task | Mean agent time | Mean total time |
 |---|---:|---:|
-| 1 | 9/9 | 6/9 |
-| 2 | 9/9 | 5/9 |
-| 3 | 9/9 | 8/9 |
-| 4 | 9/9 | 4/9 |
+| `agentjido__req_llm-908` | 20:17 | 21:15 |
+| `batched-eval-parity` | 15:43 | 23:37 |
+| `claude-code-by-agents-recursive-delegation` | 4:45 | 6:35 |
+| `csstree-shorthand-expansion-compression` | 6:54 | 8:08 |
+| `happy-dom-deterministic-intersectionobserver` | 8:40 | 10:13 |
+| `helm-array-merge-strategies` | 11:00 | 14:49 |
+| `instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84` | 4:15 | 5:52 |
+| `jeong-sik__masc-13209` | 16:19 | 18:32 |
+| `marimo-team__marimo-9754-noleak` | 9:05 | 11:27 |
+| `react-lead-form` | 9:22 | 11:12 |
+| `sqlfmt-create-table-ddl-formatting` | 8:36 | 11:10 |
+| `termenv-preserve-ansi-resets` | 5:24 | 6:54 |
 
-## Incidencias y reemplazos
-- Marimo: tres errores de instalación NVM, tres errores de arranque por desalineación XDG y tres ejecuciones sin verificador por error del operador. No cuentan como recompensas ni como fallos del agente. Originales preservados, reemplazos autorizados; los tres intentos finales verificados dieron 1/3. Diagnósticos separados y excluidos. [Incidente NVM](../../../../issues/opencode/2026-12-06-marimo-nvm-install.md).
-- MASC: un timeout dejó Dune activo; el verificador abortó antes de ejecutar tests. Harbor registró reward 0 válido: conservado con advertencia, sin sustitución. Los otros dos intentos aprobaron 28/28 funcionales y 4/4 de regresión.
-- Batched: tres excepciones de salida NonZeroAgentExitCodeError; EPIPE confirmado en los primeros dos. Los tres se verificaron: 5/5, 1/5 y 5/5 tests. Recompensas 1,0,1 conservadas, sin sustituciones.
-- req_llm: un timeout; los tres ejecutaron tests y recibieron reward 0.
+| Counter | Total | Coverage |
+|---|---:|---|
+| `n_input_tokens` | 178,226,704 | 36/36 |
+| `n_cache_tokens` | 175,714,304 | 36/36 |
+| `n_output_tokens` | 617,583 | 36/36 |
+| `cost_usd` | 2.194138512 | 36/36 |
 
-## Cierre
-Ventana de resultados contabilizados: 2026-12-06 15:40:15.203074+00:00 — 2026-12-06 18:15:21.640918+00:00; duración 2:35:06.437844, incluye pausas y diagnóstico, no representa tiempo puro de agente.
+Input includes cache; do not sum them. Missing counters or costs are not zero. Recorded costs are not reconciled provider billing.
 
-Uso agregado de los 36 resultados seleccionados (excluye calentamiento, diagnósticos e intentos descartados): cobertura 36/36 con entrada disponible.
+## Incidents and exclusions
 
-| Métrica | Valor registrado |
-|---|---:|
-| n_input_tokens | 178226704 |
-| n_cache_tokens | 175714304 |
-| n_output_tokens | 617583 |
-| cost_usd | 2.194138512 |
+- Marimo: three NVM installation failures, three startup failures, and three verifier-disabled attempts excluded. Original attempts and diagnostic evidence remain traceable in the task report; authorized final replacements passed 1/3. See the [NVM incident](../../../../issues/opencode/2026-12-06-marimo-nvm-install.md).
+- MASC: one timeout left Dune active and blocked verification; recorded valid zero retained without replacement. Other attempts passed 28/28 functional and 4/4 regression tests.
+- Batched: three NonZeroAgentExitCodeError exceptions; EPIPE confirmed in the first two attempts. Verification completed with rewards 1, 0, 1, retained without replacement.
+- req_llm: one timeout; all three executed tests and received reward 0.
+- Warm-ups and diagnostics are excluded. No active containers remained at closure. Final alarm 44844a3e-b85e-4114-bd91-c27493b0d152 was delivered and deleted; no pending alarms remained.
+- Counted-results window: 2026-12-06 15:40:15.203074+00:00 to 18:15:21.640918+00:00 (2:35:06.437844), including pauses and diagnostics; not agent-only time.
 
-Entrada incluye caché; no sumarlas. Coste registrado por Harbor, no facturación reconciliada ni gasto total de toda la investigación.
+## Evidence provenance
 
-Sin contenedores activos al cierre. Informe y evidencia sin publicar en Git. Véase [seguimiento y decisiones](inprogress.md).
-
-Alarma final 44844a3e-b85e-4114-bd91-c27493b0d152 entregada y eliminada; sin alarmas pendientes de esta ejecución.
+Documentation normalization only: no trials rerun and no selected result, verifier, or exception evidence changed. Full original jobs remain local under `jobs/`; original job and trial IDs remain in task reports and JSON evidence.
