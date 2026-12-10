@@ -137,3 +137,71 @@ def test_normal_turn_does_not_cleanup(tmp_path):
     agent._stop_sandbox_processes = AsyncMock()
     asyncio.run(agent.run("task", object(), None))
     agent._stop_sandbox_processes.assert_not_awaited()
+
+
+def test_timeout_collects_persisted_usage_after_cleanup(tmp_path):
+    from harbor.models.agent.context import AgentContext
+    agent = object.__new__(SkillerAgent)
+    agent._prompt_template_path = None
+    agent._run_id = "run-test"
+    agent.logs_dir = tmp_path
+    events = []
+
+    async def execute(environment, arguments, name):
+        events.append(name)
+        if name == "before-turn-status":
+            return {"last_event_sequence": 10}
+        if name == "turn":
+            await asyncio.Event().wait()
+        if name == "interrupted-status":
+            return {"last_event_sequence": 25}
+        if name == "usage-10-25":
+            return {"ok": True, "status": "OK", "run_id": "run-test", "usages": [
+                {"sequence": 20, "usage": {
+                    "prompt_tokens": 100, "cache_read_tokens": 80, "output_tokens": 7,
+                }},
+            ]}
+        raise AssertionError(name)
+
+    async def stop(environment):
+        events.append("cleanup")
+
+    agent._execute_cli = execute
+    agent._stop_sandbox_processes = stop
+    context = AgentContext()
+
+    async def check():
+        try:
+            await asyncio.wait_for(agent.run("task", object(), context), timeout=.02)
+        except TimeoutError:
+            pass
+        else:
+            raise AssertionError("Timeout swallowed")
+
+    asyncio.run(check())
+    assert events == ["before-turn-status", "turn", "cleanup", "interrupted-status", "usage-10-25"]
+    assert context.n_input_tokens == 100
+    assert context.n_cache_tokens == 80
+    assert context.n_output_tokens == 7
+
+
+def test_usage_failure_does_not_hide_timeout(tmp_path):
+    from harbor.models.agent.context import AgentContext
+    agent = object.__new__(SkillerAgent)
+    agent._prompt_template_path = None
+    agent._run_id = "run-test"
+    agent._usage_after = 10
+    agent.logs_dir = tmp_path
+    agent._run_turn = AsyncMock(side_effect=asyncio.CancelledError())
+    agent._stop_sandbox_processes = AsyncMock()
+    agent._execute_cli = AsyncMock(side_effect=RuntimeError("Unavailable"))
+
+    async def check():
+        try:
+            await agent.run("task", object(), AgentContext())
+        except asyncio.CancelledError:
+            pass
+        else:
+            raise AssertionError("Cancellation swallowed")
+    asyncio.run(check())
+    assert (tmp_path / "usage.error.txt").exists()

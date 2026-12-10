@@ -104,7 +104,7 @@ class SkillerAgent(BaseInstalledAgent):
         except BaseException:
             # Harbor cancels run() on timeout. Killing only the CLI waiter leaves
             # the runtime and tools alive, racing the verifier in the same tree.
-            cleanup = asyncio.create_task(self._stop_sandbox_processes(environment))
+            cleanup = asyncio.create_task(self._finish_interrupted_turn(environment, context))
             try:
                 await asyncio.shield(cleanup)
             except asyncio.CancelledError:
@@ -114,7 +114,40 @@ class SkillerAgent(BaseInstalledAgent):
                 (self.logs_dir / "cleanup.error.txt").write_text(type(exc).__name__)
             raise
 
+    async def _finish_interrupted_turn(self, environment, context):
+        try:
+            await self._stop_sandbox_processes(environment)
+        finally:
+            after = getattr(self, "_usage_after", None)
+            if context is not None and after is not None:
+                try:
+                    status = await asyncio.wait_for(
+                        self._execute_cli(environment, ["status", self._run_id], "interrupted-status"),
+                        timeout=15,
+                    )
+                    until = status.get("last_event_sequence")
+                    if type(until) is not int or until < after:
+                        raise ValueError("Invalid interrupted usage boundary")
+                    await asyncio.wait_for(
+                        self._collect_usage(environment, context, after, until), timeout=30
+                    )
+                    self._usage_after = None
+                except Exception as exc:
+                    self.logs_dir.mkdir(parents=True, exist_ok=True)
+                    (self.logs_dir / "usage.error.txt").write_text(
+                        f"Interrupted usage unavailable: {type(exc).__name__}\n"
+                    )
+
     async def _run_turn(self, instruction, environment, context):
+        self._usage_after = None
+        if context is not None:
+            status = await self._execute_cli(
+                environment, ["status", self._run_id], "before-turn-status"
+            )
+            after = status.get("last_event_sequence")
+            if type(after) is not int or after < 0:
+                raise ValueError("Invalid initial usage boundary")
+            self._usage_after = after
         delivery = await self._execute_cli(
             environment,
             ["input", "receive", self._run_id, "--text", instruction, "--wait"],
@@ -135,6 +168,7 @@ class SkillerAgent(BaseInstalledAgent):
                     await asyncio.wait_for(
                         self._collect_usage(environment, context, after, until), timeout=30
                     )
+                    self._usage_after = None
                 except Exception as exc:
                     self.logs_dir.mkdir(parents=True, exist_ok=True)
                     (self.logs_dir / "usage.error.txt").write_text(

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="20" failures="0" errors="0" time="0.806">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-09T22:53:41.225Z" hostname="5c62db229686" tests="2" failures="0" errors="0" skipped="0" time="0.011174031">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.001983864">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.008144687">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/handlers/multiAgentChatDelegation.test.ts" timestamp="2026-12-09T22:53:41.227Z" hostname="5c62db229686" tests="12" failures="0" errors="0" skipped="0" time="0.021900811">
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="multi-agent delegation (delegate_task) &gt; runs the sub-agent on the delegated instructions and feeds a matching tool_result back" time="0.007882635">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="multi-agent delegation (delegate_task) &gt; uses a placeholder when the sub-agent produces no text and no error" time="0.001402856">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="multi-agent delegation (delegate_task) &gt; feeds a failed tool_result back when the sub-agent errors (no stream error)" time="0.001208198">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="multi-agent delegation (delegate_task) &gt; emits a stream error and an errored tool_result for unknown agents" time="0.001066591">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="multi-agent delegation (delegate_task) &gt; detects circular delegation between two agents" time="0.00085731">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="multi-agent delegation (delegate_task) &gt; detects self delegation as circular" time="0.000586168">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="multi-agent delegation (delegate_task) &gt; feeds back one tool_result per delegation, each matching its own tool_use" time="0.00167638">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="multi-agent delegation (delegate_task) &gt; accepts a string encoded delegate_task input" time="0.000931354">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="multi-agent delegation (delegate_task) &gt; keeps the delegating agent&apos;s own text in the conversation history" time="0.001445499">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="multi-agent delegation (delegate_task) &gt; treats an agent without a provider as unknown" time="0.000879342">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="multi-agent delegation (delegate_task) &gt; keeps single invocation behavior when no delegation happens" time="0.001901261">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="multi-agent delegation (delegate_task) &gt; supports recursive delegation (sub-agent delegating further)" time="0.000855001">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-09T22:53:41.230Z" hostname="5c62db229686" tests="6" failures="0" errors="0" skipped="0" time="0.010074039">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.001508352">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000311434">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.000180759">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.000556587">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000865641">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.005600687">
+        </testcase>
+    </testsuite>
+</testsuites>

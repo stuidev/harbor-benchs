@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="7" failures="0" errors="0" time="0.414">
+    <testsuite name="tests/handlers/recursiveDelegation.test.ts" timestamp="2026-12-09T22:53:43.285Z" hostname="5c62db229686" tests="7" failures="0" errors="0" skipped="0" time="0.041393269">
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should execute specified agent when orchestrator emits delegate_task tool call" time="0.026179055">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Create login form&quot;,
+  &quot;requestId&quot;: &quot;req-1&quot;,
+  &quot;sessionId&quot;: &quot;session-1&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend Agent&quot;,
+      &quot;description&quot;: &quot;Handles frontend development&quot;,
+      &quot;workingDirectory&quot;: &quot;/tmp/frontend&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://localhost:8080&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Create login form...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Agent &apos;orchestrator&apos; delegated to &apos;frontend&apos; (toolu_delegate_1_6e962f26-87b9-4db5-9d81-e4a12d0cb48a)
+[Multi-Agent] Running sub-agent &apos;frontend&apos; for delegation toolu_delegate_1_6e962f26-87b9-4db5-9d81-e4a12d0cb48a
+[Multi-Agent] Re-invoking agent &apos;orchestrator&apos; with 2 history message(s); latest tool_result: {&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;Login form created&quot;,&quot;tool_use_id&quot;:&quot;toolu_delegate_1_6e962f26-87b9-4db5-9d81-e4a12d0cb48a&quot;}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should communicate sub-agent execution errors back to orchestrator" time="0.002793893">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Create dashboard&quot;,
+  &quot;requestId&quot;: &quot;req-4&quot;,
+  &quot;sessionId&quot;: &quot;session-4&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend Agent&quot;,
+      &quot;description&quot;: &quot;Handles frontend development&quot;,
+      &quot;workingDirectory&quot;: &quot;/tmp/frontend&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://localhost:8080&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Create dashboard...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Agent &apos;orchestrator&apos; delegated to &apos;frontend&apos; (toolu_delegate_2_ca62bd60-3ed5-476a-a8ec-c4eb4754826b)
+[Multi-Agent] Running sub-agent &apos;frontend&apos; for delegation toolu_delegate_2_ca62bd60-3ed5-476a-a8ec-c4eb4754826b
+[Multi-Agent] Re-invoking agent &apos;orchestrator&apos; with 2 history message(s); latest tool_result: {&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:true,&quot;content&quot;:&quot;Dashboard creation failed: Missing dependencies&quot;,&quot;tool_use_id&quot;:&quot;toolu_delegate_2_ca62bd60-3ed5-476a-a8ec-c4eb4754826b&quot;}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should handle unknown agent in delegation gracefully" time="0.002253197">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Delegate to unknown&quot;,
+  &quot;requestId&quot;: &quot;req-8&quot;,
+  &quot;sessionId&quot;: &quot;session-8&quot;,
+  &quot;availableAgents&quot;: []
+}
+[Multi-Agent] Processing request: { message: &apos;Delegate to unknown...&apos;, availableAgents: [] }
+[Multi-Agent] Agent &apos;orchestrator&apos; delegated to &apos;unknown-agent&apos; (toolu_delegate_3_756b0c61-02fa-4805-a30e-e8684c728701)
+[Multi-Agent] Re-invoking agent &apos;orchestrator&apos; with 2 history message(s); latest tool_result: {&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:true,&quot;content&quot;:&quot;Agent &apos;unknown-agent&apos; not found or provider not available&quot;,&quot;tool_use_id&quot;:&quot;toolu_delegate_3_756b0c61-02fa-4805-a30e-e8684c728701&quot;}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should block circular delegation" time="0.002048577">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Orchestrate&quot;,
+  &quot;requestId&quot;: &quot;req-10&quot;,
+  &quot;sessionId&quot;: &quot;session-10&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend Agent&quot;,
+      &quot;description&quot;: &quot;Handles frontend&quot;,
+      &quot;workingDirectory&quot;: &quot;/tmp/frontend&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://localhost:8080&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Orchestrate...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Agent &apos;orchestrator&apos; delegated to &apos;frontend&apos; (toolu_delegate_4_a1a26270-adaa-421a-9a40-7fcbcb987d8e)
+[Multi-Agent] Running sub-agent &apos;frontend&apos; for delegation toolu_delegate_4_a1a26270-adaa-421a-9a40-7fcbcb987d8e
+[Multi-Agent] Agent &apos;frontend&apos; delegated to &apos;orchestrator&apos; (toolu_delegate_5_a1c31b1a-8523-425e-901d-790a66b61363)
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should support multi-level delegation (A-&gt;B-&gt;C)" time="0.00252325">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Build API&quot;,
+  &quot;requestId&quot;: &quot;req-ml&quot;,
+  &quot;sessionId&quot;: &quot;session-ml&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/f&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://f&quot;
+    },
+    {
+      &quot;id&quot;: &quot;backend&quot;,
+      &quot;name&quot;: &quot;Backend&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/b&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://b&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Build API...&apos;, availableAgents: [ &apos;frontend&apos;, &apos;backend&apos; ] }
+[Multi-Agent] Agent &apos;orchestrator&apos; delegated to &apos;frontend&apos; (toolu_delegate_6_af35a78f-2c03-45c8-8918-a434715d1000)
+[Multi-Agent] Running sub-agent &apos;frontend&apos; for delegation toolu_delegate_6_af35a78f-2c03-45c8-8918-a434715d1000
+[Multi-Agent] Agent &apos;frontend&apos; delegated to &apos;backend&apos; (toolu_delegate_7_78557545-77c3-42c0-9ab3-af894865cb13)
+[Multi-Agent] Running sub-agent &apos;backend&apos; for delegation toolu_delegate_7_78557545-77c3-42c0-9ab3-af894865cb13
+[Multi-Agent] Re-invoking agent &apos;frontend&apos; with 2 history message(s); latest tool_result: {&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;Backend OK&quot;,&quot;tool_use_id&quot;:&quot;toolu_delegate_7_78557545-77c3-42c0-9ab3-af894865cb13&quot;}
+[Multi-Agent] Re-invoking agent &apos;orchestrator&apos; with 2 history message(s); latest tool_result: {&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;Frontend done&quot;,&quot;tool_use_id&quot;:&quot;toolu_delegate_6_af35a78f-2c03-45c8-8918-a434715d1000&quot;}
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should reject or handle empty instructions" time="0.001534344">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Delegate with empty&quot;,
+  &quot;requestId&quot;: &quot;req-ei&quot;,
+  &quot;sessionId&quot;: &quot;session-ei&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;F&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/f&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://f&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Delegate with empty...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Agent &apos;orchestrator&apos; delegated to &apos;frontend&apos; (toolu_delegate_8_68a424ca-4f8f-45df-855b-b9acd04db2cb)
+[Multi-Agent] Running sub-agent &apos;frontend&apos; for delegation toolu_delegate_8_68a424ca-4f8f-45df-855b-b9acd04db2cb
+[Multi-Agent] Re-invoking agent &apos;orchestrator&apos; with 2 history message(s); latest tool_result: {&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;toolu_delegate_8_68a424ca-4f8f-45df-855b-b9acd04db2cb&quot;}
+[Multi-Agent] Agent &apos;orchestrator&apos; delegated to &apos;frontend&apos; (toolu_delegate_9_ccca1da6-cfd5-46ce-9914-47978e38713a)
+[Multi-Agent] Running sub-agent &apos;frontend&apos; for delegation toolu_delegate_9_ccca1da6-cfd5-46ce-9914-47978e38713a
+[Multi-Agent] Re-invoking agent &apos;orchestrator&apos; with 3 history message(s); latest tool_result: {&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;toolu_delegate_9_ccca1da6-cfd5-46ce-9914-47978e38713a&quot;}
+[Multi-Agent] Agent &apos;orchestrator&apos; delegated to &apos;frontend&apos; (toolu_delegate_10_5b8209ae-645a-45bc-a713-c280f4db888c)
+[Multi-Agent] Running sub-agent &apos;frontend&apos; for delegation toolu_delegate_10_5b8209ae-645a-45bc-a713-c280f4db888c
+[Multi-Agent] Re-invoking agent &apos;orchestrator&apos; with 4 history message(s); latest tool_result: {&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;toolu_delegate_10_5b8209ae-645a-45bc-a713-c280f4db888c&quot;}
+[Multi-Agent] Agent &apos;orchestrator&apos; delegated to &apos;frontend&apos; (toolu_delegate_11_58d6703f-7c70-4004-9a9e-9493ac46dd36)
+[Multi-Agent] Running sub-agent &apos;frontend&apos; for delegation toolu_delegate_11_58d6703f-7c70-4004-9a9e-9493ac46dd36
+[Multi-Agent] Re-invoking agent &apos;orchestrator&apos; with 5 history message(s); latest tool_result: {&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;toolu_delegate_11_58d6703f-7c70-4004-9a9e-9493ac46dd36&quot;}
+[Multi-Agent] Agent &apos;orchestrator&apos; delegated to &apos;frontend&apos; (toolu_delegate_12_23292557-f4fc-4ed4-9dc2-fd05d8bb8013)
+[Multi-Agent] Running sub-agent &apos;frontend&apos; for delegation toolu_delegate_12_23292557-f4fc-4ed4-9dc2-fd05d8bb8013
+[Multi-Agent] Re-invoking agent &apos;orchestrator&apos; with 6 history message(s); latest tool_result: {&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;No&quot;,&quot;tool_use_id&quot;:&quot;toolu_delegate_12_23292557-f4fc-4ed4-9dc2-fd05d8bb8013&quot;}
+[Multi-Agent] Agent &apos;orchestrator&apos; delegated to &apos;frontend&apos; (toolu_delegate_13_2858885a-28a7-4162-a4d0-9e6e35c928fc)
+
+            </system-out>
+            <system-err>
+[Multi-Agent] Delegation limit reached for agent &apos;orchestrator&apos;
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should handle sub-agent that returns no text" time="0.002259548">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Silent delegate&quot;,
+  &quot;requestId&quot;: &quot;req-silent&quot;,
+  &quot;sessionId&quot;: &quot;session-silent&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;F&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/f&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://f&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Silent delegate...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] Agent &apos;orchestrator&apos; delegated to &apos;frontend&apos; (toolu_delegate_14_cecfbc52-42f2-4bb9-b155-937b8b1e389a)
+[Multi-Agent] Running sub-agent &apos;frontend&apos; for delegation toolu_delegate_14_cecfbc52-42f2-4bb9-b155-937b8b1e389a
+[Multi-Agent] Re-invoking agent &apos;orchestrator&apos; with 2 history message(s); latest tool_result: {&quot;type&quot;:&quot;tool_result&quot;,&quot;is_error&quot;:false,&quot;content&quot;:&quot;(sub-agent produced no output)&quot;,&quot;tool_use_id&quot;:&quot;toolu_delegate_14_cecfbc52-42f2-4bb9-b155-937b8b1e389a&quot;}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>

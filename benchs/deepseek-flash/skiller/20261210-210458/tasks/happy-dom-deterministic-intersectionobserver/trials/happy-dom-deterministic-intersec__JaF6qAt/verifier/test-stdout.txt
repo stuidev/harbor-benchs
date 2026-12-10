@@ -1,0 +1,18 @@
+[verifier] model.patch applied (43480 bytes)
+[verifier] Resetting files touched by test.patch
+[verifier] Applying test.patch
+===== raw suite output: base_run.log =====
+
+> happy-dom@0.0.0 test
+> vitest run test/event/EventTarget.test.ts -t addEventListener --reporter=junit --outputFile=/logs/verifier/base.xml
+
+JUNIT report written to /logs/verifier/base.xml
+===== raw suite output: new_run.log =====
+
+> happy-dom@0.0.0 test
+> vitest run test/intersection-observer/IntersectionObserver.challenge.test.ts --reporter=junit --outputFile=/logs/verifier/new.xml
+
+JUNIT report written to /logs/verifier/new.xml
+===== grade =====
+P2P 9/9 pass 0 fail; F2P 14/14 pass 0 fail; PARTIAL 1.0; BINARY 1
+[verifier] reward.json={"reward": 1, "f2p_total": 14, "f2p_passed": 14, "p2p_total": 9, "p2p_passed": 9, "f2p": 1.0, "p2p": 1.0, "partial": 1.0}
