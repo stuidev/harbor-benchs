@@ -1,29 +1,29 @@
-# Tarea ibragim-badertdinov/csstree-shorthand-expansion-compression — Completada
+# Task csstree-shorthand-expansion-compression — Completed
 
-- **Ejecución:** `20261204-000551`
-- **Agente:** Claude Code `2.1.336`
-- **Modelo y proveedor:** `deepseek-flash`, DeepSeek
-- **Trials previstos:** 3
-- **Resultados válidos:** 3/3
-- **Jobs originales:**
+- **Benchmark execution:** `20261204-000551`
+- **Agent:** Claude Code `2.1.336`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
   - `hard12-claude-code-20261204-000551-batch02`
 
-| Trial | Estado | Recompensa | Tests funcionales | Tests regresión | Excepción | Evidencia |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
 |---|---|---:|---|---|---|---|
-| `5drkqo4` | Completado | 1 | 79/79 | 16715/16715 |  | [result.json](trials/csstree-shorthand-expansion-comp__5drkqo4/result.json) · [verificador](trials/csstree-shorthand-expansion-comp__5drkqo4/verifier) |
-| `T3FaDvc` | Completado | 1 | 79/79 | 16715/16715 |  | [result.json](trials/csstree-shorthand-expansion-comp__T3FaDvc/result.json) · [verificador](trials/csstree-shorthand-expansion-comp__T3FaDvc/verifier) |
-| `qRzoHau` | Completado | 1 | 79/79 | 16715/16715 |  | [result.json](trials/csstree-shorthand-expansion-comp__qRzoHau/result.json) · [verificador](trials/csstree-shorthand-expansion-comp__qRzoHau/verifier) |
+| `T3FaDvc` | Completed | 1 | 79/79 | 16715/16715 |  | [result.json](trials/csstree-shorthand-expansion-comp__T3FaDvc/result.json) · [verifier](trials/csstree-shorthand-expansion-comp__T3FaDvc/verifier/) |
+| `qRzoHau` | Completed | 1 | 79/79 | 16715/16715 |  | [result.json](trials/csstree-shorthand-expansion-comp__qRzoHau/result.json) · [verifier](trials/csstree-shorthand-expansion-comp__qRzoHau/verifier/) |
+| `5drkqo4` | Completed | 1 | 79/79 | 16715/16715 |  | [result.json](trials/csstree-shorthand-expansion-comp__5drkqo4/result.json) · [verifier](trials/csstree-shorthand-expansion-comp__5drkqo4/verifier/) |
 
-## Uso
+## Usage
 
-| Trial | Tiempo total | Tiempo agente | Tokens entrada | Tokens caché | Tokens salida | Tokens totales | Coste Harbor (USD) |
-|---|---|---|---:|---:|---:|---:|---:|
-| `5drkqo4` | 9:23 | 7:25 | 5,437,645 | 5,364,096 | 76,453 | 5,514,098 | 4.961118 |
-| `T3FaDvc` | 8:45 | 6:08 | 4,096,512 | 4,049,152 | 60,842 | 4,157,354 | 3.782426 |
-| `qRzoHau` | 9:23 | 7:25 | 4,601,361 | 4,535,808 | 59,016 | 4,660,377 | 4.0710690000000005 |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `T3FaDvc` | 8:45 | 4,096,512 | 4,049,152 | 60,842 | 4,157,354 | 3.782426 |
+| `qRzoHau` | 9:23 | 4,601,361 | 4,535,808 | 59,016 | 4,660,377 | 4.0710690000000005 |
+| `5drkqo4` | 9:23 | 5,437,645 | 5,364,096 | 76,453 | 5,514,098 | 4.961118 |
 
-Tiempo total = `finished_at - started_at`, redondeado al segundo. Tokens totales = entrada + salida; la caché ya está incluida en entrada. Costes registrados por Harbor, no reconciliados con facturación DeepSeek.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
 
-**Resultado: 3/3 aprobados.**
+Task summary: **3/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
 
-Los nombres completos de trial se conservan en los enlaces y en los JSON. `config.job_id` conserva el UUID original del job; `id` conserva el UUID del trial. Las rutas `trial_uri` corresponden al equipo original y no se han reescrito.
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

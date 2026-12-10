@@ -1,29 +1,29 @@
-# Tarea ibragim-badertdinov/happy-dom-deterministic-intersectionobserver — Completada
+# Task happy-dom-deterministic-intersectionobserver — Completed
 
-- **Ejecución:** `20261203-181907`
-- **Agente:** Pi `1.8.0`
-- **Modelo y proveedor:** `deepseek-flash`, DeepSeek
-- **Trials previstos:** 3
-- **Resultados válidos:** 3/3
-- **Jobs originales:**
+- **Benchmark execution:** `20261203-181907`
+- **Agent:** Pi `1.8.0`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
   - `hard12-pi-20261203-181907-batch04`
 
-| Trial | Estado | Recompensa | Tests funcionales | Tests regresión | Excepción | Evidencia |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
 |---|---|---:|---|---|---|---|
-| `57Sxm66` | Completado | 1 | 14/14 | 9/9 |  | [result.json](trials/happy-dom-deterministic-intersec__57Sxm66/result.json) · [verificador](trials/happy-dom-deterministic-intersec__57Sxm66/verifier) |
-| `KgWEPs7` | Completado | 1 | 14/14 | 9/9 |  | [result.json](trials/happy-dom-deterministic-intersec__KgWEPs7/result.json) · [verificador](trials/happy-dom-deterministic-intersec__KgWEPs7/verifier) |
-| `dPDCLr8` | Completado | 1 | 14/14 | 9/9 |  | [result.json](trials/happy-dom-deterministic-intersec__dPDCLr8/result.json) · [verificador](trials/happy-dom-deterministic-intersec__dPDCLr8/verifier) |
+| `57Sxm66` | Completed | 1 | 14/14 | 9/9 |  | [result.json](trials/happy-dom-deterministic-intersec__57Sxm66/result.json) · [verifier](trials/happy-dom-deterministic-intersec__57Sxm66/verifier/) |
+| `dPDCLr8` | Completed | 1 | 14/14 | 9/9 |  | [result.json](trials/happy-dom-deterministic-intersec__dPDCLr8/result.json) · [verifier](trials/happy-dom-deterministic-intersec__dPDCLr8/verifier/) |
+| `KgWEPs7` | Completed | 1 | 14/14 | 9/9 |  | [result.json](trials/happy-dom-deterministic-intersec__KgWEPs7/result.json) · [verifier](trials/happy-dom-deterministic-intersec__KgWEPs7/verifier/) |
 
-## Uso
+## Usage
 
-| Trial | Tiempo total | Tiempo agente | Tokens entrada | Tokens caché | Tokens salida | Tokens totales | Coste Harbor (USD) |
-|---|---|---|---:|---:|---:|---:|---:|
-| `57Sxm66` | 13:14 | 10:56 | 3,386,270 | 3,309,184 | 59,283 | 3,445,553 | no informado |
-| `KgWEPs7` | 15:57 | 14:02 | 3,874,258 | 3,810,176 | 51,459 | 3,925,717 | no informado |
-| `dPDCLr8` | 15:06 | 12:27 | 5,933,479 | 5,843,200 | 70,958 | 6,004,437 | no informado |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `57Sxm66` | 13:14 | 3,386,270 | 3,309,184 | 59,283 | 3,445,553 | not reported |
+| `dPDCLr8` | 15:06 | 5,933,479 | 5,843,200 | 70,958 | 6,004,437 | not reported |
+| `KgWEPs7` | 15:57 | 3,874,258 | 3,810,176 | 51,459 | 3,925,717 | not reported |
 
-Tiempo total = `finished_at - started_at`, redondeado al segundo. Tokens totales = entrada + salida; la caché ya está incluida en entrada. Harbor no informa coste (no equivale a cero). La atribución de facturación externa histórica se describe en [bench.md](../../bench.md); no se ha vuelto a verificar en esta migración.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
 
-**Resultado: 3/3 aprobados.**
+Task summary: **3/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
 
-Los nombres completos de trial se conservan en los enlaces y en los JSON. `config.job_id` conserva el UUID original del job; `id` conserva el UUID del trial. Las rutas `trial_uri` corresponden al equipo original y no se han reescrito.
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

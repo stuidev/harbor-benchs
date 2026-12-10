@@ -1,19 +1,29 @@
-# happy-dom-deterministic-intersectionobserver — Completado
+# Task happy-dom-deterministic-intersectionobserver — Completed
 
-Job: hard12-opencode-20261206-154006-batch03;OpenCode1.19.6,adaptadorlocalNVM+XDG,deepseek/deepseek-flash.3/3resultados,3/3aprobados. Sin excepciones/reintentos.
+- **Benchmark execution:** `20261206-154006`
+- **Agent:** OpenCode `1.19.6`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
+  - `hard12-opencode-20261206-154006-batch03`
 
-| Trial | Reward | Funcionales | Regresión | Evidencia |
-|---|---:|---:|---:|---|
-| happy-dom-deterministic-intersec__MmatwFE | 1 | 14/14 | 9/9 | [resultado](trials/happy-dom-deterministic-intersec__MmatwFE/result.json) · [verificador](trials/happy-dom-deterministic-intersec__MmatwFE/verifier) |
-| happy-dom-deterministic-intersec__g2pqkLN | 1 | 14/14 | 9/9 | [resultado](trials/happy-dom-deterministic-intersec__g2pqkLN/result.json) · [verificador](trials/happy-dom-deterministic-intersec__g2pqkLN/verifier) |
-| happy-dom-deterministic-intersec__Ja7iUvE | 1 | 14/14 | 9/9 | [resultado](trials/happy-dom-deterministic-intersec__Ja7iUvE/result.json) · [verificador](trials/happy-dom-deterministic-intersec__Ja7iUvE/verifier) |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
+|---|---|---:|---|---|---|---|
+| `MmatwFE` | Completed | 1 | 14/14 | 9/9 |  | [result.json](trials/happy-dom-deterministic-intersec__MmatwFE/result.json) · [verifier](trials/happy-dom-deterministic-intersec__MmatwFE/verifier/) |
+| `Ja7iUvE` | Completed | 1 | 14/14 | 9/9 |  | [result.json](trials/happy-dom-deterministic-intersec__Ja7iUvE/result.json) · [verifier](trials/happy-dom-deterministic-intersec__Ja7iUvE/verifier/) |
+| `g2pqkLN` | Completed | 1 | 14/14 | 9/9 |  | [result.json](trials/happy-dom-deterministic-intersec__g2pqkLN/result.json) · [verifier](trials/happy-dom-deterministic-intersec__g2pqkLN/verifier/) |
 
-## Uso
+## Usage
 
-| Trial | Total s | Agente s | Verificador s | Entrada | Caché incluida | Salida | Coste registrado USD |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| happy-dom-deterministic-intersec__MmatwFE | 426 | 337 | 34 | 4268857 | 4170368 | 13827 | 0.056160653999999983 |
-| happy-dom-deterministic-intersec__g2pqkLN | 775 | 682 | 35 | 7774983 | 7656960 | 23335 | 0.07986332999999997 |
-| happy-dom-deterministic-intersec__Ja7iUvE | 637 | 540 | 36 | 4630082 | 4549632 | 16164 | 0.063980796 |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `MmatwFE` | 7:06 | 4,268,857 | 4,170,368 | 13,827 | 4,282,684 | 0.056160653999999983 |
+| `Ja7iUvE` | 10:37 | 4,630,082 | 4,549,632 | 16,164 | 4,646,246 | 0.063980796 |
+| `g2pqkLN` | 12:55 | 7,774,983 | 7,656,960 | 23,335 | 7,798,318 | 0.07986332999999997 |
 
-Entrada incluye caché;coste registrado,no facturación reconciliada.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
+
+Task summary: **3/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
+
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

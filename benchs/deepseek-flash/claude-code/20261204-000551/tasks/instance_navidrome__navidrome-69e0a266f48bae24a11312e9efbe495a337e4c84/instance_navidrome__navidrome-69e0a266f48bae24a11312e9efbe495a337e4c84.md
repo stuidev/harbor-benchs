@@ -1,40 +1,40 @@
-# Tarea ibragim-badertdinov/instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84 — Completada
+# Task instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84 — Completed
 
-- **Ejecución:** `20261204-000551`
-- **Agente:** Claude Code `2.1.336`
-- **Modelo y proveedor:** `deepseek-flash`, DeepSeek
-- **Trials previstos:** 3
-- **Resultados válidos:** 3/3
-- **Jobs originales:**
+- **Benchmark execution:** `20261204-000551`
+- **Agent:** Claude Code `2.1.336`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
   - `hard12-claude-code-20261204-000551-batch03`
   - `hard12-claude-code-20261204-000551-navidrome-replacement-012016`
 
-| Trial | Estado | Recompensa | Tests funcionales | Tests regresión | Excepción | Evidencia |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
 |---|---|---:|---|---|---|---|
-| `K8GRvBV` | Error de instalación; excluido | no disponible | no informado | no informado | NetworkConnectionError | [result.json](trials/instance_navidrome__navidrome-69__K8GRvBV/result.json) · [excepción](trials/instance_navidrome__navidrome-69__K8GRvBV/exception.txt) |
-| `vGXikrq` | Error de instalación; excluido | no disponible | no informado | no informado | NetworkConnectionError | [result.json](trials/instance_navidrome__navidrome-69__vGXikrq/result.json) · [excepción](trials/instance_navidrome__navidrome-69__vGXikrq/exception.txt) |
-| `y9dYKtB` | Error de instalación; excluido | no disponible | no informado | no informado | NetworkConnectionError | [result.json](trials/instance_navidrome__navidrome-69__y9dYKtB/result.json) · [excepción](trials/instance_navidrome__navidrome-69__y9dYKtB/exception.txt) |
-| `2QwSsAt` | Completado; reemplazo autorizado | 1.0 | no informado | no informado |  | [result.json](trials/instance_navidrome__navidrome-69__2QwSsAt/result.json) · [verificador](trials/instance_navidrome__navidrome-69__2QwSsAt/verifier) |
-| `DmbKzPE` | Completado; reemplazo autorizado | 1.0 | no informado | no informado |  | [result.json](trials/instance_navidrome__navidrome-69__DmbKzPE/result.json) · [verificador](trials/instance_navidrome__navidrome-69__DmbKzPE/verifier) |
-| `QG4ujsc` | Completado; reemplazo autorizado | 0.0 | no informado | no informado |  | [result.json](trials/instance_navidrome__navidrome-69__QG4ujsc/result.json) · [verificador](trials/instance_navidrome__navidrome-69__QG4ujsc/verifier) |
+| `y9dYKtB` | Excluded error | not available | not reported | not reported | NetworkConnectionError | [result.json](trials/instance_navidrome__navidrome-69__y9dYKtB/result.json) · [exception](trials/instance_navidrome__navidrome-69__y9dYKtB/exception.txt) |
+| `vGXikrq` | Excluded error | not available | not reported | not reported | NetworkConnectionError | [result.json](trials/instance_navidrome__navidrome-69__vGXikrq/result.json) · [exception](trials/instance_navidrome__navidrome-69__vGXikrq/exception.txt) |
+| `K8GRvBV` | Excluded error | not available | not reported | not reported | NetworkConnectionError | [result.json](trials/instance_navidrome__navidrome-69__K8GRvBV/result.json) · [exception](trials/instance_navidrome__navidrome-69__K8GRvBV/exception.txt) |
+| `DmbKzPE` | Completed | 1 | not reported | not reported |  | [result.json](trials/instance_navidrome__navidrome-69__DmbKzPE/result.json) · [verifier](trials/instance_navidrome__navidrome-69__DmbKzPE/verifier/) |
+| `QG4ujsc` | Completed | 0 | not reported | not reported |  | [result.json](trials/instance_navidrome__navidrome-69__QG4ujsc/result.json) · [verifier](trials/instance_navidrome__navidrome-69__QG4ujsc/verifier/) |
+| `2QwSsAt` | Completed | 1 | not reported | not reported |  | [result.json](trials/instance_navidrome__navidrome-69__2QwSsAt/result.json) · [verifier](trials/instance_navidrome__navidrome-69__2QwSsAt/verifier/) |
 
-## Uso
+## Usage
 
-| Trial | Tiempo total | Tiempo agente | Tokens entrada | Tokens caché | Tokens salida | Tokens totales | Coste Harbor (USD) |
-|---|---|---|---:|---:|---:|---:|---:|
-| `K8GRvBV` | 2:47 | no informado | no informado | no informado | no informado | no informado | no informado |
-| `vGXikrq` | 2:47 | no informado | no informado | no informado | no informado | no informado | no informado |
-| `y9dYKtB` | 2:47 | no informado | no informado | no informado | no informado | no informado | no informado |
-| `2QwSsAt` | 5:50 | 3:53 | 950,341 | 915,072 | 11,266 | 961,607 | 0.9155309999999999 |
-| `DmbKzPE` | 6:26 | 4:50 | 1,109,397 | 1,070,080 | 22,454 | 1,131,851 | 1.292975 |
-| `QG4ujsc` | 5:28 | 3:33 | 663,024 | 630,400 | 10,476 | 673,500 | 0.7402200000000001 |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `y9dYKtB` | 2:47 | not reported | not reported | not reported | not reported | not reported |
+| `vGXikrq` | 2:47 | not reported | not reported | not reported | not reported | not reported |
+| `K8GRvBV` | 2:47 | not reported | not reported | not reported | not reported | not reported |
+| `DmbKzPE` | 6:26 | 1,109,397 | 1,070,080 | 22,454 | 1,131,851 | 1.292975 |
+| `QG4ujsc` | 5:28 | 663,024 | 630,400 | 10,476 | 673,500 | 0.7402200000000001 |
+| `2QwSsAt` | 5:50 | 950,341 | 915,072 | 11,266 | 961,607 | 0.9155309999999999 |
 
-Tiempo total = `finished_at - started_at`, redondeado al segundo. Tokens totales = entrada + salida; la caché ya está incluida en entrada. Costes registrados por Harbor, no reconciliados con facturación DeepSeek.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
 
-**Resultado: 2/3 aprobados.**
+Task summary: **2/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
 
-Los nombres completos de trial se conservan en los enlaces y en los JSON. `config.job_id` conserva el UUID original del job; `id` conserva el UUID del trial. Las rutas `trial_uri` corresponden al equipo original y no se han reescrito.
+## Incidents and provenance
 
-Tres errores originales sin recompensa no cuentan como resultados ni como recompensa 0. El usuario autorizó tres reemplazos el 2026-12-04T01:20:37.898734+00:00 según el histórico. El diagnóstico install_only y el calentamiento están excluidos.
+Three original installation failures without rewards are excluded. Three replacements were authorized on 2026-12-04T01:20:37.898734+00:00 according to the historical record; only their results count. Installation diagnostics and warm-ups are excluded. The original incident report is unavailable; the underlying connection failure was not conclusively diagnosed.
 
-Incidente Navidrome (referencia histórica; archivo no disponible).
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

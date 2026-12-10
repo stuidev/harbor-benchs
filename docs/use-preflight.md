@@ -14,6 +14,6 @@ For each row, record `Ready`, `Blocked`, or `N/A`, with brief evidence. Use `N/A
 | Skiller wheel (only when benchmarking the Skiller harness) | PyPI wheel present in `dist/`; exact version and path selected. Set `SKILLER_WHEEL` when using `scripts/run-deepseek.sh`. | |
 | Hard12 | `datasets/hard12/` contains all 12 tasks from `ibragim-badertdinov/hard12@v1.0.3`, including instructions, environments, and verifiers. | |
 | Provider | Model resolves to the intended provider; credential available for forwarding into the agent container. | |
-| Alarms (when needed) | Verify notification delivery as described in [use-alarm]. | |
+| Alarms (when needed) | Verify notification delivery as described in [Schedule an alarm]. | |
 
 Launch only after all applicable checks pass. The Skiller wheel check applies only when benchmarking the Skiller harness; the Hard12 check applies when running Hard12. Credential availability alone does not confirm authentication; use a separate warm-up if uncertain.

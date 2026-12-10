@@ -1,29 +1,29 @@
-# Tarea ibragim-badertdinov/react-lead-form — Completada
+# Task react-lead-form — Completed
 
-- **Ejecución:** `20261203-181907`
-- **Agente:** Pi `1.8.0`
-- **Modelo y proveedor:** `deepseek-flash`, DeepSeek
-- **Trials previstos:** 3
-- **Resultados válidos:** 3/3
-- **Jobs originales:**
+- **Benchmark execution:** `20261203-181907`
+- **Agent:** Pi `1.8.0`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
   - `hard12-pi-20261203-181907-batch03`
 
-| Trial | Estado | Recompensa | Tests funcionales | Tests regresión | Excepción | Evidencia |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
 |---|---|---:|---|---|---|---|
-| `8vHuLkQ` | Completado | 0.0 | no informado | no informado |  | [result.json](trials/react-lead-form__8vHuLkQ/result.json) · [verificador](trials/react-lead-form__8vHuLkQ/verifier) |
-| `Ca3LTvP` | Completado | 0.0 | no informado | no informado |  | [result.json](trials/react-lead-form__Ca3LTvP/result.json) · [verificador](trials/react-lead-form__Ca3LTvP/verifier) |
-| `Fzp7JEJ` | Completado | 0.0 | no informado | no informado |  | [result.json](trials/react-lead-form__Fzp7JEJ/result.json) · [verificador](trials/react-lead-form__Fzp7JEJ/verifier) |
+| `Fzp7JEJ` | Completed | 0 | not reported | not reported |  | [result.json](trials/react-lead-form__Fzp7JEJ/result.json) · [verifier](trials/react-lead-form__Fzp7JEJ/verifier/) |
+| `Ca3LTvP` | Completed | 0 | not reported | not reported |  | [result.json](trials/react-lead-form__Ca3LTvP/result.json) · [verifier](trials/react-lead-form__Ca3LTvP/verifier/) |
+| `8vHuLkQ` | Completed | 0 | not reported | not reported |  | [result.json](trials/react-lead-form__8vHuLkQ/result.json) · [verifier](trials/react-lead-form__8vHuLkQ/verifier/) |
 
-## Uso
+## Usage
 
-| Trial | Tiempo total | Tiempo agente | Tokens entrada | Tokens caché | Tokens salida | Tokens totales | Coste Harbor (USD) |
-|---|---|---|---:|---:|---:|---:|---:|
-| `8vHuLkQ` | 4:35 | 2:01 | 46,307 | 38,912 | 20,144 | 66,451 | no informado |
-| `Ca3LTvP` | 4:13 | 1:38 | 15,354 | 9,088 | 16,640 | 31,994 | no informado |
-| `Fzp7JEJ` | 4:13 | 1:37 | 15,754 | 10,240 | 16,659 | 32,413 | no informado |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `Fzp7JEJ` | 4:13 | 15,754 | 10,240 | 16,659 | 32,413 | not reported |
+| `Ca3LTvP` | 4:13 | 15,354 | 9,088 | 16,640 | 31,994 | not reported |
+| `8vHuLkQ` | 4:35 | 46,307 | 38,912 | 20,144 | 66,451 | not reported |
 
-Tiempo total = `finished_at - started_at`, redondeado al segundo. Tokens totales = entrada + salida; la caché ya está incluida en entrada. Harbor no informa coste (no equivale a cero). La atribución de facturación externa histórica se describe en [bench.md](../../bench.md); no se ha vuelto a verificar en esta migración.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
 
-**Resultado: 0/3 aprobados.**
+Task summary: **0/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
 
-Los nombres completos de trial se conservan en los enlaces y en los JSON. `config.job_id` conserva el UUID original del job; `id` conserva el UUID del trial. Las rutas `trial_uri` corresponden al equipo original y no se han reescrito.
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.

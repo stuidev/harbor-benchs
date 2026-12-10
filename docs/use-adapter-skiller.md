@@ -1,7 +1,7 @@
 # Run Skiller with Harbor
 
 Use this skill to run Skiller through Harbor, not the Codex CLI agent.
-Run commands from the repository root. Prepare Harbor using [use-harbor].
+Run commands from the repository root. Prepare Harbor using [Use Harbor].
 
 ## Prerequisites
 

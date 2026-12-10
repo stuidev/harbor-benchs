@@ -1,29 +1,29 @@
-# Tarea ibragim-badertdinov/batched-eval-parity — Completada
+# Task batched-eval-parity — Completed
 
-- **Ejecución:** `20261203-181907`
-- **Agente:** Pi `1.8.0`
-- **Modelo y proveedor:** `deepseek-flash`, DeepSeek
-- **Trials previstos:** 3
-- **Resultados válidos:** 3/3
-- **Jobs originales:**
+- **Benchmark execution:** `20261203-181907`
+- **Agent:** Pi `1.8.0`
+- **Model and provider:** `deepseek-flash`, DeepSeek
+- **Planned trials:** 3
+- **Completed results:** 3/3
+- **Source jobs:**
   - `hard12-pi-20261203-181907-batch06`
 
-| Trial | Estado | Recompensa | Tests funcionales | Tests regresión | Excepción | Evidencia |
+| Trial | Status | Reward | Functional tests | Regression tests | Exception | Evidence |
 |---|---|---:|---|---|---|---|
-| `N7dbRus` | Completado | 0.0 | no informado | no informado |  | [result.json](trials/batched-eval-parity__N7dbRus/result.json) · [verificador](trials/batched-eval-parity__N7dbRus/verifier) |
-| `ReHnBWn` | Completado | 0.0 | no informado | no informado |  | [result.json](trials/batched-eval-parity__ReHnBWn/result.json) · [verificador](trials/batched-eval-parity__ReHnBWn/verifier) |
-| `XZ4pWrX` | Completado | 0.0 | no informado | no informado |  | [result.json](trials/batched-eval-parity__XZ4pWrX/result.json) · [verificador](trials/batched-eval-parity__XZ4pWrX/verifier) |
+| `N7dbRus` | Completed | 0 | not reported | not reported |  | [result.json](trials/batched-eval-parity__N7dbRus/result.json) · [verifier](trials/batched-eval-parity__N7dbRus/verifier/) |
+| `XZ4pWrX` | Completed | 0 | not reported | not reported |  | [result.json](trials/batched-eval-parity__XZ4pWrX/result.json) · [verifier](trials/batched-eval-parity__XZ4pWrX/verifier/) |
+| `ReHnBWn` | Completed | 0 | not reported | not reported |  | [result.json](trials/batched-eval-parity__ReHnBWn/result.json) · [verifier](trials/batched-eval-parity__ReHnBWn/verifier/) |
 
-## Uso
+## Usage
 
-| Trial | Tiempo total | Tiempo agente | Tokens entrada | Tokens caché | Tokens salida | Tokens totales | Coste Harbor (USD) |
-|---|---|---|---:|---:|---:|---:|---:|
-| `N7dbRus` | 11:21 | 8:30 | 4,216,397 | 4,168,832 | 90,834 | 4,307,231 | no informado |
-| `ReHnBWn` | 4:25 | 2:28 | 287,266 | 262,272 | 25,827 | 313,093 | no informado |
-| `XZ4pWrX` | 4:00 | 2:05 | 325,338 | 274,944 | 21,534 | 346,872 | no informado |
+| Trial | Total time | Input tokens | Cache tokens | Output tokens | Total tokens | Recorded cost (USD) |
+|---|---|---:|---:|---:|---:|---|
+| `N7dbRus` | 11:21 | 4,216,397 | 4,168,832 | 90,834 | 4,307,231 | not reported |
+| `XZ4pWrX` | 4:00 | 325,338 | 274,944 | 21,534 | 346,872 | not reported |
+| `ReHnBWn` | 4:25 | 287,266 | 262,272 | 25,827 | 313,093 | not reported |
 
-Tiempo total = `finished_at - started_at`, redondeado al segundo. Tokens totales = entrada + salida; la caché ya está incluida en entrada. Harbor no informa coste (no equivale a cero). La atribución de facturación externa histórica se describe en [bench.md](../../bench.md); no se ha vuelto a verificar en esta migración.
+Input includes cache; total tokens = input + output. Total time includes setup, agent execution, and verification. Recorded costs are Harbor values, not verified provider billing.
 
-**Resultado: 0/3 aprobados.**
+Task summary: **0/3 trials passed**. Attempts without valid rewards are excluded from the three counted results.
 
-Los nombres completos de trial se conservan en los enlaces y en los JSON. `config.job_id` conserva el UUID original del job; `id` conserva el UUID del trial. Las rutas `trial_uri` corresponden al equipo original y no se han reescrito.
+Full trial IDs, original job UUIDs, and original host paths remain unchanged in the selected evidence. See the [execution report](../../bench.md) for configuration and exclusions.
