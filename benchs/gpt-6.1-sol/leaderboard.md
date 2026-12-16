@@ -16,6 +16,9 @@ Each harness was evaluated on the same 12 Hard12 tasks, with three independent a
 |---|---|---:|---:|---:|---:|---:|---|
 | codex | 0.174.0 | 80.6% | 83.3% | 75.0% | 0.3896 | 8:45 | [20261209-054636](codex/20261209-054636/bench.md) |
 | skiller | 0.1.0b58 | 77.8% | 83.3% | 66.7% | 0.1677 | 7:26 | [20261208-205339](skiller/20261208-205339/bench.md) |
+| opencode (no subagents) | 1.19.6 | 61.1% | 83.3% | 50.0% | 0.3162 | 11:32 | [20261215-235445](opencode/20261215-235445/bench.md) |
+
+OpenCode disables delegation and snapshots. Two earlier full Helm/HappyDOM batches were excluded by user authorization after provider quota incidents; all original attempts remain local. The second full replacement is counted. Codex session audit found one session per counted attempt and no delegation calls; Harbor usage matches session totals in all 36 attempts.
 
 ### Definitions
 
@@ -36,6 +39,7 @@ Token counts come from Harbor trial results (`agent_result`). Total cost is esti
 |---|---:|---:|---:|---:|---:|
 | codex (0.174.0) | 48,375,663 | 46,304,768 | 95.72% | 525,236 | 0.3896 |
 | skiller (0.1.0b58) | 9,314,705 | 7,965,952 | 85.52% | 254,379 | 0.1677 |
+| opencode (1.19.6, no subagents) | 39,975,692 | 38,105,011 | 95.32% | 383,027 | 0.3162 |
 
 ### Definitions
 
@@ -54,20 +58,20 @@ $/task = Cost / attempts with usage data
 
 ## Per-task results
 
-| Hard12 task id | Codex | Skiller |
-|---|---:|---:|
-| agentjido__req_llm-908 | 0/3 | 0/3 |
-| batched-eval-parity | 3/3 | 3/3 |
-| claude-code-by-agents-recursive-delegation | 3/3 | 3/3 |
-| csstree-shorthand-expansion-compression | 3/3 | 3/3 |
-| happy-dom-deterministic-intersectionobserver | 3/3 | 3/3 |
-| helm-array-merge-strategies | 2/3 | 2/3 |
-| instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84 | 3/3 | 3/3 |
-| jeong-sik__masc-13209 | 3/3 | 3/3 |
-| marimo-team__marimo-9754-noleak | 3/3 | 3/3 |
-| react-lead-form | 3/3 | 3/3 |
-| sqlfmt-create-table-ddl-formatting | 3/3 | 2/3 |
-| termenv-preserve-ansi-resets | 0/3 | 0/3 |
+| Hard12 task id | Codex | Skiller  OpenCode (no subagents) |
+|---|---:|---:---:|
+| agentjido__req_llm-908 | 0/3 | 0/3  0/3 |
+| batched-eval-parity | 3/3 | 3/3  3/3 |
+| claude-code-by-agents-recursive-delegation | 3/3 | 3/3  1/3 |
+| csstree-shorthand-expansion-compression | 3/3 | 3/3  1/3 |
+| happy-dom-deterministic-intersectionobserver | 3/3 | 3/3  1/3 |
+| helm-array-merge-strategies | 2/3 | 2/3  1/3 |
+| instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84 | 3/3 | 3/3  3/3 |
+| jeong-sik__masc-13209 | 3/3 | 3/3  3/3 |
+| marimo-team__marimo-9754-noleak | 3/3 | 3/3  3/3 |
+| react-lead-form | 3/3 | 3/3  3/3 |
+| sqlfmt-create-table-ddl-formatting | 3/3 | 2/3  3/3 |
+| termenv-preserve-ansi-resets | 0/3 | 0/3  0/3 |
 
 ## Published reference
 

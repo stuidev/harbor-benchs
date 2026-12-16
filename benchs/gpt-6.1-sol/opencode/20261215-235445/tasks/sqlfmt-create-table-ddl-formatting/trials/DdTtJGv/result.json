@@ -1,0 +1,162 @@
+{
+    "schema_version": 1,
+    "id": "6c5b32b9-ebc9-4e04-887b-05205db2f1ba",
+    "task_name": "ibragim-badertdinov/sqlfmt-create-table-ddl-formatting",
+    "trial_name": "sqlfmt-create-table-ddl-formatti__DdTtJGv",
+    "trial_uri": "file:///home/max/develop/harbor-benchs/jobs/hard12-opencode-sol-20261215-235445-batch06/sqlfmt-create-table-ddl-formatti__DdTtJGv",
+    "task_id": {
+        "path": "datasets/hard12/sqlfmt-create-table-ddl-formatting"
+    },
+    "source": "hard12",
+    "task_checksum": "af21bfcc3822ee93299e41434b5211edc5b9a4274f975e9b321d3a3add655fee",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "datasets/hard12/sqlfmt-create-table-ddl-formatting",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "hard12"
+        },
+        "trial_name": "sqlfmt-create-table-ddl-formatti__DdTtJGv",
+        "trials_dir": "jobs/hard12-opencode-sol-20261215-235445-batch06",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 0.25,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "adapter.opencode.agent:OpenCodeAgent",
+            "import_path": null,
+            "model_name": "openai/gpt-6.1-sol",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "chatgpt.com",
+                "auth.openai.com"
+            ],
+            "kwargs": {
+                "version": "1.19.6",
+                "reasoning_effort": "medium",
+                "opencode_config": {
+                    "snapshot": false,
+                    "subagent_depth": 0,
+                    "permission": {
+                        "task": "deny"
+                    },
+                    "agent": {
+                        "general": {
+                            "disable": true
+                        },
+                        "explore": {
+                            "disable": true
+                        }
+                    }
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "b0dcc33c-408f-424d-8774-f2f052802a51",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "opencode",
+        "version": "1.19.6",
+        "model_info": {
+            "name": "gpt-6.1-sol",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2051992,
+        "n_cache_tokens": 1978645,
+        "n_output_tokens": 14132,
+        "cost_usd": null,
+        "model_usage": {
+            "openai/gpt-6.1-sol": {
+                "n_input_tokens": 2051992,
+                "n_cache_tokens": 1978645,
+                "n_output_tokens": 14132,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1,
+            "f2p_total": 32,
+            "f2p_passed": 32,
+            "p2p_total": 1272,
+            "p2p_passed": 1272,
+            "f2p": 1.0,
+            "p2p": 1.0,
+            "partial": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-16T05:59:17.689992Z",
+    "finished_at": "2026-12-16T06:15:40.623373Z",
+    "environment_setup": {
+        "started_at": "2026-12-16T05:59:17.842440Z",
+        "finished_at": "2026-12-16T05:59:20.992849Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-16T05:59:20.992884Z",
+        "finished_at": "2026-12-16T05:59:47.468812Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-16T05:59:47.469170Z",
+        "finished_at": "2026-12-16T06:13:55.098409Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-16T06:14:06.741489Z",
+        "finished_at": "2026-12-16T06:15:40.623360Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}
