@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="13" failures="0" errors="0" time="0.808">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-16T20:32:39.683Z" hostname="bf282024f42b" tests="2" failures="0" errors="0" skipped="0" time="0.008986922">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.002020805">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.00595102">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/handlers/delegation.test.ts" timestamp="2026-12-16T20:32:39.685Z" hostname="bf282024f42b" tests="5" failures="0" errors="0" skipped="0" time="0.016379429">
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; runs subagent, feeds tool_result and reinvokes with context" time="0.009377269">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; unknown agent emits error + tool_result is_error includes id" time="0.001331903">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; subagent error only tool_result no stream error" time="0.00128161">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; circular emits error mentioning circular" time="0.002379631">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; empty output uses placeholder" time="0.000918003">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-16T20:32:39.687Z" hostname="bf282024f42b" tests="6" failures="0" errors="0" skipped="0" time="0.009429473">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.001488369">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000287563">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.000182589">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.000545216">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000856601">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.005041216">
+        </testcase>
+    </testsuite>
+</testsuites>

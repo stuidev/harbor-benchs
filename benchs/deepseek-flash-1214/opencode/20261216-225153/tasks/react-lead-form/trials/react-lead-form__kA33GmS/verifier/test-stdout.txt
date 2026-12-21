@@ -1,0 +1,62 @@
+===== npm test log =====
+
+> react-lead-form@1.0.0 test
+> vitest run
+
+
+ RUN  v1.3.0 /app
+
+ ✓ tests/lead-form.test.tsx  (3 tests) 15ms
+ ✓ tests/lead-form-verifier.test.tsx  (8 tests) 213ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  22:09:24
+   Duration  14.57s (transform 5.07s, setup 1ms, collect 1.62s, tests 228ms, environment 773ms, prepare 18.43s)
+
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+===== verifier-pinned vitest log =====
+
+ RUN  v1.3.0 /app
+
+ ✓ tests/lead-form.test.tsx  (3 tests) 17ms
+ ✓ tests/lead-form-verifier.test.tsx  (8 tests) 128ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  22:09:39
+   Duration  14.43s (transform 5.86s, setup 0ms, collect 1.49s, tests 145ms, environment 598ms, prepare 17.00s)
+
+===== npm build log =====
+
+> react-lead-form@1.0.0 build
+> vite build
+
+vite v5.0.0 building for production...
+transforming...
+[plugin:vite:resolve] [plugin vite:resolve] Module "node:fs" has been externalized for browser compatibility, imported by "/app/src/lib/submitLead.ts". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin:vite:resolve] [plugin vite:resolve] Module "node:path" has been externalized for browser compatibility, imported by "/app/src/lib/submitLead.ts". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+✓ 40 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                    0.39 kB │ gzip:  0.29 kB
+dist/assets/__vite-browser-external-BIHI7g3E.js    0.03 kB │ gzip:  0.05 kB
+dist/assets/index-CY6ZUKrv.js                    160.57 kB │ gzip: 51.73 kB
+✓ built in 1.11s
+===== npm submit first run log =====
+
+> react-lead-form@1.0.0 submit
+> tsx src/scripts/submit.ts
+
+Lead accepted and written to output
+===== npm submit second run log =====
+
+> react-lead-form@1.0.0 submit
+> tsx src/scripts/submit.ts
+
+Lead accepted and written to output
+PASS - all checks passed

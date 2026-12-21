@@ -1,0 +1,42 @@
+test command exit code: 1
+  [FAIL]        producer_version          1   canonical pin requires producer...
+  [OK]          source_path               0   missing artifact fails projection.
+  [OK]          source_path               1   unreadable artifact fails proje...
+  [OK]          source_path               2   non-row artifact fails projection.
+  [OK]          source_path               3   empty rows fail projection.
+  [OK]          source_path               4   rows without source path fail p...
+  [OK]          source_path               5   whitespace-only source path fai...
+  [OK]          source_path               6   populated source path satisfies...
+  [OK]          source_path               7   one usable row among pathless r...
+  [OK]          source_path               8   trimmed source path without lin...
+  [OK]          source_path               9   unblocked run carries no comple...
+  [OK]          source_path              10   window assesses each blocked run.
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ [FAIL]        producer_version          0   package manifest requires pr...  │
+└──────────────────────────────────────────────────────────────────────────────┘
+ASSERT the package manifest (/masc/masc_mcp.opam) must require agent_sdk 0.190.10 or newer
+FAIL the package manifest (/masc/masc_mcp.opam) must require agent_sdk 0.190.10 or newer
+Raised at Alcotest_engine__Test.check_err in file "src/alcotest-engine/test.ml", line 173, characters 20-48
+Called from Alcotest_engine__Core.Make.protect_test.(fun) in file "src/alcotest-engine/core.ml", line 186, characters 17-23
+Called from Alcotest_engine__Monad.Identity.catch in file "src/alcotest-engine/monad.ml", line 24, characters 31-35
+
+Logs saved to `/masc/_build/_tests/effect_evidence_source_path/producer_version.000.output'.
+ ──────────────────────────────────────────────────────────────────────────────
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ [FAIL]        producer_version          1   canonical pin requires produ...  │
+└──────────────────────────────────────────────────────────────────────────────┘
+ASSERT the canonical executable producer pin (/masc/scripts/oas-agent-sdk-pin.sh) must enforce release 0.190.10 or newer
+FAIL the canonical executable producer pin (/masc/scripts/oas-agent-sdk-pin.sh) must enforce release 0.190.10 or newer
+Raised at Alcotest_engine__Test.check_err in file "src/alcotest-engine/test.ml", line 173, characters 20-48
+Called from Alcotest_engine__Core.Make.protect_test.(fun) in file "src/alcotest-engine/core.ml", line 186, characters 17-23
+Called from Alcotest_engine__Monad.Identity.catch in file "src/alcotest-engine/monad.ml", line 24, characters 31-35
+
+Logs saved to `/masc/_build/_tests/effect_evidence_source_path/producer_version.001.output'.
+ ──────────────────────────────────────────────────────────────────────────────
+
+Full test results in `/masc/_build/_tests/effect_evidence_source_path'.
+2 failures! in 0.006s. 13 tests run.
+{"reward": 0, "f2p_passed": 7, "f2p_total": 28, "p2p_passed": 4, "p2p_total": 4, "parsed_counts": {"FAILED": 2, "PASSED": 11}}

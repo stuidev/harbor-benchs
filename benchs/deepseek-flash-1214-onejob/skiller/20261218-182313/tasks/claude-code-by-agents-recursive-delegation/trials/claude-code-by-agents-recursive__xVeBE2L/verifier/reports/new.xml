@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="7" failures="2" errors="0" time="0.416">
+    <testsuite name="tests/handlers/recursiveDelegation.test.ts" timestamp="2026-12-18T17:51:17.428Z" hostname="aace3ed7b525" tests="7" failures="2" errors="0" skipped="0" time="0.039616414">
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should execute specified agent when orchestrator emits delegate_task tool call" time="0.024377621">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Create login form&quot;,
+  &quot;requestId&quot;: &quot;req-1&quot;,
+  &quot;sessionId&quot;: &quot;session-1&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend Agent&quot;,
+      &quot;description&quot;: &quot;Handles frontend development&quot;,
+      &quot;workingDirectory&quot;: &quot;/tmp/frontend&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://localhost:8080&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Create login form...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;Create login form...&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should communicate sub-agent execution errors back to orchestrator" time="0.004311312">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Create dashboard&quot;,
+  &quot;requestId&quot;: &quot;req-4&quot;,
+  &quot;sessionId&quot;: &quot;session-4&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend Agent&quot;,
+      &quot;description&quot;: &quot;Handles frontend development&quot;,
+      &quot;workingDirectory&quot;: &quot;/tmp/frontend&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://localhost:8080&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Create dashboard...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;Create dashboard...&apos; }
+
+            </system-out>
+            <failure message="expected 1 to be greater than 1" type="AssertionError">
+AssertionError: expected 1 to be greater than 1
+ ❯ tests/handlers/recursiveDelegation.test.ts:324:38
+            </failure>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should handle unknown agent in delegation gracefully" time="0.001631797">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Delegate to unknown&quot;,
+  &quot;requestId&quot;: &quot;req-8&quot;,
+  &quot;sessionId&quot;: &quot;session-8&quot;,
+  &quot;availableAgents&quot;: []
+}
+[Multi-Agent] Processing request: { message: &apos;Delegate to unknown...&apos;, availableAgents: [] }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;unknown-agent&apos; { instructions: &apos;Do something...&apos; }
+
+            </system-out>
+            <failure message="expected 1 to be greater than 1" type="AssertionError">
+AssertionError: expected 1 to be greater than 1
+ ❯ tests/handlers/recursiveDelegation.test.ts:382:38
+            </failure>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should block circular delegation" time="0.001502311">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Orchestrate&quot;,
+  &quot;requestId&quot;: &quot;req-10&quot;,
+  &quot;sessionId&quot;: &quot;session-10&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend Agent&quot;,
+      &quot;description&quot;: &quot;Handles frontend&quot;,
+      &quot;workingDirectory&quot;: &quot;/tmp/frontend&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://localhost:8080&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Orchestrate...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;Task...&apos; }
+[Multi-Agent] &apos;frontend&apos; delegates to &apos;orchestrator&apos; { instructions: &apos;Back to orchestrator...&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should support multi-level delegation (A-&gt;B-&gt;C)" time="0.00170796">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Build API&quot;,
+  &quot;requestId&quot;: &quot;req-ml&quot;,
+  &quot;sessionId&quot;: &quot;session-ml&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;Frontend&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/f&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://f&quot;
+    },
+    {
+      &quot;id&quot;: &quot;backend&quot;,
+      &quot;name&quot;: &quot;Backend&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/b&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://b&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Build API...&apos;, availableAgents: [ &apos;frontend&apos;, &apos;backend&apos; ] }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;Call backend...&apos; }
+[Multi-Agent] &apos;frontend&apos; delegates to &apos;backend&apos; { instructions: &apos;Return OK...&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should reject or handle empty instructions" time="0.003304744">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Delegate with empty&quot;,
+  &quot;requestId&quot;: &quot;req-ei&quot;,
+  &quot;sessionId&quot;: &quot;session-ei&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;F&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/f&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://f&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Delegate with empty...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;...&apos; }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;...&apos; }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;...&apos; }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;...&apos; }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;...&apos; }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;...&apos; }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;...&apos; }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;...&apos; }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;...&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="tests/handlers/recursiveDelegation.test.ts" name="Recursive Agent Delegation &gt; should handle sub-agent that returns no text" time="0.000987566">
+            <system-out>
+[Multi-Agent] Received chat request: {
+  &quot;message&quot;: &quot;Silent delegate&quot;,
+  &quot;requestId&quot;: &quot;req-silent&quot;,
+  &quot;sessionId&quot;: &quot;session-silent&quot;,
+  &quot;availableAgents&quot;: [
+    {
+      &quot;id&quot;: &quot;frontend&quot;,
+      &quot;name&quot;: &quot;F&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;workingDirectory&quot;: &quot;/f&quot;,
+      &quot;apiEndpoint&quot;: &quot;http://f&quot;
+    }
+  ]
+}
+[Multi-Agent] Processing request: { message: &apos;Silent delegate...&apos;, availableAgents: [ &apos;frontend&apos; ] }
+[Multi-Agent] &apos;orchestrator&apos; delegates to &apos;frontend&apos; { instructions: &apos;Say nothing...&apos; }
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>

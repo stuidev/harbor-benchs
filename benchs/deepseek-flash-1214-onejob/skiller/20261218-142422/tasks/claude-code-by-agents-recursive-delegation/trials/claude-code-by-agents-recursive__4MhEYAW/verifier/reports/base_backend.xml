@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="16" failures="0" errors="0" time="0.808">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-18T13:45:26.755Z" hostname="1a93f792bffe" tests="2" failures="0" errors="0" skipped="0" time="0.013724866">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.002092077">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.010510487">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/handlers/multiAgentDelegation.test.ts" timestamp="2026-12-18T13:45:26.756Z" hostname="1a93f792bffe" tests="8" failures="0" errors="0" skipped="0" time="0.019092014">
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="handleMultiAgentChatRequest - agent delegation &gt; runs the sub-agent and feeds the tool_result back to the delegating agent" time="0.009687419">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="handleMultiAgentChatRequest - agent delegation &gt; generates a tool_use id when the provider does not supply one" time="0.001536031">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="handleMultiAgentChatRequest - agent delegation &gt; uses a placeholder when the sub-agent produces no text" time="0.001258048">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="handleMultiAgentChatRequest - agent delegation &gt; reports unknown agents with a stream error and an error tool_result" time="0.001269748">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="handleMultiAgentChatRequest - agent delegation &gt; reports sub-agent failures only through the tool_result" time="0.001201606">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="handleMultiAgentChatRequest - agent delegation &gt; supports recursive delegation (agent-a -&gt; agent-b -&gt; agent-c)" time="0.001415226">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="handleMultiAgentChatRequest - agent delegation &gt; detects circular delegation" time="0.000861129">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="handleMultiAgentChatRequest - agent delegation &gt; detects self delegation" time="0.000713453">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-18T13:45:26.758Z" hostname="1a93f792bffe" tests="6" failures="0" errors="0" skipped="0" time="0.009893909">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.001587094">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000310514">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.000183958">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.000572126">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000888701">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.005261493">
+        </testcase>
+    </testsuite>
+</testsuites>

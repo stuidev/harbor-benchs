@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="12" failures="0" errors="0" time="0.819">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-16T21:55:44.381Z" hostname="306486def708" tests="2" failures="0" errors="0" skipped="0" time="0.012529738">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.002021211">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.00947828">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/handlers/delegation.test.ts" timestamp="2026-12-16T21:55:44.384Z" hostname="306486def708" tests="4" failures="0" errors="0" skipped="0" time="0.018172237">
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; delegates and feeds back" time="0.010658095">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; unknown agent emits error and tool_result" time="0.002283275">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; sub error only tool_result" time="0.001963297">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; circular emits error mentioning circular" time="0.001521303">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-16T21:55:44.385Z" hostname="306486def708" tests="6" failures="0" errors="0" skipped="0" time="0.01148323">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.001487752">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000285495">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.000171029">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.000626004">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000994445">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.006882138">
+        </testcase>
+    </testsuite>
+</testsuites>

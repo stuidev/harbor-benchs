@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="23" failures="0" errors="0" time="0.006851293">
+    <testsuite name="src/utils/toolUtils.test.ts" timestamp="2026-12-16T23:50:55.717Z" hostname="fb138c4b20b9" tests="23" failures="0" errors="0" skipped="0" time="0.006851293">
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should extract single command from simple bash command" time="0.001975059">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should extract multiple commands from compound bash command with &amp;&amp;" time="0.000276544">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should extract multiple commands and filter out bash builtins" time="0.000225211">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should handle commands with semicolon separator" time="0.000216231">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should handle commands with pipe separator" time="0.0002094">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should handle multi-word commands" time="0.000220251">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should return unique commands when duplicated" time="0.00019078">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should handle non-Bash tools with wildcard" time="0.000140637">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should extract echo command (no longer a builtin)" time="0.00019745">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should handle command -v (no longer a builtin)" time="0.000248033">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should handle type command (no longer a builtin)" time="0.000179049">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should use fallback when all commands are builtins" time="0.000167118">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should handle find command with complex arguments" time="0.000153058">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should handle grep command with pattern and files" time="0.000133687">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should handle complex compound command with find, grep, and ls" time="0.000153288">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; extractToolInfo &gt; should handle commands with arguments before options" time="0.000131647">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; generateToolPatterns &gt; should generate single pattern for non-Bash tools" time="0.000130006">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; generateToolPatterns &gt; should generate multiple patterns for Bash commands" time="0.000115916">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; generateToolPatterns &gt; should handle wildcard commands" time="0.000094025">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; generateToolPatterns &gt; should handle mixed commands" time="0.000091824">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; generateToolPattern (backward compatibility) &gt; should generate single pattern for Bash command" time="0.000100575">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; generateToolPattern (backward compatibility) &gt; should return tool name for wildcard" time="0.000070164">
+        </testcase>
+        <testcase classname="src/utils/toolUtils.test.ts" name="toolUtils &gt; generateToolPattern (backward compatibility) &gt; should return tool name for non-Bash tools" time="0.000068463">
+        </testcase>
+    </testsuite>
+</testsuites>

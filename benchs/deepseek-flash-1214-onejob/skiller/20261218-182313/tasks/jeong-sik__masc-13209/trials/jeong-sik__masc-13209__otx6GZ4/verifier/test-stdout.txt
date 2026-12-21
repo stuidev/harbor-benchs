@@ -1,0 +1,42 @@
+test command exit code: 1
+[NOTE] It seems you have not updated your repositories for a while. Consider updating them with:
+       opam update
+
+Nothing to do.
+# To update the current shell environment, run: eval $(opam env)
+Testing `effect_evidence_source_path'.
+This run has ID `EIIY8PUF'.
+
+  [OK]          producer_version          0   package manifest requires produ...
+  [OK]          producer_version          1   canonical pin requires producer...
+  [OK]          source_path               0   missing artifact fails projection.
+  [OK]          source_path               1   unreadable artifact fails proje...
+  [FAIL]        source_path               2   non-row artifact fails projection.
+  [OK]          source_path               3   empty rows fail projection.
+  [OK]          source_path               4   rows without source path fail p...
+  [OK]          source_path               5   whitespace-only source path fai...
+  [OK]          source_path               6   populated source path satisfies...
+  [OK]          source_path               7   one usable row among pathless r...
+  [OK]          source_path               8   trimmed source path without lin...
+  [OK]          source_path               9   unblocked run carries no comple...
+  [OK]          source_path              10   window assesses each blocked run.
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ [FAIL]        source_path               2   non-row artifact fails proje...  │
+└──────────────────────────────────────────────────────────────────────────────┘
+ASSERT non-row effects artifact fails the projection
+FAIL non-row effects artifact fails the projection
+
+   Expected: `true'
+   Received: `false'
+
+Raised at Alcotest_engine__Test.check in file "src/alcotest-engine/test.ml", lines 216-226, characters 4-19
+Called from Alcotest_engine__Core.Make.protect_test.(fun) in file "src/alcotest-engine/core.ml", line 186, characters 17-23
+Called from Alcotest_engine__Monad.Identity.catch in file "src/alcotest-engine/monad.ml", line 24, characters 31-35
+
+Logs saved to `/masc/_build/_tests/effect_evidence_source_path/source_path.002.output'.
+ ──────────────────────────────────────────────────────────────────────────────
+
+Full test results in `/masc/_build/_tests/effect_evidence_source_path'.
+1 failure! in 0.006s. 13 tests run.
+{"reward": 0, "f2p_passed": 8, "f2p_total": 28, "p2p_passed": 4, "p2p_total": 4, "parsed_counts": {"PASSED": 12, "FAILED": 1}}

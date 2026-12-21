@@ -1,0 +1,471 @@
+[verifier] no model.patch submitted — grading pristine base state
+[verifier] Resetting files touched by test.patch
+[verifier] Applying test.patch
+go-ctrf-json-reporter: successfully written ctrf json to /logs/verifier/base-ctrf.json
+go-ctrf-json-reporter: successfully written ctrf json to /logs/verifier/new-ctrf.json
+===== raw suite output: run.log =====
+{"Time":"2026-12-17T00:01:56.893417922Z","Action":"start","Package":"helm.sh/helm/v4/pkg/chart/common/util"}
+{"Time":"2026-12-17T00:01:56.90934782Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues"}
+{"Time":"2026-12-17T00:01:56.909375041Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"=== RUN   TestCoalesceValues\n"}
+{"Time":"2026-12-17T00:01:56.909613403Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"    coalesce_test.go:158: Coalesced Values: {\n"}
+{"Time":"2026-12-17T00:01:56.909618733Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"          \"back\": \"\",\n"}
+{"Time":"2026-12-17T00:01:56.909622503Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"          \"global\": {\n"}
+{"Time":"2026-12-17T00:01:56.909627254Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            \"name\": \"Ishmael\",\n"}
+{"Time":"2026-12-17T00:01:56.909630114Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            \"nested\": {\n"}
+{"Time":"2026-12-17T00:01:56.909633904Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"boat\": true\n"}
+{"Time":"2026-12-17T00:01:56.909641704Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            },\n"}
+{"Time":"2026-12-17T00:01:56.909652285Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            \"nested2\": {\n"}
+{"Time":"2026-12-17T00:01:56.909655615Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"l0\": \"moby\"\n"}
+{"Time":"2026-12-17T00:01:56.909659015Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            },\n"}
+{"Time":"2026-12-17T00:01:56.909661896Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            \"subject\": \"Queequeg\"\n"}
+{"Time":"2026-12-17T00:01:56.909664956Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"          },\n"}
+{"Time":"2026-12-17T00:01:56.909667796Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"          \"name\": \"moby\",\n"}
+{"Time":"2026-12-17T00:01:56.909672106Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"          \"nested\": {},\n"}
+{"Time":"2026-12-17T00:01:56.909674996Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"          \"override\": \"bad\",\n"}
+{"Time":"2026-12-17T00:01:56.909677796Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"          \"pequod\": {\n"}
+{"Time":"2026-12-17T00:01:56.909681486Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            \"ahab\": {\n"}
+{"Time":"2026-12-17T00:01:56.909684106Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"global\": {\n"}
+{"Time":"2026-12-17T00:01:56.909686807Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"harpooner\": \"Tashtego\",\n"}
+{"Time":"2026-12-17T00:01:56.909689537Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"name\": \"Ishmael\",\n"}
+{"Time":"2026-12-17T00:01:56.909692017Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"nested\": {\n"}
+{"Time":"2026-12-17T00:01:56.909694547Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                  \"boat\": true,\n"}
+{"Time":"2026-12-17T00:01:56.909702347Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                  \"foo\": \"bar\",\n"}
+{"Time":"2026-12-17T00:01:56.909704908Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                  \"sail\": true\n"}
+{"Time":"2026-12-17T00:01:56.909707318Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                },\n"}
+{"Time":"2026-12-17T00:01:56.909709688Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"nested2\": {\n"}
+{"Time":"2026-12-17T00:01:56.909714538Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                  \"l0\": \"moby\",\n"}
+{"Time":"2026-12-17T00:01:56.909717118Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                  \"l1\": \"pequod\",\n"}
+{"Time":"2026-12-17T00:01:56.909719628Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                  \"l2\": \"ahab\"\n"}
+{"Time":"2026-12-17T00:01:56.909723328Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                },\n"}
+{"Time":"2026-12-17T00:01:56.909725939Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"subject\": \"Queequeg\"\n"}
+{"Time":"2026-12-17T00:01:56.909730539Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              },\n"}
+{"Time":"2026-12-17T00:01:56.909733099Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"name\": \"ahab\",\n"}
+{"Time":"2026-12-17T00:01:56.909735529Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"nested\": {\n"}
+{"Time":"2026-12-17T00:01:56.909737919Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"foo\": true\n"}
+{"Time":"2026-12-17T00:01:56.909741829Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              },\n"}
+{"Time":"2026-12-17T00:01:56.90974436Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"scope\": \"whale\"\n"}
+{"Time":"2026-12-17T00:01:56.90974832Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            },\n"}
+{"Time":"2026-12-17T00:01:56.90975281Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            \"global\": {\n"}
+{"Time":"2026-12-17T00:01:56.90975546Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"harpooner\": \"Tashtego\",\n"}
+{"Time":"2026-12-17T00:01:56.90975837Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"name\": \"Ishmael\",\n"}
+{"Time":"2026-12-17T00:01:56.909762981Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"nested\": {\n"}
+{"Time":"2026-12-17T00:01:56.909766171Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"boat\": true,\n"}
+{"Time":"2026-12-17T00:01:56.909768961Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"foo2\": null,\n"}
+{"Time":"2026-12-17T00:01:56.909771761Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"sail\": true\n"}
+{"Time":"2026-12-17T00:01:56.909774981Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              },\n"}
+{"Time":"2026-12-17T00:01:56.909779941Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"nested2\": {\n"}
+{"Time":"2026-12-17T00:01:56.909783011Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"l0\": \"moby\",\n"}
+{"Time":"2026-12-17T00:01:56.909786332Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"l1\": \"pequod\"\n"}
+{"Time":"2026-12-17T00:01:56.909790432Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              },\n"}
+{"Time":"2026-12-17T00:01:56.909793572Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"subject\": \"Queequeg\"\n"}
+{"Time":"2026-12-17T00:01:56.909797802Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            },\n"}
+{"Time":"2026-12-17T00:01:56.909810113Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            \"name\": \"pequod\",\n"}
+{"Time":"2026-12-17T00:01:56.909814553Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            \"scope\": \"pequod\"\n"}
+{"Time":"2026-12-17T00:01:56.909818163Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"          },\n"}
+{"Time":"2026-12-17T00:01:56.909821973Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"          \"scope\": \"moby\",\n"}
+{"Time":"2026-12-17T00:01:56.909824914Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"          \"spouter\": {\n"}
+{"Time":"2026-12-17T00:01:56.909829674Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            \"global\": {\n"}
+{"Time":"2026-12-17T00:01:56.909835694Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"name\": \"Ishmael\",\n"}
+{"Time":"2026-12-17T00:01:56.909839084Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"nested\": {\n"}
+{"Time":"2026-12-17T00:01:56.909843565Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"boat\": true\n"}
+{"Time":"2026-12-17T00:01:56.909846075Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              },\n"}
+{"Time":"2026-12-17T00:01:56.909848485Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"nested2\": {\n"}
+{"Time":"2026-12-17T00:01:56.909852975Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"l0\": \"moby\",\n"}
+{"Time":"2026-12-17T00:01:56.909855455Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"                \"l1\": \"spouter\"\n"}
+{"Time":"2026-12-17T00:01:56.909859815Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              },\n"}
+{"Time":"2026-12-17T00:01:56.909862315Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"              \"subject\": \"Queequeg\"\n"}
+{"Time":"2026-12-17T00:01:56.909866446Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            },\n"}
+{"Time":"2026-12-17T00:01:56.909868996Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"            \"scope\": \"spouter\"\n"}
+{"Time":"2026-12-17T00:01:56.909871966Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"          },\n"}
+{"Time":"2026-12-17T00:01:56.909874516Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"          \"top\": \"yup\"\n"}
+{"Time":"2026-12-17T00:01:56.909879476Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"        }\n"}
+{"Time":"2026-12-17T00:01:56.909975461Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Output":"--- PASS: TestCoalesceValues (0.00s)\n"}
+{"Time":"2026-12-17T00:01:56.909983272Z","Action":"pass","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValues","Elapsed":0}
+{"Time":"2026-12-17T00:01:56.909990502Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValuesWarnings"}
+{"Time":"2026-12-17T00:01:56.909993982Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValuesWarnings","Output":"=== RUN   TestCoalesceValuesWarnings\n"}
+{"Time":"2026-12-17T00:01:56.910041904Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValuesWarnings","Output":"    coalesce_test.go:714: warning: destination for level1.level2.level3.spear.tip is a table. Ignoring non-table value (true)\n"}
+{"Time":"2026-12-17T00:01:56.910073006Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValuesWarnings","Output":"    coalesce_test.go:714: warning: cannot overwrite table with non table for level1.level2.level3.spear.sail (map[cotton:true])\n"}
+{"Time":"2026-12-17T00:01:56.910077466Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValuesWarnings","Output":"    coalesce_test.go:714: warning: skipped value for level1.level2.level3.boat: Not a table.\n"}
+{"Time":"2026-12-17T00:01:56.910093617Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValuesWarnings","Output":"    coalesce_test.go:723: vals: map[level2:map[global:map[] level3:map[boat:map[mast:true] global:map[] name:ahab spear:map[sail:true tip:map[sharp:true]]] name:pequod] name:moby]\n"}
+{"Time":"2026-12-17T00:01:56.910099687Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValuesWarnings","Output":"--- PASS: TestCoalesceValuesWarnings (0.00s)\n"}
+{"Time":"2026-12-17T00:01:56.910105598Z","Action":"pass","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValuesWarnings","Elapsed":0}
+{"Time":"2026-12-17T00:01:56.910111038Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValuesEmptyMapWithNils"}
+{"Time":"2026-12-17T00:01:56.910114098Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValuesEmptyMapWithNils","Output":"=== RUN   TestCoalesceValuesEmptyMapWithNils\n"}
+{"Time":"2026-12-17T00:01:56.91015023Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValuesEmptyMapWithNils","Output":"--- PASS: TestCoalesceValuesEmptyMapWithNils (0.00s)\n"}
+{"Time":"2026-12-17T00:01:56.91015599Z","Action":"pass","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestCoalesceValuesEmptyMapWithNils","Elapsed":0}
+{"Time":"2026-12-17T00:01:56.91015994Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Output":"PASS\n"}
+{"Time":"2026-12-17T00:01:56.912492317Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Output":"ok  \thelm.sh/helm/v4/pkg/chart/common/util\t0.019s\n"}
+{"Time":"2026-12-17T00:01:56.912527319Z","Action":"pass","Package":"helm.sh/helm/v4/pkg/chart/common/util","Elapsed":0.019}
+{"Time":"2026-12-17T00:02:51.927482314Z","Action":"start","Package":"helm.sh/helm/v4/pkg/action"}
+{"Time":"2026-12-17T00:02:51.953473066Z","Action":"run","Package":"helm.sh/helm/v4/pkg/action","Test":"TestUpgradeRelease_ReuseValues"}
+{"Time":"2026-12-17T00:02:51.953494087Z","Action":"output","Package":"helm.sh/helm/v4/pkg/action","Test":"TestUpgradeRelease_ReuseValues","Output":"=== RUN   TestUpgradeRelease_ReuseValues\n"}
+{"Time":"2026-12-17T00:02:51.95356917Z","Action":"run","Package":"helm.sh/helm/v4/pkg/action","Test":"TestUpgradeRelease_ReuseValues/reuse_values_should_work_with_values"}
+{"Time":"2026-12-17T00:02:51.95357284Z","Action":"output","Package":"helm.sh/helm/v4/pkg/action","Test":"TestUpgradeRelease_ReuseValues/reuse_values_should_work_with_values","Output":"=== RUN   TestUpgradeRelease_ReuseValues/reuse_values_should_work_with_values\n"}
+{"Time":"2026-12-17T00:02:51.954205222Z","Action":"output","Package":"helm.sh/helm/v4/pkg/action","Test":"TestUpgradeRelease_ReuseValues/reuse_values_should_work_with_values","Output":"--- PASS: TestUpgradeRelease_ReuseValues/reuse_values_should_work_with_values (0.00s)\n"}
+{"Time":"2026-12-17T00:02:51.954210323Z","Action":"pass","Package":"helm.sh/helm/v4/pkg/action","Test":"TestUpgradeRelease_ReuseValues/reuse_values_should_work_with_values","Elapsed":0}
+{"Time":"2026-12-17T00:02:51.954218043Z","Action":"run","Package":"helm.sh/helm/v4/pkg/action","Test":"TestUpgradeRelease_ReuseValues/reuse_values_should_not_install_disabled_charts"}
+{"Time":"2026-12-17T00:02:51.954221953Z","Action":"output","Package":"helm.sh/helm/v4/pkg/action","Test":"TestUpgradeRelease_ReuseValues/reuse_values_should_not_install_disabled_charts","Output":"=== RUN   TestUpgradeRelease_ReuseValues/reuse_values_should_not_install_disabled_charts\n"}
+{"Time":"2026-12-17T00:02:51.954655215Z","Action":"output","Package":"helm.sh/helm/v4/pkg/action","Test":"TestUpgradeRelease_ReuseValues/reuse_values_should_not_install_disabled_charts","Output":"--- PASS: TestUpgradeRelease_ReuseValues/reuse_values_should_not_install_disabled_charts (0.00s)\n"}
+{"Time":"2026-12-17T00:02:51.954662375Z","Action":"pass","Package":"helm.sh/helm/v4/pkg/action","Test":"TestUpgradeRelease_ReuseValues/reuse_values_should_not_install_disabled_charts","Elapsed":0}
+{"Time":"2026-12-17T00:02:51.954668405Z","Action":"output","Package":"helm.sh/helm/v4/pkg/action","Test":"TestUpgradeRelease_ReuseValues","Output":"--- PASS: TestUpgradeRelease_ReuseValues (0.00s)\n"}
+{"Time":"2026-12-17T00:02:51.954672626Z","Action":"pass","Package":"helm.sh/helm/v4/pkg/action","Test":"TestUpgradeRelease_ReuseValues","Elapsed":0}
+{"Time":"2026-12-17T00:02:51.954675606Z","Action":"output","Package":"helm.sh/helm/v4/pkg/action","Output":"PASS\n"}
+{"Time":"2026-12-17T00:02:51.956341089Z","Action":"output","Package":"helm.sh/helm/v4/pkg/action","Output":"ok  \thelm.sh/helm/v4/pkg/action\t0.029s\n"}
+{"Time":"2026-12-17T00:02:51.956370811Z","Action":"pass","Package":"helm.sh/helm/v4/pkg/action","Elapsed":0.029}
+{"Time":"2026-12-17T00:02:54.284482408Z","Action":"start","Package":"helm.sh/helm/v4/pkg/chart/common/util"}
+{"Time":"2026-12-17T00:02:54.284603575Z","Action":"start","Package":"helm.sh/helm/v4/pkg/action"}
+{"Time":"2026-12-17T00:02:54.284693479Z","Action":"output","Package":"helm.sh/helm/v4/pkg/action","Output":"FAIL\thelm.sh/helm/v4/pkg/action [build failed]\n"}
+{"Time":"2026-12-17T00:02:54.284724331Z","Action":"fail","Package":"helm.sh/helm/v4/pkg/action","Elapsed":0,"FailedBuild":"helm.sh/helm/v4/pkg/action [helm.sh/helm/v4/pkg/action.test]"}
+{"Time":"2026-12-17T00:02:54.300610736Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_InvalidStrategyIgnored"}
+{"Time":"2026-12-17T00:02:54.300633207Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_InvalidStrategyIgnored","Output":"=== RUN   TestHarness_CoalesceValues_InvalidStrategyIgnored\n"}
+{"Time":"2026-12-17T00:02:54.300677519Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_InvalidStrategyIgnored","Output":"--- PASS: TestHarness_CoalesceValues_InvalidStrategyIgnored (0.00s)\n"}
+{"Time":"2026-12-17T00:02:54.30068182Z","Action":"pass","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_InvalidStrategyIgnored","Elapsed":0}
+{"Time":"2026-12-17T00:02:54.30068871Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_EmptyAnnotationPathIgnored"}
+{"Time":"2026-12-17T00:02:54.30069165Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_EmptyAnnotationPathIgnored","Output":"=== RUN   TestHarness_CoalesceValues_EmptyAnnotationPathIgnored\n"}
+{"Time":"2026-12-17T00:02:54.30069597Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_EmptyAnnotationPathIgnored","Output":"--- PASS: TestHarness_CoalesceValues_EmptyAnnotationPathIgnored (0.00s)\n"}
+{"Time":"2026-12-17T00:02:54.300701721Z","Action":"pass","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_EmptyAnnotationPathIgnored","Elapsed":0}
+{"Time":"2026-12-17T00:02:54.300705011Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend"}
+{"Time":"2026-12-17T00:02:54.300710611Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"=== RUN   TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend\n"}
+{"Time":"2026-12-17T00:02:54.300723942Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"    merge_strategy_test.go:81: \n"}
+{"Time":"2026-12-17T00:02:54.300729012Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \tError Trace:\t/app/pkg/chart/common/util/merge_strategy_test.go:81\n"}
+{"Time":"2026-12-17T00:02:54.300731972Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \tError:      \t\"[c]\" should have 3 item(s), but has 1\n"}
+{"Time":"2026-12-17T00:02:54.300735502Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \tTest:       \tTestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend\n"}
+{"Time":"2026-12-17T00:02:54.300738282Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \tMessages:   \tmerge without key should fall back to append\n"}
+{"Time":"2026-12-17T00:02:54.300765824Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"    merge_strategy_test.go:82: \n"}
+{"Time":"2026-12-17T00:02:54.300769504Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \tError Trace:\t/app/pkg/chart/common/util/merge_strategy_test.go:82\n"}
+{"Time":"2026-12-17T00:02:54.300772704Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \tError:      \tNot equal: \n"}
+{"Time":"2026-12-17T00:02:54.300775764Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \t            \texpected: \"a\"\n"}
+{"Time":"2026-12-17T00:02:54.300778555Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \t            \tactual  : \"c\"\n"}
+{"Time":"2026-12-17T00:02:54.300781735Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \t            \t\n"}
+{"Time":"2026-12-17T00:02:54.300784535Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \t            \tDiff:\n"}
+{"Time":"2026-12-17T00:02:54.300788895Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \t            \t--- Expected\n"}
+{"Time":"2026-12-17T00:02:54.300793875Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \t            \t+++ Actual\n"}
+{"Time":"2026-12-17T00:02:54.300797356Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \t            \t@@ -1 +1 @@\n"}
+{"Time":"2026-12-17T00:02:54.300808136Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \t            \t-a\n"}
+{"Time":"2026-12-17T00:02:54.300811836Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \t            \t+c\n"}
+{"Time":"2026-12-17T00:02:54.300814656Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"        \tTest:       \tTestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend\n"}
+{"Time":"2026-12-17T00:02:54.300819766Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"--- FAIL: TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend (0.00s)\n"}
+{"Time":"2026-12-17T00:02:54.30288792Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"panic: runtime error: index out of range [1] with length 1 [recovered, repanicked]\n"}
+{"Time":"2026-12-17T00:02:54.30289411Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"\n"}
+{"Time":"2026-12-17T00:02:54.302897501Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"goroutine 12 [running]:\n"}
+{"Time":"2026-12-17T00:02:54.302901391Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"testing.tRunner.func1.2({0x1751e00, 0xc0003fc648})\n"}
+{"Time":"2026-12-17T00:02:54.302906151Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"\t/usr/local/go/src/testing/testing.go:1872 +0x237\n"}
+{"Time":"2026-12-17T00:02:54.302909961Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"testing.tRunner.func1()\n"}
+{"Time":"2026-12-17T00:02:54.302914241Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"\t/usr/local/go/src/testing/testing.go:1875 +0x35b\n"}
+{"Time":"2026-12-17T00:02:54.302921082Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"panic({0x1751e00?, 0xc0003fc648?})\n"}
+{"Time":"2026-12-17T00:02:54.302927252Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"\t/usr/local/go/src/runtime/panic.go:783 +0x132\n"}
+{"Time":"2026-12-17T00:02:54.302933602Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend(0xc0004556c0)\n"}
+{"Time":"2026-12-17T00:02:54.302941123Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"\t/app/pkg/chart/common/util/merge_strategy_test.go:83 +0x452\n"}
+{"Time":"2026-12-17T00:02:54.302946503Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"testing.tRunner(0xc0004556c0, 0x1952748)\n"}
+{"Time":"2026-12-17T00:02:54.302952773Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"\t/usr/local/go/src/testing/testing.go:1934 +0xea\n"}
+{"Time":"2026-12-17T00:02:54.302958933Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"created by testing.(*T).Run in goroutine 1\n"}
+{"Time":"2026-12-17T00:02:54.302966844Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Output":"\t/usr/local/go/src/testing/testing.go:1997 +0x465\n"}
+{"Time":"2026-12-17T00:02:54.304808176Z","Action":"fail","Package":"helm.sh/helm/v4/pkg/chart/common/util","Test":"TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend","Elapsed":0}
+{"Time":"2026-12-17T00:02:54.304829247Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/common/util","Output":"FAIL\thelm.sh/helm/v4/pkg/chart/common/util\t0.020s\n"}
+{"Time":"2026-12-17T00:02:54.304837908Z","Action":"fail","Package":"helm.sh/helm/v4/pkg/chart/common/util","Elapsed":0.02}
+{"Time":"2026-12-17T00:02:55.800689284Z","Action":"start","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules"}
+{"Time":"2026-12-17T00:02:55.819395871Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_ValidAnnotations"}
+{"Time":"2026-12-17T00:02:55.819424203Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_ValidAnnotations","Output":"=== RUN   TestHarness_Lint_MergeStrategy_ValidAnnotations\n"}
+{"Time":"2026-12-17T00:02:55.820795031Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_ValidAnnotations","Output":"--- PASS: TestHarness_Lint_MergeStrategy_ValidAnnotations (0.00s)\n"}
+{"Time":"2026-12-17T00:02:55.820830363Z","Action":"pass","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_ValidAnnotations","Elapsed":0}
+{"Time":"2026-12-17T00:02:55.820835904Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_MergeWithoutKey"}
+{"Time":"2026-12-17T00:02:55.820838934Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_MergeWithoutKey","Output":"=== RUN   TestHarness_Lint_MergeStrategy_MergeWithoutKey\n"}
+{"Time":"2026-12-17T00:02:55.821249384Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_MergeWithoutKey","Output":"    merge_strategy_lint_test.go:75: \n"}
+{"Time":"2026-12-17T00:02:55.821256254Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_MergeWithoutKey","Output":"        \tError Trace:\t/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:75\n"}
+{"Time":"2026-12-17T00:02:55.821264405Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_MergeWithoutKey","Output":"        \tError:      \tShould be true\n"}
+{"Time":"2026-12-17T00:02:55.821267135Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_MergeWithoutKey","Output":"        \tTest:       \tTestHarness_Lint_MergeStrategy_MergeWithoutKey\n"}
+{"Time":"2026-12-17T00:02:55.821270835Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_MergeWithoutKey","Output":"        \tMessages:   \tmerge without merge-key should produce a warning about containers\n"}
+{"Time":"2026-12-17T00:02:55.821400742Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_MergeWithoutKey","Output":"--- FAIL: TestHarness_Lint_MergeStrategy_MergeWithoutKey (0.00s)\n"}
+{"Time":"2026-12-17T00:02:55.821404642Z","Action":"fail","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_MergeWithoutKey","Elapsed":0}
+{"Time":"2026-12-17T00:02:55.821412092Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_OrphanMergeKey"}
+{"Time":"2026-12-17T00:02:55.821415433Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_OrphanMergeKey","Output":"=== RUN   TestHarness_Lint_MergeStrategy_OrphanMergeKey\n"}
+{"Time":"2026-12-17T00:02:55.821812512Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_OrphanMergeKey","Output":"    merge_strategy_lint_test.go:95: \n"}
+{"Time":"2026-12-17T00:02:55.821816182Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_OrphanMergeKey","Output":"        \tError Trace:\t/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:95\n"}
+{"Time":"2026-12-17T00:02:55.821818893Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_OrphanMergeKey","Output":"        \tError:      \tShould be true\n"}
+{"Time":"2026-12-17T00:02:55.821823493Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_OrphanMergeKey","Output":"        \tTest:       \tTestHarness_Lint_MergeStrategy_OrphanMergeKey\n"}
+{"Time":"2026-12-17T00:02:55.821826763Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_OrphanMergeKey","Output":"        \tMessages:   \torphan merge-key should produce a warning about containers\n"}
+{"Time":"2026-12-17T00:02:55.82196759Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_OrphanMergeKey","Output":"--- FAIL: TestHarness_Lint_MergeStrategy_OrphanMergeKey (0.00s)\n"}
+{"Time":"2026-12-17T00:02:55.82197235Z","Action":"fail","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_OrphanMergeKey","Elapsed":0}
+{"Time":"2026-12-17T00:02:55.821979681Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_InvalidStrategy"}
+{"Time":"2026-12-17T00:02:55.821983511Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_InvalidStrategy","Output":"=== RUN   TestHarness_Lint_MergeStrategy_InvalidStrategy\n"}
+{"Time":"2026-12-17T00:02:55.82236814Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_InvalidStrategy","Output":"    merge_strategy_lint_test.go:115: \n"}
+{"Time":"2026-12-17T00:02:55.82237395Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_InvalidStrategy","Output":"        \tError Trace:\t/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:115\n"}
+{"Time":"2026-12-17T00:02:55.822376721Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_InvalidStrategy","Output":"        \tError:      \tShould be true\n"}
+{"Time":"2026-12-17T00:02:55.822379811Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_InvalidStrategy","Output":"        \tTest:       \tTestHarness_Lint_MergeStrategy_InvalidStrategy\n"}
+{"Time":"2026-12-17T00:02:55.822382471Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_InvalidStrategy","Output":"        \tMessages:   \tinvalid strategy should produce a warning\n"}
+{"Time":"2026-12-17T00:02:55.822518478Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_InvalidStrategy","Output":"--- FAIL: TestHarness_Lint_MergeStrategy_InvalidStrategy (0.00s)\n"}
+{"Time":"2026-12-17T00:02:55.822522908Z","Action":"fail","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_InvalidStrategy","Elapsed":0}
+{"Time":"2026-12-17T00:02:55.822527448Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_NoAnnotations"}
+{"Time":"2026-12-17T00:02:55.822530438Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_NoAnnotations","Output":"=== RUN   TestHarness_Lint_MergeStrategy_NoAnnotations\n"}
+{"Time":"2026-12-17T00:02:55.823043774Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_NoAnnotations","Output":"--- PASS: TestHarness_Lint_MergeStrategy_NoAnnotations (0.00s)\n"}
+{"Time":"2026-12-17T00:02:55.823047574Z","Action":"pass","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_NoAnnotations","Elapsed":0}
+{"Time":"2026-12-17T00:02:55.823051494Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotInValues"}
+{"Time":"2026-12-17T00:02:55.823054335Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotInValues","Output":"=== RUN   TestHarness_Lint_MergeStrategy_PathNotInValues\n"}
+{"Time":"2026-12-17T00:02:55.823482286Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotInValues","Output":"    merge_strategy_lint_test.go:151: \n"}
+{"Time":"2026-12-17T00:02:55.823486006Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotInValues","Output":"        \tError Trace:\t/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:151\n"}
+{"Time":"2026-12-17T00:02:55.823488646Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotInValues","Output":"        \tError:      \tShould be true\n"}
+{"Time":"2026-12-17T00:02:55.823491766Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotInValues","Output":"        \tTest:       \tTestHarness_Lint_MergeStrategy_PathNotInValues\n"}
+{"Time":"2026-12-17T00:02:55.823494377Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotInValues","Output":"        \tMessages:   \tshould warn when strategy path is not in default values\n"}
+{"Time":"2026-12-17T00:02:55.823651874Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotInValues","Output":"--- FAIL: TestHarness_Lint_MergeStrategy_PathNotInValues (0.00s)\n"}
+{"Time":"2026-12-17T00:02:55.823657335Z","Action":"fail","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotInValues","Elapsed":0}
+{"Time":"2026-12-17T00:02:55.823661515Z","Action":"run","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotArray"}
+{"Time":"2026-12-17T00:02:55.823664565Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotArray","Output":"=== RUN   TestHarness_Lint_MergeStrategy_PathNotArray\n"}
+{"Time":"2026-12-17T00:02:55.824083356Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotArray","Output":"    merge_strategy_lint_test.go:172: \n"}
+{"Time":"2026-12-17T00:02:55.824087216Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotArray","Output":"        \tError Trace:\t/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:172\n"}
+{"Time":"2026-12-17T00:02:55.824090186Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotArray","Output":"        \tError:      \tShould be true\n"}
+{"Time":"2026-12-17T00:02:55.824095356Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotArray","Output":"        \tTest:       \tTestHarness_Lint_MergeStrategy_PathNotArray\n"}
+{"Time":"2026-12-17T00:02:55.824098497Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotArray","Output":"        \tMessages:   \tshould warn when strategy path resolves to non-array\n"}
+{"Time":"2026-12-17T00:02:55.824251064Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotArray","Output":"--- FAIL: TestHarness_Lint_MergeStrategy_PathNotArray (0.00s)\n"}
+{"Time":"2026-12-17T00:02:55.824255845Z","Action":"fail","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Test":"TestHarness_Lint_MergeStrategy_PathNotArray","Elapsed":0}
+{"Time":"2026-12-17T00:02:55.824269165Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Output":"FAIL\n"}
+{"Time":"2026-12-17T00:02:55.826248244Z","Action":"output","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Output":"FAIL\thelm.sh/helm/v4/pkg/chart/v2/lint/rules\t0.025s\n"}
+{"Time":"2026-12-17T00:02:55.826286456Z","Action":"fail","Package":"helm.sh/helm/v4/pkg/chart/v2/lint/rules","Elapsed":0.026}
+{"Time":"2026-12-17T00:02:56.159117761Z","Action":"start","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules"}
+{"Time":"2026-12-17T00:02:56.178165025Z","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_ValidAnnotations"}
+{"Time":"2026-12-17T00:02:56.178194616Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_ValidAnnotations","Output":"=== RUN   TestHarness_Lint_V3_MergeStrategy_ValidAnnotations\n"}
+{"Time":"2026-12-17T00:02:56.178811917Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_ValidAnnotations","Output":"--- PASS: TestHarness_Lint_V3_MergeStrategy_ValidAnnotations (0.00s)\n"}
+{"Time":"2026-12-17T00:02:56.178819037Z","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_ValidAnnotations","Elapsed":0}
+{"Time":"2026-12-17T00:02:56.178824158Z","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey"}
+{"Time":"2026-12-17T00:02:56.178826888Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey","Output":"=== RUN   TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey\n"}
+{"Time":"2026-12-17T00:02:56.17925455Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey","Output":"    merge_strategy_lint_test.go:75: \n"}
+{"Time":"2026-12-17T00:02:56.17926135Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey","Output":"        \tError Trace:\t/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:75\n"}
+{"Time":"2026-12-17T00:02:56.17926437Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey","Output":"        \tError:      \tShould be true\n"}
+{"Time":"2026-12-17T00:02:56.17926755Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey","Output":"        \tTest:       \tTestHarness_Lint_V3_MergeStrategy_MergeWithoutKey\n"}
+{"Time":"2026-12-17T00:02:56.17927053Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey","Output":"        \tMessages:   \tmerge without merge-key should produce a warning about containers\n"}
+{"Time":"2026-12-17T00:02:56.179401777Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey","Output":"--- FAIL: TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey (0.00s)\n"}
+{"Time":"2026-12-17T00:02:56.179406617Z","Action":"fail","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey","Elapsed":0}
+{"Time":"2026-12-17T00:02:56.179411337Z","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey"}
+{"Time":"2026-12-17T00:02:56.179413837Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey","Output":"=== RUN   TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey\n"}
+{"Time":"2026-12-17T00:02:56.179794237Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey","Output":"    merge_strategy_lint_test.go:95: \n"}
+{"Time":"2026-12-17T00:02:56.179797787Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey","Output":"        \tError Trace:\t/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:95\n"}
+{"Time":"2026-12-17T00:02:56.179806927Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey","Output":"        \tError:      \tShould be true\n"}
+{"Time":"2026-12-17T00:02:56.179810597Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey","Output":"        \tTest:       \tTestHarness_Lint_V3_MergeStrategy_OrphanMergeKey\n"}
+{"Time":"2026-12-17T00:02:56.179816327Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey","Output":"        \tMessages:   \torphan merge-key should produce a warning about containers\n"}
+{"Time":"2026-12-17T00:02:56.179966975Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey","Output":"--- FAIL: TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey (0.00s)\n"}
+{"Time":"2026-12-17T00:02:56.179972265Z","Action":"fail","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey","Elapsed":0}
+{"Time":"2026-12-17T00:02:56.179976495Z","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_InvalidStrategy"}
+{"Time":"2026-12-17T00:02:56.179978956Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_InvalidStrategy","Output":"=== RUN   TestHarness_Lint_V3_MergeStrategy_InvalidStrategy\n"}
+{"Time":"2026-12-17T00:02:56.180356614Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_InvalidStrategy","Output":"    merge_strategy_lint_test.go:115: \n"}
+{"Time":"2026-12-17T00:02:56.180361375Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_InvalidStrategy","Output":"        \tError Trace:\t/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:115\n"}
+{"Time":"2026-12-17T00:02:56.180364365Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_InvalidStrategy","Output":"        \tError:      \tShould be true\n"}
+{"Time":"2026-12-17T00:02:56.180367345Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_InvalidStrategy","Output":"        \tTest:       \tTestHarness_Lint_V3_MergeStrategy_InvalidStrategy\n"}
+{"Time":"2026-12-17T00:02:56.180373775Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_InvalidStrategy","Output":"        \tMessages:   \tinvalid strategy should produce a warning\n"}
+{"Time":"2026-12-17T00:02:56.180511172Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_InvalidStrategy","Output":"--- FAIL: TestHarness_Lint_V3_MergeStrategy_InvalidStrategy (0.00s)\n"}
+{"Time":"2026-12-17T00:02:56.180516502Z","Action":"fail","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_InvalidStrategy","Elapsed":0}
+{"Time":"2026-12-17T00:02:56.180520823Z","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_NoAnnotations"}
+{"Time":"2026-12-17T00:02:56.180523983Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_NoAnnotations","Output":"=== RUN   TestHarness_Lint_V3_MergeStrategy_NoAnnotations\n"}
+{"Time":"2026-12-17T00:02:56.181017918Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_NoAnnotations","Output":"--- PASS: TestHarness_Lint_V3_MergeStrategy_NoAnnotations (0.00s)\n"}
+{"Time":"2026-12-17T00:02:56.181023228Z","Action":"pass","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_NoAnnotations","Elapsed":0}
+{"Time":"2026-12-17T00:02:56.181027118Z","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotInValues"}
+{"Time":"2026-12-17T00:02:56.181031908Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotInValues","Output":"=== RUN   TestHarness_Lint_V3_MergeStrategy_PathNotInValues\n"}
+{"Time":"2026-12-17T00:02:56.181446729Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotInValues","Output":"    merge_strategy_lint_test.go:151: \n"}
+{"Time":"2026-12-17T00:02:56.181450229Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotInValues","Output":"        \tError Trace:\t/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:151\n"}
+{"Time":"2026-12-17T00:02:56.18145308Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotInValues","Output":"        \tError:      \tShould be true\n"}
+{"Time":"2026-12-17T00:02:56.1814558Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotInValues","Output":"        \tTest:       \tTestHarness_Lint_V3_MergeStrategy_PathNotInValues\n"}
+{"Time":"2026-12-17T00:02:56.18145851Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotInValues","Output":"        \tMessages:   \tshould warn when strategy path is not in default values\n"}
+{"Time":"2026-12-17T00:02:56.181634869Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotInValues","Output":"--- FAIL: TestHarness_Lint_V3_MergeStrategy_PathNotInValues (0.00s)\n"}
+{"Time":"2026-12-17T00:02:56.181642159Z","Action":"fail","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotInValues","Elapsed":0}
+{"Time":"2026-12-17T00:02:56.181646819Z","Action":"run","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotArray"}
+{"Time":"2026-12-17T00:02:56.181650049Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotArray","Output":"=== RUN   TestHarness_Lint_V3_MergeStrategy_PathNotArray\n"}
+{"Time":"2026-12-17T00:02:56.182150854Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotArray","Output":"    merge_strategy_lint_test.go:172: \n"}
+{"Time":"2026-12-17T00:02:56.182155404Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotArray","Output":"        \tError Trace:\t/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:172\n"}
+{"Time":"2026-12-17T00:02:56.182158215Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotArray","Output":"        \tError:      \tShould be true\n"}
+{"Time":"2026-12-17T00:02:56.182161025Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotArray","Output":"        \tTest:       \tTestHarness_Lint_V3_MergeStrategy_PathNotArray\n"}
+{"Time":"2026-12-17T00:02:56.182164165Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotArray","Output":"        \tMessages:   \tshould warn when strategy path resolves to non-array\n"}
+{"Time":"2026-12-17T00:02:56.182336984Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotArray","Output":"--- FAIL: TestHarness_Lint_V3_MergeStrategy_PathNotArray (0.00s)\n"}
+{"Time":"2026-12-17T00:02:56.182341864Z","Action":"fail","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Test":"TestHarness_Lint_V3_MergeStrategy_PathNotArray","Elapsed":0}
+{"Time":"2026-12-17T00:02:56.182347614Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Output":"FAIL\n"}
+{"Time":"2026-12-17T00:02:56.185734434Z","Action":"output","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Output":"FAIL\thelm.sh/helm/v4/internal/chart/v3/lint/rules\t0.027s\n"}
+{"Time":"2026-12-17T00:02:56.185756445Z","Action":"fail","Package":"helm.sh/helm/v4/internal/chart/v3/lint/rules","Elapsed":0.027}
+===== grade =====
+[verifier] ===== FAILURES (47) =====
+[verifier] ✗ [f2p] helm.sh/helm/v4/internal/chart/v3/lint/rules.TestHarness_Lint_V3_MergeStrategy_InvalidStrategy
+    === RUN   TestHarness_Lint_V3_MergeStrategy_InvalidStrategy
+        merge_strategy_lint_test.go:115: 
+            	Error Trace:	/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:115
+            	Error:      	Should be true
+            	Test:       	TestHarness_Lint_V3_MergeStrategy_InvalidStrategy
+            	Messages:   	invalid strategy should produce a warning
+    --- FAIL: TestHarness_Lint_V3_MergeStrategy_InvalidStrategy (0.00s)
+[verifier] ✗ [f2p] helm.sh/helm/v4/internal/chart/v3/lint/rules.TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey
+    === RUN   TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey
+        merge_strategy_lint_test.go:75: 
+            	Error Trace:	/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:75
+            	Error:      	Should be true
+            	Test:       	TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey
+            	Messages:   	merge without merge-key should produce a warning about containers
+    --- FAIL: TestHarness_Lint_V3_MergeStrategy_MergeWithoutKey (0.00s)
+[verifier] ✗ [f2p] helm.sh/helm/v4/internal/chart/v3/lint/rules.TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey
+    === RUN   TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey
+        merge_strategy_lint_test.go:95: 
+            	Error Trace:	/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:95
+            	Error:      	Should be true
+            	Test:       	TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey
+            	Messages:   	orphan merge-key should produce a warning about containers
+    --- FAIL: TestHarness_Lint_V3_MergeStrategy_OrphanMergeKey (0.00s)
+[verifier] ✗ [f2p] helm.sh/helm/v4/internal/chart/v3/lint/rules.TestHarness_Lint_V3_MergeStrategy_PathNotArray
+    === RUN   TestHarness_Lint_V3_MergeStrategy_PathNotArray
+        merge_strategy_lint_test.go:172: 
+            	Error Trace:	/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:172
+            	Error:      	Should be true
+            	Test:       	TestHarness_Lint_V3_MergeStrategy_PathNotArray
+            	Messages:   	should warn when strategy path resolves to non-array
+    --- FAIL: TestHarness_Lint_V3_MergeStrategy_PathNotArray (0.00s)
+[verifier] ✗ [f2p] helm.sh/helm/v4/internal/chart/v3/lint/rules.TestHarness_Lint_V3_MergeStrategy_PathNotInValues
+    === RUN   TestHarness_Lint_V3_MergeStrategy_PathNotInValues
+        merge_strategy_lint_test.go:151: 
+            	Error Trace:	/app/internal/chart/v3/lint/rules/merge_strategy_lint_test.go:151
+            	Error:      	Should be true
+            	Test:       	TestHarness_Lint_V3_MergeStrategy_PathNotInValues
+            	Messages:   	should warn when strategy path is not in default values
+    --- FAIL: TestHarness_Lint_V3_MergeStrategy_PathNotInValues (0.00s)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/action.TestHarness_Accessor_Annotations_NilAnnotations
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/action.TestHarness_Accessor_Annotations_V2
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/action.TestHarness_Install_WithCLIMergeStrategy
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/action.TestHarness_Upgrade_CLIMergeStrategyOverridesAnnotation
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/action.TestHarness_Upgrade_ResetThenReuseValues_WithAppendStrategy
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/action.TestHarness_Upgrade_ResetThenReuseValues_WithMergeStrategy
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/action.TestHarness_Upgrade_ResetValues_IgnoresStrategies
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/action.TestHarness_Upgrade_ReuseValues_AppendOrdering
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/action.TestHarness_Upgrade_ReuseValues_WithAppendStrategy
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/action.TestHarness_Upgrade_ReuseValues_WithMergeStrategy
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/action.TestHarness_Upgrade_ReuseValues_WithoutStrategy_ArrayReplaced
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/action.TestHarness_Upgrade_WithCLIMergeStrategy
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_AppendPreservesExistingBehavior
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_AppendStrategy_BasicArray
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_AppendStrategy_EmptyDefault
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_AppendStrategy_EmptyUserArray
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_AppendStrategy_NestedPath
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_AppendStrategy_NonArrayIgnored
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_AppendStrategy_NoUserValue
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_AppendStrategy_NullDeletesKey
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_AppendStrategy_WithSubchart
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_GlobalAppendStrategy
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_MergeStrategy_BasicKeyMerge
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_MergeStrategy_MissingKeyElementsAppended
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_MergeStrategy_NoMatchingKeys
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_MergeStrategy_NonMapElementsAppended
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_MergeStrategy_RecursiveFieldMerge
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend
+    === RUN   TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend
+        merge_strategy_test.go:81: 
+            	Error Trace:	/app/pkg/chart/common/util/merge_strategy_test.go:81
+            	Error:      	"[c]" should have 3 item(s), but has 1
+            	Test:       	TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend
+            	Messages:   	merge without key should fall back to append
+        merge_strategy_test.go:82: 
+            	Error Trace:	/app/pkg/chart/common/util/merge_strategy_test.go:82
+            	Error:      	Not equal: 
+            	            	expected: "a"
+            	            	actual  : "c"
+            	            	
+            	            	Diff:
+            	            	--- Expected
+            	            	+++ Actual
+            	            	@@ -1 +1 @@
+            	            	-a
+            	            	+c
+            	Test:       	TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend
+    --- FAIL: TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend (0.00s)
+    panic: runtime error: index out of range [1] with length 1 [recovered, repanicked]
+    
+    goroutine 12 [running]:
+    testing.tRunner.func1.2({0x1751e00, 0xc0003fc648})
+    	/usr/local/go/src/testing/testing.go:1872 +0x237
+    testing.tRunner.func1()
+    	/usr/local/go/src/testing/testing.go:1875 +0x35b
+    panic({0x1751e00?, 0xc0003fc648?})
+    	/usr/local/go/src/runtime/panic.go:783 +0x132
+    helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_MergeWithoutKey_FallsBackToAppend(0xc0004556c0)
+    	/app/pkg/chart/common/util/merge_strategy_test.go:83 +0x452
+    testing.tRunner(0xc0004556c0, 0x1952748)
+    	/usr/local/go/src/testing/testing.go:1934 +0xea
+    created by testing.(*T).Run in goroutine 1
+    	/usr/local/go/src/testing/testing.go:1997 +0x465
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_MultipleStrategies
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_NoStrategy_ArrayReplace
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_StrategyPathAbsent_NoEffect
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_CoalesceValues_SubchartDoesNotInheritParentStrategy
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_DeepCopyPreservesChartDefaults
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_MergeValues_AppendStrategy
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_MergeValues_AppendStrategy_NilPreserved
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_MergeValues_MergeStrategy_KeyBasedMerge
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/common/util.TestHarness_NestedMergeKey
+    missing from report (test did not run or produced no result — see raw output)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/v2/lint/rules.TestHarness_Lint_MergeStrategy_InvalidStrategy
+    === RUN   TestHarness_Lint_MergeStrategy_InvalidStrategy
+        merge_strategy_lint_test.go:115: 
+            	Error Trace:	/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:115
+            	Error:      	Should be true
+            	Test:       	TestHarness_Lint_MergeStrategy_InvalidStrategy
+            	Messages:   	invalid strategy should produce a warning
+    --- FAIL: TestHarness_Lint_MergeStrategy_InvalidStrategy (0.00s)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/v2/lint/rules.TestHarness_Lint_MergeStrategy_MergeWithoutKey
+    === RUN   TestHarness_Lint_MergeStrategy_MergeWithoutKey
+        merge_strategy_lint_test.go:75: 
+            	Error Trace:	/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:75
+            	Error:      	Should be true
+            	Test:       	TestHarness_Lint_MergeStrategy_MergeWithoutKey
+            	Messages:   	merge without merge-key should produce a warning about containers
+    --- FAIL: TestHarness_Lint_MergeStrategy_MergeWithoutKey (0.00s)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/v2/lint/rules.TestHarness_Lint_MergeStrategy_OrphanMergeKey
+    === RUN   TestHarness_Lint_MergeStrategy_OrphanMergeKey
+        merge_strategy_lint_test.go:95: 
+            	Error Trace:	/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:95
+            	Error:      	Should be true
+            	Test:       	TestHarness_Lint_MergeStrategy_OrphanMergeKey
+            	Messages:   	orphan merge-key should produce a warning about containers
+    --- FAIL: TestHarness_Lint_MergeStrategy_OrphanMergeKey (0.00s)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/v2/lint/rules.TestHarness_Lint_MergeStrategy_PathNotArray
+    === RUN   TestHarness_Lint_MergeStrategy_PathNotArray
+        merge_strategy_lint_test.go:172: 
+            	Error Trace:	/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:172
+            	Error:      	Should be true
+            	Test:       	TestHarness_Lint_MergeStrategy_PathNotArray
+            	Messages:   	should warn when strategy path resolves to non-array
+    --- FAIL: TestHarness_Lint_MergeStrategy_PathNotArray (0.00s)
+[verifier] ✗ [f2p] helm.sh/helm/v4/pkg/chart/v2/lint/rules.TestHarness_Lint_MergeStrategy_PathNotInValues
+    === RUN   TestHarness_Lint_MergeStrategy_PathNotInValues
+        merge_strategy_lint_test.go:151: 
+            	Error Trace:	/app/pkg/chart/v2/lint/rules/merge_strategy_lint_test.go:151
+            	Error:      	Should be true
+            	Test:       	TestHarness_Lint_MergeStrategy_PathNotInValues
+            	Messages:   	should warn when strategy path is not in default values
+    --- FAIL: TestHarness_Lint_MergeStrategy_PathNotInValues (0.00s)
+P2P 12/12 pass 0 fail; F2P 0/47 pass 47 fail; PARTIAL 0.2033898305084746; BINARY 0
+[verifier] reward.json={"reward": 0, "f2p_total": 47, "f2p_passed": 0, "p2p_total": 12, "p2p_passed": 12, "f2p": 0.0, "p2p": 1.0, "partial": 0.2033898305084746}

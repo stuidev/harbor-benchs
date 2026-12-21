@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="14" failures="0" errors="0" time="0.806">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-16T20:34:19.434Z" hostname="dc7d48556927" tests="2" failures="0" errors="0" skipped="0" time="0.013123696">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.002068177">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.009987089">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/handlers/multiAgentChatDelegation.test.ts" timestamp="2026-12-16T20:34:19.436Z" hostname="dc7d48556927" tests="6" failures="0" errors="0" skipped="0" time="0.038043105">
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="delegation &gt; runs subagent, streams matching id, feeds tool_result history, reinvokes" time="0.010582106">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="delegation &gt; uses placeholder for empty subagent" time="0.00257532">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="delegation &gt; unknown agent emits stream error and error tool_result" time="0.001639467">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="delegation &gt; subagent error only tool_result error" time="0.001527752">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="delegation &gt; detects circular delegation" time="0.00169995">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentChatDelegation.test.ts" name="delegation &gt; recursive delegation A-&gt;B-&gt;C" time="0.018496918">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-16T20:34:19.438Z" hostname="dc7d48556927" tests="6" failures="0" errors="0" skipped="0" time="0.010107634">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.001433898">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000290993">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.000170198">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.000547236">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000883131">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.005757281">
+        </testcase>
+    </testsuite>
+</testsuites>

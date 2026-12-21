@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="17" failures="0" errors="0" time="0.801">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-16T17:56:43.973Z" hostname="e35fba9033bf" tests="2" failures="0" errors="0" skipped="0" time="0.009740915">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.002105728">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.006578727">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/handlers/multiAgentDelegation.test.ts" timestamp="2026-12-16T17:56:43.975Z" hostname="e35fba9033bf" tests="9" failures="0" errors="0" skipped="0" time="0.018678371">
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent recursive delegation &gt; runs the sub-agent on the delegated instructions and feeds the result back" time="0.008945207">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent recursive delegation &gt; uses the tool_use id provided by the provider" time="0.001324312">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent recursive delegation &gt; feeds back a placeholder when the sub-agent produces no text" time="0.001194126">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent recursive delegation &gt; reports unknown agents with a stream error and an error tool_result" time="0.001082911">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent recursive delegation &gt; reports agents without a provider as unknown" time="0.000900222">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent recursive delegation &gt; reports sub-agent failures only through the tool_result" time="0.000997927">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent recursive delegation &gt; blocks direct circular delegation" time="0.00087473">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent recursive delegation &gt; blocks circular delegation across nested agents" time="0.001023078">
+        </testcase>
+        <testcase classname="tests/handlers/multiAgentDelegation.test.ts" name="multi-agent recursive delegation &gt; supports recursive delegation several levels deep" time="0.00106324">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-16T17:56:43.978Z" hostname="e35fba9033bf" tests="6" failures="0" errors="0" skipped="0" time="0.009952204">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.00149715">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000308195">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.000190189">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.000586587">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000958155">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.005393562">
+        </testcase>
+    </testsuite>
+</testsuites>
