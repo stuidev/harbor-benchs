@@ -1,0 +1,177 @@
+{
+    "schema_version": 1,
+    "id": "b2e85129-a06b-4170-b97c-017285e41c84",
+    "task_name": "ibragim-badertdinov/helm-array-merge-strategies",
+    "trial_name": "helm-array-merge-strategies__CTDApkn",
+    "trial_uri": "file:///home/max/develop/harbor-benchs/jobs/hard12-deepseek1214-onejob-opencode-20261217-221856/helm-array-merge-strategies__CTDApkn",
+    "task_id": {
+        "path": "datasets/hard12/helm-array-merge-strategies"
+    },
+    "source": "hard12",
+    "task_checksum": "363de790d78dbc1ea45317c26169b39570379cd3445cd8d49c735c5973bfb245",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "datasets/hard12/helm-array-merge-strategies",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "hard12"
+        },
+        "trial_name": "helm-array-merge-strategies__CTDApkn",
+        "trials_dir": "jobs/hard12-deepseek1214-onejob-opencode-20261217-221856",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 0.4,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "adapter.opencode.agent:OpenCodeAgent",
+            "import_path": null,
+            "model_name": "deepseek/deepseek-flash",
+            "base_url": "https://api.deepseek.com",
+            "model_api_key_name": "SKILLER_DEEPSEEK_API_KEY",
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [
+                "api.deepseek.com"
+            ],
+            "kwargs": {
+                "version": "1.19.6",
+                "reasoning_effort": "high",
+                "opencode_config": {
+                    "snapshot": false,
+                    "subagent_depth": 0,
+                    "permission": {
+                        "task": "deny"
+                    },
+                    "agent": {
+                        "general": {
+                            "disable": true
+                        },
+                        "explore": {
+                            "disable": true
+                        }
+                    },
+                    "provider": {
+                        "deepseek": {
+                            "models": {
+                                "deepseek-flash": {
+                                    "options": {
+                                        "reasoningEffort": "high"
+                                    },
+                                    "variants": {
+                                        "high": {
+                                            "reasoningEffort": "high"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "limit",
+            "memory_enforcement_policy": "limit",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "56311c1d-0706-4f90-b030-f95471494347",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "opencode",
+        "version": "1.19.6",
+        "model_info": {
+            "name": "deepseek-flash",
+            "provider": "deepseek"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 3339483,
+        "n_cache_tokens": 3280256,
+        "n_output_tokens": 17030,
+        "cost_usd": 0.054614418,
+        "model_usage": {
+            "deepseek/deepseek-flash": {
+                "n_input_tokens": 3339483,
+                "n_cache_tokens": 3280256,
+                "n_output_tokens": 17030,
+                "cost_usd": 0.054614418
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1,
+            "f2p_total": 47,
+            "f2p_passed": 47,
+            "p2p_total": 12,
+            "p2p_passed": 12,
+            "f2p": 1.0,
+            "p2p": 1.0,
+            "partial": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-17T21:29:47.949524Z",
+    "finished_at": "2026-12-17T21:43:12.624694Z",
+    "environment_setup": {
+        "started_at": "2026-12-17T21:29:47.952911Z",
+        "finished_at": "2026-12-17T21:29:54.160703Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-17T21:29:54.160748Z",
+        "finished_at": "2026-12-17T21:30:17.991867Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-17T21:30:17.992346Z",
+        "finished_at": "2026-12-17T21:39:38.914560Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-17T21:39:53.672971Z",
+        "finished_at": "2026-12-17T21:43:12.624678Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}
