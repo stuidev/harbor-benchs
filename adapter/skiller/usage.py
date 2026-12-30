@@ -10,7 +10,7 @@ TOKEN_FIELDS = {
 }
 
 
-def map_usage(response: dict, *, run_id: str, after: int, until: int) -> AgentContext:
+def map_usage(response: dict, *, run_id: str, after: int, until: int | None) -> AgentContext:
     """Return this turn's totals; missing counters stay unknown, never partial."""
     if response.get("ok") is not True or response.get("status") != "OK":
         raise ValueError("Skiller usage query did not succeed")
@@ -25,7 +25,7 @@ def map_usage(response: dict, *, run_id: str, after: int, until: int) -> AgentCo
         if not isinstance(item, dict):
             raise ValueError("Invalid usage item")
         sequence = item.get("sequence")
-        if type(sequence) is not int or not after < sequence <= until or sequence in seen:
+        if type(sequence) is not int or sequence <= after or sequence in seen or (until is not None and sequence > until):
             raise ValueError("Invalid, duplicate or out-of-range usage sequence")
         seen.add(sequence)
         usage = item.get("usage")
@@ -43,17 +43,3 @@ def map_usage(response: dict, *, run_id: str, after: int, until: int) -> AgentCo
         )
     # No cost estimate, cache-write addition or estimated-system-token addition.
     return AgentContext(**totals)
-
-
-def turn_interval(delivery: dict, run_id: str) -> tuple[int, int]:
-    """Extract the single resumed turn's exclusive/inclusive event boundaries."""
-    results = delivery.get("wait_results")
-    if not isinstance(results, list) or len(results) != 1:
-        raise ValueError("Expected one wait result")
-    result = results[0]
-    if not isinstance(result, dict) or result.get("run_id") != run_id:
-        raise ValueError("Unexpected wait result run")
-    after, until = result.get("sequence_after"), result.get("sequence_until")
-    if type(after) is not int or type(until) is not int or not 0 <= after <= until:
-        raise ValueError("Invalid wait result interval")
-    return after, until
