@@ -1,0 +1,63 @@
+===== npm test log =====
+
+> react-lead-form@1.0.0 test
+> vitest run
+
+
+ RUN  v1.3.0 /app
+
+ ✓ tests/lead-form.test.tsx  (3 tests) 93ms
+ ✓ tests/lead-form-verifier.test.tsx  (8 tests) 174ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  19:18:19
+   Duration  12.70s (transform 6.24s, setup 0ms, collect 1.52s, tests 267ms, environment 708ms, prepare 14.81s)
+
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+===== verifier-pinned vitest log =====
+
+ RUN  v1.3.0 /app
+
+ ✓ tests/lead-form.test.tsx  (3 tests) 12ms
+ ✓ tests/lead-form-verifier.test.tsx  (8 tests) 149ms
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  19:18:33
+   Duration  12.66s (transform 583ms, setup 0ms, collect 1.90s, tests 161ms, environment 1.02s, prepare 9.37s)
+
+===== npm build log =====
+
+> react-lead-form@1.0.0 build
+> vite build
+
+vite v5.0.0 building for production...
+transforming...
+[plugin:vite:resolve] [plugin vite:resolve] Module "node:fs" has been externalized for browser compatibility, imported by "/app/src/lib/outputStore.ts". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin:vite:resolve] [plugin vite:resolve] Module "node:path" has been externalized for browser compatibility, imported by "/app/src/lib/outputStore.ts". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin:vite:resolve] [plugin vite:resolve] Module "node:url" has been externalized for browser compatibility, imported by "/app/src/lib/outputStore.ts". See https://vitejs.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+✓ 44 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                    0.39 kB │ gzip:  0.29 kB
+dist/assets/__vite-browser-external-BIHI7g3E.js    0.03 kB │ gzip:  0.05 kB
+dist/assets/index-CtyJm9jp.js                    161.58 kB │ gzip: 52.61 kB
+✓ built in 1.22s
+===== npm submit first run log =====
+
+> react-lead-form@1.0.0 submit
+> tsx src/scripts/submit.ts
+
+Lead accepted and written to output ledgers.
+===== npm submit second run log =====
+
+> react-lead-form@1.0.0 submit
+> tsx src/scripts/submit.ts
+
+Lead accepted and written to output ledgers.
+PASS - all checks passed

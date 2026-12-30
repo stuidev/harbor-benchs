@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="14" failures="0" errors="0" time="0.779">
+    <testsuite name="pathUtils.test.ts" timestamp="2026-12-17T23:51:10.336Z" hostname="946efb4e00b4" tests="2" failures="0" errors="0" skipped="0" time="0.013219076">
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; getEncodedProjectName with dots and slashes" time="0.002072499">
+            <system-out>
+🔍 Looking for project: /Users/test/.example/github.com/project-name
+🔍 Expected encoded: -Users-test--example-github-com-project-name
+🔍 Available directories: 
+🔍 No match found for -Users-test--example-github-com-project-name
+
+            </system-out>
+        </testcase>
+        <testcase classname="pathUtils.test.ts" name="pathUtils &gt; test projects API response" time="0.010087921">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/handlers/delegation.test.ts" timestamp="2026-12-17T23:51:10.338Z" hostname="946efb4e00b4" tests="6" failures="0" errors="0" skipped="0" time="0.014946886">
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; delegates, feeds tool_result back, re-invokes" time="0.008195672">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; child delegation recursive" time="0.001597944">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; unknown agent emits stream error and error tool_result including id" time="0.00114687">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; subagent error only tool_result no stream error" time="0.001190143">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; no output placeholder" time="0.000990693">
+        </testcase>
+        <testcase classname="tests/handlers/delegation.test.ts" name="delegation &gt; circular delegation emits error mentioning circular" time="0.000745099">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/node/runtime.test.ts" timestamp="2026-12-17T23:51:10.340Z" hostname="946efb4e00b4" tests="6" failures="0" errors="0" skipped="0" time="0.009619807">
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should implement all required interface methods" time="0.001472778">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should access environment variables" time="0.000281435">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should return command line arguments as array" time="0.00018555">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should check file existence" time="0.000530168">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should read files asynchronously" time="0.000899218">
+        </testcase>
+        <testcase classname="tests/node/runtime.test.ts" name="Node.js Runtime &gt; should execute commands" time="0.005235195">
+        </testcase>
+    </testsuite>
+</testsuites>

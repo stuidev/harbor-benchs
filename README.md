@@ -2,7 +2,20 @@
 
 Benchmark results and reproducible evaluation procedures for coding agents using Harbor. This repository contains agent adapters, execution guides, and reports with selected trial evidence. Next we shows the most relevant benchmarks by llm models:
 
-### DeepSeek Flash
+### DeepSeek Flash 1214 — Onejob
+
+Hard12 v1.0.3; 36 attempts, nine concurrent trials, agent timeout ×0.4. Costs are estimates using historical rates; time includes setup and verification.
+
+| Harness | Version | pass@1 | pass@3 | pass-all-3 | $/task | Time/task | Execution |
+|---|---|---:|---:|---:|---:|---:|---|
+| Claude Code — no delegation | 2.1.336 | 72.2% | 91.7% | 58.3% | 0.0548 | 8:36 | [20261217-232135](benchs/deepseek-flash-1214-onejob/claude-code/20261217-232135/bench.md) |
+| Skiller | 0.1.0b61 | 69.4% | 83.3% | 50.0% | 0.0633 | 12:59 | [20261230-b61-onejob](benchs/deepseek-flash-1214-onejob/skiller/20261230-b61-onejob/bench.md) |
+| OpenCode — no delegation | 1.19.6 | 66.7% | 83.3% | 33.3% | 0.0456 | 8:29 | [20261217-221856](benchs/deepseek-flash-1214-onejob/opencode/20261217-221856/bench.md) |
+| Pi | 1.8.0 | 55.6% | 75.0% | 41.7% | 0.0398 | 6:18 | [20261218-004033](benchs/deepseek-flash-1214-onejob/pi/20261218-004033/bench.md) |
+
+Skiller includes one valid passing reward after an agent timeout; Harbor did not retry it. See the [leaderboard](benchs/deepseek-flash-1214-onejob/leaderboard.md) for details.
+
+### DeepSeek Flash — earlier executions
 
 | Harness | Version | pass@1 | pass@3 | pass-all-3 | $/task | Time/task | Execution |
 |---|---|---:|---:|---:|---:|---:|---|
