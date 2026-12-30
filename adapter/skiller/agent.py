@@ -1,6 +1,7 @@
 """Harbor installed-agent adapter for Skiller's conversational flow."""
 
 import asyncio
+import logging
 import json
 import shlex
 from pathlib import Path
@@ -8,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from adapter.skiller.providers import load_provider_catalog, resolve_provider
 from adapter.skiller.credentials import upload_providers
-from adapter.skiller.usage import map_usage, turn_interval
+from adapter.skiller.usage import map_usage
 
 from harbor.agents.installed.base import BaseInstalledAgent, with_prompt_template
 from harbor.agents.options import InstalledAgentOptions
@@ -99,108 +100,45 @@ class SkillerAgent(BaseInstalledAgent):
     async def run(
         self, instruction: str, environment: BaseEnvironment, context: AgentContext
     ) -> None:
+        after = until = None
         try:
-            await self._run_turn(instruction, environment, context)
-        except BaseException:
-            # Harbor cancels run() on timeout. Killing only the CLI waiter leaves
-            # the runtime and tools alive, racing the verifier in the same tree.
-            cleanup = asyncio.create_task(self._finish_interrupted_turn(environment, context))
+            delivery = await self._execute_cli(
+                environment, ["input", "receive", self._run_id, "--text", instruction], "turn"
+            )
+            after = delivery["sequence_after"]
+            result = await self._execute_cli(
+                environment, ["input", "wait", self._run_id, "--after", str(after)], "wait"
+            )
+            until = result["sequence_until"]
+        except (asyncio.CancelledError, Exception):
             try:
-                await asyncio.shield(cleanup)
-            except asyncio.CancelledError:
-                await cleanup
-            except Exception as exc:
-                self.logs_dir.mkdir(parents=True, exist_ok=True)
-                (self.logs_dir / "cleanup.error.txt").write_text(type(exc).__name__)
+                await self._execute_cli(environment, ["agent", "interrupt", self._run_id], "interrupt")
+            except Exception:
+                logging.exception("Skiller interrupt failed")
             raise
-
-    async def _finish_interrupted_turn(self, environment, context):
-        try:
-            await self._stop_sandbox_processes(environment)
         finally:
-            after = getattr(self, "_usage_after", None)
             if context is not None and after is not None:
                 try:
-                    status = await asyncio.wait_for(
-                        self._execute_cli(environment, ["status", self._run_id], "interrupted-status"),
-                        timeout=15,
-                    )
-                    until = status.get("last_event_sequence")
-                    if type(until) is not int or until < after:
-                        raise ValueError("Invalid interrupted usage boundary")
                     await asyncio.wait_for(
                         self._collect_usage(environment, context, after, until), timeout=30
                     )
-                    self._usage_after = None
-                except Exception as exc:
-                    self.logs_dir.mkdir(parents=True, exist_ok=True)
-                    (self.logs_dir / "usage.error.txt").write_text(
-                        f"Interrupted usage unavailable: {type(exc).__name__}\n"
-                    )
-
-    async def _run_turn(self, instruction, environment, context):
-        self._usage_after = None
-        if context is not None:
-            status = await self._execute_cli(
-                environment, ["status", self._run_id], "before-turn-status"
-            )
-            after = status.get("last_event_sequence")
-            if type(after) is not int or after < 0:
-                raise ValueError("Invalid initial usage boundary")
-            self._usage_after = after
-        delivery = await self._execute_cli(
-            environment,
-            ["input", "receive", self._run_id, "--text", instruction, "--wait"],
-            "turn",
-        )
-        if delivery.get("accepted") is not True:
-            raise RuntimeError("Skiller rejected the task instruction")
-        try:
-            result = await self._execute_cli(environment, ["status", self._run_id], "status")
-            if result.get("status") != "WAITING" or result.get("wait_type") != "input":
-                raise RuntimeError("Skiller did not return to input wait after the task")
-            if result.get("prompt") != "Task instruction":
-                raise RuntimeError("Skiller returned to an unexpected input step")
-        finally:
-            if context is not None:
-                try:
-                    after, until = turn_interval(delivery, self._run_id)
-                    await asyncio.wait_for(
-                        self._collect_usage(environment, context, after, until), timeout=30
-                    )
-                    self._usage_after = None
-                except Exception as exc:
-                    self.logs_dir.mkdir(parents=True, exist_ok=True)
-                    (self.logs_dir / "usage.error.txt").write_text(
-                        f"Usage unavailable: {type(exc).__name__}\n"
-                    )
-
-    async def _stop_sandbox_processes(self, environment):
-        from adapter.skiller import cleanup
-        source = Path(cleanup.__file__).read_text()
-        result = await asyncio.wait_for(
-            self.exec_as_root(environment, command="python3 -c " + shlex.quote(source)),
-            timeout=20,
-        )
-        self.logs_dir.mkdir(parents=True, exist_ok=True)
-        (self.logs_dir / "cleanup.json").write_text(result.stdout or "")
-        (self.logs_dir / "cleanup.stderr.txt").write_text(result.stderr or "")
-        if result.return_code != 0:
-            raise RuntimeError("Sandbox process cleanup failed")
+                except Exception:
+                    logging.exception("Skiller usage unavailable")
+        self._require_input_wait(result)
 
     async def _collect_usage(
-        self, environment: BaseEnvironment, context: AgentContext, after: int, until: int
+        self, environment: BaseEnvironment, context: AgentContext, after: int, until: int | None
     ) -> None:
+        args = ["agent", "usage", self._run_id, "--after", str(after)]
+        if until is not None:
+            args.extend(["--until", str(until)])
         response = await self._execute_cli(
-            environment,
-            ["agent", "usage", self._run_id, "--after", str(after), "--until", str(until)],
-            f"usage-{after}-{until}",
+            environment, args, f"usage-{after}-{until if until is not None else 'interrupted'}"
         )
         usage = map_usage(response, run_id=self._run_id, after=after, until=until)
         context.n_input_tokens = usage.n_input_tokens
         context.n_cache_tokens = usage.n_cache_tokens
         context.n_output_tokens = usage.n_output_tokens
-
 
     async def _execute_cli(
         self, environment: BaseEnvironment, arguments: list[str], log_name: str

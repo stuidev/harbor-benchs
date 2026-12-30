@@ -1,8 +1,11 @@
-from pathlib import Path
 import asyncio
 import json
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
+
+import pytest
+from harbor.models.agent.context import AgentContext
 
 from adapter.skiller.agent import SkillerAgent, SkillerOptions
 
@@ -25,20 +28,22 @@ def test_expected_input_wait():
         raise AssertionError(f"Unexpected state accepted: {response}")
 
 
-def test_turn_delivers_instruction_then_checks_status(tmp_path):
+def test_turn_delivers_instruction_then_waits():
     agent = object.__new__(SkillerAgent)
     agent._run_id = "run-test"
     agent._prompt_template_path = None
     agent._execute_cli = AsyncMock(side_effect=[
-        {"accepted": True}, {**WAIT, "prompt": "Task instruction"},
+        {"accepted": True, "run_id": "run-test", "sequence_after": 3},
+        {"run_id": "run-test", "sequence_after": 3, "sequence_until": 9, **WAIT},
     ])
     asyncio.run(agent.run("Create a file; 'quoted'\nsecond line", object(), None))
     calls = agent._execute_cli.await_args_list
     assert calls[0].args[1] == [
         "input", "receive", "run-test", "--text",
-        "Create a file; 'quoted'\nsecond line", "--wait",
+        "Create a file; 'quoted'\nsecond line",
     ]
-    assert calls[1].args[1] == ["status", "run-test"]
+    assert calls[1].args[1] == ["input", "wait", "run-test", "--after", "3"]
+    assert len(calls) == 2
 
 
 def test_configure_starts_waiting_run(tmp_path, monkeypatch):
@@ -114,94 +119,33 @@ def test_harness_layout_and_references():
         assert f"harness/sk-harbor/{name}" in launcher
 
 
-def test_cancel_stops_sandbox_before_propagating(tmp_path):
-    agent = object.__new__(SkillerAgent)
-    agent._prompt_template_path = None
-    agent.logs_dir = tmp_path
-    agent._run_turn = AsyncMock(side_effect=asyncio.CancelledError())
-    agent._stop_sandbox_processes = AsyncMock()
-    async def check():
-        try:
-            await agent.run("task", object(), None)
-        except asyncio.CancelledError:
-            agent._stop_sandbox_processes.assert_awaited_once()
-        else:
-            raise AssertionError("Cancellation swallowed")
-    asyncio.run(check())
-
-
-def test_normal_turn_does_not_cleanup(tmp_path):
-    agent = object.__new__(SkillerAgent)
-    agent._prompt_template_path = None
-    agent._run_turn = AsyncMock()
-    agent._stop_sandbox_processes = AsyncMock()
-    asyncio.run(agent.run("task", object(), None))
-    agent._stop_sandbox_processes.assert_not_awaited()
-
-
-def test_timeout_collects_persisted_usage_after_cleanup(tmp_path):
-    from harbor.models.agent.context import AgentContext
+@pytest.mark.parametrize("fail_cleanup", [False, True])
+def test_timeout_interrupts_and_preserves_original_error(fail_cleanup):
     agent = object.__new__(SkillerAgent)
     agent._prompt_template_path = None
     agent._run_id = "run-test"
-    agent.logs_dir = tmp_path
-    events = []
+    calls = []
 
-    async def execute(environment, arguments, name):
-        events.append(name)
-        if name == "before-turn-status":
-            return {"last_event_sequence": 10}
+    async def execute(environment, args, name):
+        calls.append(args)
         if name == "turn":
+            return {"sequence_after": 10}
+        if name == "wait":
             await asyncio.Event().wait()
-        if name == "interrupted-status":
-            return {"last_event_sequence": 25}
-        if name == "usage-10-25":
-            return {"ok": True, "status": "OK", "run_id": "run-test", "usages": [
-                {"sequence": 20, "usage": {
-                    "prompt_tokens": 100, "cache_read_tokens": 80, "output_tokens": 7,
-                }},
-            ]}
-        raise AssertionError(name)
-
-    async def stop(environment):
-        events.append("cleanup")
+        if fail_cleanup:
+            raise RuntimeError("Unavailable")
+        if name == "interrupt":
+            return {"ok": True}
+        return {"ok": True, "status": "OK", "run_id": "run-test", "usages": [
+            {"sequence": 20, "usage": {"prompt_tokens": 100}},
+        ]}
 
     agent._execute_cli = execute
-    agent._stop_sandbox_processes = stop
     context = AgentContext()
-
-    async def check():
-        try:
-            await asyncio.wait_for(agent.run("task", object(), context), timeout=.02)
-        except TimeoutError:
-            pass
-        else:
-            raise AssertionError("Timeout swallowed")
-
-    asyncio.run(check())
-    assert events == ["before-turn-status", "turn", "cleanup", "interrupted-status", "usage-10-25"]
-    assert context.n_input_tokens == 100
-    assert context.n_cache_tokens == 80
-    assert context.n_output_tokens == 7
-
-
-def test_usage_failure_does_not_hide_timeout(tmp_path):
-    from harbor.models.agent.context import AgentContext
-    agent = object.__new__(SkillerAgent)
-    agent._prompt_template_path = None
-    agent._run_id = "run-test"
-    agent._usage_after = 10
-    agent.logs_dir = tmp_path
-    agent._run_turn = AsyncMock(side_effect=asyncio.CancelledError())
-    agent._stop_sandbox_processes = AsyncMock()
-    agent._execute_cli = AsyncMock(side_effect=RuntimeError("Unavailable"))
-
-    async def check():
-        try:
-            await agent.run("task", object(), AgentContext())
-        except asyncio.CancelledError:
-            pass
-        else:
-            raise AssertionError("Cancellation swallowed")
-    asyncio.run(check())
-    assert (tmp_path / "usage.error.txt").exists()
+    with pytest.raises(TimeoutError):
+        asyncio.run(asyncio.wait_for(agent.run("task", object(), context), timeout=.02))
+    assert calls[2:] == [
+        ["agent", "interrupt", "run-test"],
+        ["agent", "usage", "run-test", "--after", "10"],
+    ]
+    assert context.n_input_tokens == (None if fail_cleanup else 100)
