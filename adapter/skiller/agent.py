@@ -22,6 +22,7 @@ FLOW = Path(__file__).resolve().parents[2] / "harness" / "sk-harbor" / "sk-harbo
 
 
 class SkillerOptions(InstalledAgentOptions):
+    input_wait: bool = Field(default=False, description="Use separate input wait (feature/tools); set false for b58/b59 releases.")
     wheel: Path = Field(description="Local Skiller wheel to install in the sandbox.")
     profile: Path = Field(description="Explicit agent profile for this evaluation.")
     providers: Path = Field(description="Provider catalog for the sandbox.")
@@ -61,6 +62,7 @@ class SkillerAgent(BaseInstalledAgent):
     async def configure(self, environment: BaseEnvironment) -> None:
         if not self.model_name:
             raise ValueError("Select a model explicitly with -m")
+        self._input_wait = self.options.input_wait
         catalog = load_provider_catalog(self.options.wheel, self.options.providers)
         provider = resolve_provider(self.model_name, catalog)
         profile = json.loads(self.options.profile.read_text())
@@ -102,8 +104,7 @@ class SkillerAgent(BaseInstalledAgent):
         try:
             await self._run_turn(instruction, environment, context)
         except BaseException:
-            # Harbor cancels run() on timeout. Killing only the CLI waiter leaves
-            # the runtime and tools alive, racing the verifier in the same tree.
+            # Harbor cancels run() on timeout; ask Skiller to interrupt its turn.
             cleanup = asyncio.create_task(self._finish_interrupted_turn(environment, context))
             try:
                 await asyncio.shield(cleanup)
@@ -116,7 +117,7 @@ class SkillerAgent(BaseInstalledAgent):
 
     async def _finish_interrupted_turn(self, environment, context):
         try:
-            await self._stop_sandbox_processes(environment)
+            await self._interrupt_turn(environment)
         finally:
             after = getattr(self, "_usage_after", None)
             if context is not None and after is not None:
@@ -148,13 +149,25 @@ class SkillerAgent(BaseInstalledAgent):
             if type(after) is not int or after < 0:
                 raise ValueError("Invalid initial usage boundary")
             self._usage_after = after
+        separate_wait = getattr(self, "_input_wait", False)
         delivery = await self._execute_cli(
             environment,
-            ["input", "receive", self._run_id, "--text", instruction, "--wait"],
+            ["input", "receive", self._run_id, "--text", instruction]
+            + ([] if separate_wait else ["--wait"]),
             "turn",
         )
         if delivery.get("accepted") is not True:
             raise RuntimeError("Skiller rejected the task instruction")
+        if separate_wait:
+            cursor = delivery.get("sequence_after")
+            if delivery.get("run_id") != self._run_id or type(cursor) is not int or cursor < 0:
+                raise ValueError("Invalid input delivery cursor or run")
+            self._usage_after = cursor
+            delivery = await self._execute_cli(
+                environment,
+                ["input", "wait", self._run_id, "--after", str(cursor)],
+                "wait",
+            )
         try:
             result = await self._execute_cli(environment, ["status", self._run_id], "status")
             if result.get("status") != "WAITING" or result.get("wait_type") != "input":
@@ -175,18 +188,10 @@ class SkillerAgent(BaseInstalledAgent):
                         f"Usage unavailable: {type(exc).__name__}\n"
                     )
 
-    async def _stop_sandbox_processes(self, environment):
-        from adapter.skiller import cleanup
-        source = Path(cleanup.__file__).read_text()
-        result = await asyncio.wait_for(
-            self.exec_as_root(environment, command="python3 -c " + shlex.quote(source)),
-            timeout=20,
+    async def _interrupt_turn(self, environment):
+        await self._execute_cli(
+            environment, ["agent", "interrupt", self._run_id], "interrupt"
         )
-        self.logs_dir.mkdir(parents=True, exist_ok=True)
-        (self.logs_dir / "cleanup.json").write_text(result.stdout or "")
-        (self.logs_dir / "cleanup.stderr.txt").write_text(result.stderr or "")
-        if result.return_code != 0:
-            raise RuntimeError("Sandbox process cleanup failed")
 
     async def _collect_usage(
         self, environment: BaseEnvironment, context: AgentContext, after: int, until: int

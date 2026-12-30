@@ -48,6 +48,8 @@ def map_usage(response: dict, *, run_id: str, after: int, until: int) -> AgentCo
 def turn_interval(delivery: dict, run_id: str) -> tuple[int, int]:
     """Extract the single resumed turn's exclusive/inclusive event boundaries."""
     results = delivery.get("wait_results")
+    if results is None and "sequence_after" in delivery:
+        results = [delivery]
     if not isinstance(results, list) or len(results) != 1:
         raise ValueError("Expected one wait result")
     result = results[0]

@@ -119,12 +119,12 @@ def test_cancel_stops_sandbox_before_propagating(tmp_path):
     agent._prompt_template_path = None
     agent.logs_dir = tmp_path
     agent._run_turn = AsyncMock(side_effect=asyncio.CancelledError())
-    agent._stop_sandbox_processes = AsyncMock()
+    agent._interrupt_turn = AsyncMock()
     async def check():
         try:
             await agent.run("task", object(), None)
         except asyncio.CancelledError:
-            agent._stop_sandbox_processes.assert_awaited_once()
+            agent._interrupt_turn.assert_awaited_once()
         else:
             raise AssertionError("Cancellation swallowed")
     asyncio.run(check())
@@ -134,9 +134,9 @@ def test_normal_turn_does_not_cleanup(tmp_path):
     agent = object.__new__(SkillerAgent)
     agent._prompt_template_path = None
     agent._run_turn = AsyncMock()
-    agent._stop_sandbox_processes = AsyncMock()
+    agent._interrupt_turn = AsyncMock()
     asyncio.run(agent.run("task", object(), None))
-    agent._stop_sandbox_processes.assert_not_awaited()
+    agent._interrupt_turn.assert_not_awaited()
 
 
 def test_timeout_collects_persisted_usage_after_cleanup(tmp_path):
@@ -167,7 +167,7 @@ def test_timeout_collects_persisted_usage_after_cleanup(tmp_path):
         events.append("cleanup")
 
     agent._execute_cli = execute
-    agent._stop_sandbox_processes = stop
+    agent._interrupt_turn = stop
     context = AgentContext()
 
     async def check():
@@ -193,7 +193,7 @@ def test_usage_failure_does_not_hide_timeout(tmp_path):
     agent._usage_after = 10
     agent.logs_dir = tmp_path
     agent._run_turn = AsyncMock(side_effect=asyncio.CancelledError())
-    agent._stop_sandbox_processes = AsyncMock()
+    agent._interrupt_turn = AsyncMock()
     agent._execute_cli = AsyncMock(side_effect=RuntimeError("Unavailable"))
 
     async def check():
@@ -205,3 +205,14 @@ def test_usage_failure_does_not_hide_timeout(tmp_path):
             raise AssertionError("Cancellation swallowed")
     asyncio.run(check())
     assert (tmp_path / "usage.error.txt").exists()
+
+
+def test_interrupt_uses_native_command():
+    agent = object.__new__(SkillerAgent)
+    agent._run_id = "run-test"
+    agent._execute_cli = AsyncMock(return_value={"ok": True})
+    environment = object()
+    asyncio.run(agent._interrupt_turn(environment))
+    agent._execute_cli.assert_awaited_once_with(
+        environment, ["agent", "interrupt", "run-test"], "interrupt"
+    )

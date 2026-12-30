@@ -91,7 +91,7 @@ def test_status_error_preserved_and_usage_collected(tmp_path):
     agent._execute_cli = AsyncMock(side_effect=[
         {"last_event_sequence": 10}, delivery(), RuntimeError("original"), response({"prompt_tokens": 7}),
     ])
-    agent._stop_sandbox_processes = AsyncMock()
+    agent._interrupt_turn = AsyncMock()
     context = AgentContext()
     with pytest.raises(RuntimeError, match="original"):
         asyncio.run(agent.run("task", object(), context))
@@ -111,3 +111,31 @@ def test_missing_wait_interval_never_queries_cumulative_usage(tmp_path):
     assert context.is_empty()
     assert agent._execute_cli.await_count == 3
     assert (tmp_path / "usage.error.txt").exists()
+
+
+def test_separate_wait_uses_delivery_cursor(tmp_path):
+    agent = object.__new__(SkillerAgent)
+    agent._run_id = "r"
+    agent._input_wait = True
+    agent._prompt_template_path = None
+    agent.logs_dir = tmp_path
+    wait = {"run_id": "r", "sequence_after": 11, "sequence_until": 20,
+            "status": "WAITING", "wait_type": "input", "prompt": "Task instruction"}
+    usage = response({"prompt_tokens": 9})
+    usage["usages"][0]["sequence"] = 12
+    agent._execute_cli = AsyncMock(side_effect=[
+        {"last_event_sequence": 10},
+        {"accepted": True, "run_id": "r", "sequence_after": 11},
+        wait, wait, usage,
+    ])
+    context = AgentContext()
+    asyncio.run(agent.run("task", object(), context))
+    calls = agent._execute_cli.await_args_list
+    assert calls[1].args[1] == ["input", "receive", "r", "--text", "task"]
+    assert calls[2].args[1] == ["input", "wait", "r", "--after", "11"]
+    assert calls[4].args[1] == ["agent", "usage", "r", "--after", "11", "--until", "20"]
+    assert context.n_input_tokens == 9
+
+
+def test_direct_wait_interval():
+    assert turn_interval({"run_id": "r", "sequence_after": 3, "sequence_until": 9}, "r") == (3, 9)
